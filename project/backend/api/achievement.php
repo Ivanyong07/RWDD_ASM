@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . '/../controllers/AchievementControllers.php';
+require_once __DIR__ . '/../controllers/UserAchievementControllers.php';
 require_once __DIR__ . '/../model/Achievement.php';
 require_once __DIR__ . '/../helpers/common.php';
 
@@ -11,6 +12,8 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
 $controllers = new AchievementControllers($conn);
+$userAchivementControllers = new UserAchievementControllers($conn);
+
 
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
@@ -27,12 +30,16 @@ switch ($method) {
 
         header("Content-Type: application/json");
 
-        $result = $controllers->getAllAchievement();
+        if (isset($_GET["mine"])) {
+            $result = $userAchivementControllers->getUserAchievement($_SESSION["user_id"]);
+        } else {
+            $result = $controllers->getAllAchievement();
+        }
 
         echo json_encode(["success" => true, "data" => $result]);
         exit;
 
-    case "POST":
+    case "POST": // only for admin create achievement
 
         requireAdmin("../../../frontend/admin/achievement.php?auth=not_allowed");
 
@@ -64,7 +71,7 @@ switch ($method) {
         exit;
 
 
-    case "PUT":
+    case "PUT": // only for admin update achievement
 
         requireAdmin("../../../frontend/admin/achievement.php?auth=not_allowed");
 
@@ -108,7 +115,7 @@ switch ($method) {
 
         exit;
 
-    case "DELETE":
+    case "DELETE": // only for admin delete achievements
 
         requireAdmin("../../../frontend/admin/achievement.php?auth=not_allowed");
 

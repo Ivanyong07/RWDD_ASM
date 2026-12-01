@@ -33,11 +33,6 @@ switch ($method) {
 
         exit;
 
-    case "POST":
-        requireLogin();
-
-
-
     case "DELETE":
         requireAdmin("../../../frontend/admin/history.php?auth=not_allowed");
 
@@ -46,6 +41,5 @@ switch ($method) {
         } else {
             goBack("../../frontend/admin/history.php/success=deleted");
         }
-
         exit;
 }

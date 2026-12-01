@@ -86,4 +86,26 @@ class RedemptionsControllers
 
         return mysqli_stmt_affected_rows($stmt);
     }
+
+    public function redeemReward(int $reward_id, int $user_id, int $points_spent)
+    {
+        $stmt = mysqli_prepare($this->conn, "SELECT points_cost FROM rewards WHERE reward_id = ? AND stock < 0");
+        mysqli_stmt_bind_param($stmt, "i", $reward_id);
+        mysqli_stmt_execute($stmt);
+        $points_cost = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))["points_cost"];
+
+        if ($points_cost != $points_spent) {
+            return false;
+        } else {
+
+            $stmt = mysqli_prepare($this->conn, "INSERT INTO rewards(user_id, reward_id, points_spent, redeemed_at = NOW()) VALUES (?, ?, ?)");
+            mysqli_stmt_bind_param($stmt, "iii", $user_id, $reward_id, $points_spent);
+
+            if (!mysqli_stmt_execute($stmt)) {
+                return false;
+            }
+
+            return mysqli_insert_id($this->conn);
+        }
+    }
 }

@@ -8,7 +8,7 @@
 
 require_once __DIR__ . '/../model/Submissions.php';
 
-class SubmissionsControllers
+class SubmissionControllers
 {
     private $conn;
 
@@ -17,7 +17,10 @@ class SubmissionsControllers
         $this->conn = $conn;
     }
 
-    // Create
+    // Create only for user user will join the challenge and create the initial submission form
+    // initial form will be create in the api/challenge.php with case "join"
+    // User will need to follow the deadline and submit the challenge
+    // submission will be delete if submission failed
     public function createSubmission(Submissions $submission)
     {
         $user_id       = $submission->getUserId();
@@ -35,12 +38,16 @@ class SubmissionsControllers
         return mysqli_insert_id($this->conn);
     }
 
+    // get all submission is for admin and marker
+    // they both will review user submission and make decision such as approved or rejected
+    // initial status will be pending
     public function getAllSubmissions()
     {
         $result = mysqli_query($this->conn, "SELECT submission_id, user_id, challenges_id, photo_path, status, rejection_reason, verified_by, submitted_at, verified_at FROM submissions");
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
+    // get specific id
     public function getSubmissionId(int $submission_id)
     {
         $stmt = mysqli_prepare($this->conn, "SELECT submission_id, user_id, challenges_id, photo_path, status, rejection_reason, verified_by, submitted_at, verified_at FROM submissions WHERE submission_id = ?");
@@ -59,39 +66,42 @@ class SubmissionsControllers
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
-    public function getSubmissionsByStatus(string $status)
-    {
-        $stmt = mysqli_prepare($this->conn, "SELECT submission_id, user_id, challenges_id, photo_path, status, rejection_reason, verified_by, submitted_at, verified_at FROM submissions WHERE status = ?");
-        mysqli_stmt_bind_param($stmt, "s", $status);
-        mysqli_stmt_execute($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_all($result, MYSQLI_ASSOC);
-    }
-
-    public function updateSubmission(int $submission_id, Submissions $submission)
-    {
-        $photo_path       = $submission->getPhotoPath();
-        $status           = $submission->getStatus();
-        $rejection_reason = $submission->getRejectionReason();
-        $verified_by      = $submission->getVerifiedBy();
-        $verified_at      = $submission->getVerifiedAt();
-
-        $stmt = mysqli_prepare(
-            $this->conn,
-            "UPDATE submissions
-            SET photo_path = ?, status = ?, rejection_reason = ?,
-                verified_by = ?, verified_at = ?
-          WHERE submission_id = ?"
-        );
-        mysqli_stmt_bind_param($stmt, "sssisi", $photo_path, $status, $rejection_reason, $verified_by, $verified_at, $submission_id);
-
-        return mysqli_stmt_execute($stmt);
-    }
-
+    // only admin can delete submission
     public function deleteSubmission(int $submission_id)
     {
         $stmt = mysqli_prepare($this->conn, "DELETE FROM submissions WHERE submission_id = ?");
         mysqli_stmt_bind_param($stmt, "i", $submission_id);
+
+        if (!mysqli_stmt_execute($stmt)) {
+            return false;
+        }
+
+        return mysqli_stmt_affected_rows($stmt);
+    }
+
+    public function submitPhoto(int $submission_id, int $user_id, string $photo_path)
+    {
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "UPDATE submissions s
+           JOIN challenges c ON c.challenge_id = s.challenge_id
+            SET s.photo_path = ?, s.submitted_at = NOW(), s.status = 'pending'
+          WHERE s.submission_id = ? AND s.user_id = ?
+            AND s.status = 'pending' AND c.deadline > NOW()"
+        );
+        mysqli_stmt_bind_param($stmt, "sii", $photo_path, $submission_id, $user_id);
+
+        if (!mysqli_stmt_execute($stmt)) {
+            return false;
+        }
+        return mysqli_stmt_affected_rows($stmt);      // 0 = not yours, already submitted, or past the deadline
+    }
+
+    public function reviewSubmission(int $submission_id, int $verified_by, string $status, string $reason)
+    {
+        $stmt =  mysqli_prepare($this->conn, "UPDATE submissions SET status = ?,
+        rejection_reason = ?, verified_by = ?, verified_at = NOW() WHERE submission_id = ? AND status = 'pending'");
+        mysqli_stmt_bind_param($stmt, "ssii", $status, $reason, $verified_by, $submission_id);
 
         if (!mysqli_stmt_execute($stmt)) {
             return false;

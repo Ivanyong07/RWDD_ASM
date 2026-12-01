@@ -62,10 +62,6 @@ async function request(file, options = {}) {
 // ========================
 // Get Data
 // ========================
-
-
-
-
 async function getSubmissions(){
   
     if (USE_SAMPLE_DATA) {

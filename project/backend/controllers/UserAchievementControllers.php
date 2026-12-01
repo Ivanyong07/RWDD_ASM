@@ -32,7 +32,27 @@ class UserAchievementControllers
         return mysqli_stmt_execute($stmt);
     }
 
-    public function checkAndUnlockedAchievement(int $user_id) {}
+    public function checkAndUnlockedAchievement(int $user_id)
+    // check is the achievement 
+    // and the user submission issit match to requrieemtn value and
+    // the submission status must be approved
+    {
+        $stmt = mysqli_prepare($this->conn, "SELECT
+        COUNT(*) AS total_submission WHERE user_id = ? AND status = 'approved");
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
+        $total_submission = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))["total_submission"];
+
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "SELECT achievement_id, achievement_name FROM achievement WHERE requirement_value <= ? 
+        AND achievement_id NOT IN (SELECT achievement_id FROM user_achievement WHERE user_id = ?"
+        );
+
+        mysqli_stmt_bind_param($stmt, "ii", $total_submission, $user_id);
+        mysqli_stmt_execute($stmt);
+        $unlocked = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+    }
 
     public function getAllUserAchievement()
     {
@@ -50,6 +70,7 @@ class UserAchievementControllers
             ON a.achievement_id = ua.achievement_id
         JOIN user u
             ON u.user_id = ua.user_id");
+
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
