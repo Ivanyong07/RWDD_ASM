@@ -109,7 +109,7 @@ class RedemptionsControllers
         }
     }
 
-    public function getUserRedemptions(int $user_id): array
+    public function getUserRedemptions(int $user_id)
     {
         $stmt = mysqli_prepare(
             $this->conn,

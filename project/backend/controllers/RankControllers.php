@@ -87,4 +87,29 @@ class RankControllers
 
         return mysqli_stmt_affected_rows($stmt);
     }
+
+    public function addXpToLeaderboard(int $user_id, int $challenge_id, int $season_id)
+    {
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "UPDATE leaderboard
+         SET xp_point = xp_point + (SELECT xp_reward FROM challenges WHERE challenge_id = ?)
+         WHERE user_id = ? AND season_id = ?"
+        );
+        mysqli_stmt_bind_param($stmt, "iii", $challenge_id, $user_id, $season_id);
+        mysqli_stmt_execute($stmt);
+
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "UPDATE leaderboard
+         SET rank_id = (
+             SELECT rank_id FROM `rank`
+             WHERE xp_require <= leaderboard.xp_point
+             ORDER BY xp_require DESC LIMIT 1
+         )
+         WHERE user_id = ? AND season_id = ?"
+        );
+        mysqli_stmt_bind_param($stmt, "ii", $user_id, $season_id);
+        return mysqli_stmt_execute($stmt);
+    }
 }

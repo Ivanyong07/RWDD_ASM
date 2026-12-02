@@ -51,7 +51,6 @@ switch ($method) {
                     $row["photo"] = $row["photo_path"] ? "../" . $row["photo_path"] : "";
                     unset($row["photo_path"]);
                 }
-
                 unset($row);
 
                 echo json_encode(["success" => true, "data" => $result]);

@@ -39,7 +39,7 @@ switch ($method) {
 
                 header("Content-Type: application/json");
 
-                $result = $controllers->getUserRedemption($_SESSION["user_id"]);
+                $result = $controllers->getUserRedemptions($_SESSION["user_id"]);
 
                 echo json_encode(["success" => true, "data" => $result]);
                 exit;

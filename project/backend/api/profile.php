@@ -1,9 +1,9 @@
 <?php
 
-require_once __DIR__ . "/../../controllers/UserControllers.php";
-require_once __DIR__ . "/../../config/Database.php";
-require_once __DIR__ . "/../../model/Users.php";
-require_once __DIR__ . "/../../validation/DataValidation.php";
+require_once __DIR__ . "/../controllers/UserControllers.php";
+require_once __DIR__ . "/../config/Database.php";
+require_once __DIR__ . "/../model/Users.php";
+require_once __DIR__ . "/../validation/DataValidation.php";
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

@@ -6,6 +6,8 @@
 // updateRank($id, $rank)
 // deleteRank($id)
 
+// season -> rank -> leaderboard -> user 
+
 require_once __DIR__ . "/../model/Rank.php";
 require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . "/../controllers/RankControllers.php";
@@ -20,6 +22,12 @@ $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 switch ($method) {
 
     case "GET":
+
+        switch ($action) {
+            case "all":
+
+            case "single":
+        }
 
 
     case "POST":
