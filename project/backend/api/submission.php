@@ -122,4 +122,17 @@ switch ($method) {
 
 
     case "DELETE":
+
+        requireAdmin("../../../frontend/admin/submission.php?auth=not_allowed");
+
+        if ($id === false || $id === null || $id <= 0) {
+            http_response_code(422);
+            echo json_encode(["error" => "Invalid submission id"]);
+            exit;
+        }
+
+        $result = $controllers->deleteSubmission($id);
+
+        echo json_encode(["success" => true, "data" => $result]);
+        exit;
 }

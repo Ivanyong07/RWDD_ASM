@@ -6,6 +6,12 @@
 // * Description : For create, get, update and delete ranks
 // =================================
 
+// getAllRank()
+// getRankId($id)
+// createRank($rank)
+// updateRank($id, $rank)
+// deleteRank($id)
+
 require_once __DIR__ . '/../model/Rank.php';
 
 class RankControllers
@@ -17,7 +23,7 @@ class RankControllers
         $this->conn = $conn;
     }
 
-    // Create
+    // Create rank only can be done by admin
     public function createRank(Rank $rank)
     {
         $rank_name  = $rank->getRankName();
@@ -34,11 +40,14 @@ class RankControllers
         return mysqli_insert_id($this->conn);
     }
 
+
+    // show all available rank
     public function getAllRank()
     {
         $result = mysqli_query($this->conn, "SELECT rank_id, rank_name, xp_require FROM `rank` ORDER BY xp_require ASC");
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
+
 
     public function getRankId(int $rank_id)
     {
@@ -49,6 +58,7 @@ class RankControllers
         return mysqli_fetch_assoc($result);
     }
 
+    // update rank id
     public function updateRank(int $rank_id, Rank $rank)
     {
         $rank_name  = $rank->getRankName();
@@ -65,6 +75,7 @@ class RankControllers
         return mysqli_stmt_execute($stmt);
     }
 
+    // delete rank can be done by admin
     public function deleteRank(int $rank_id)
     {
         $stmt = mysqli_prepare($this->conn, "DELETE FROM `rank` WHERE rank_id = ?");

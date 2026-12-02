@@ -11,7 +11,7 @@ if (session_start() === PHP_SESSION_NONE) {
 
 $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
 $controllers = new RewardControllers($conn);
-
+$action = $_POST["action"] ?? $_GET["action"] ?? null;
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
 $imageFolder = __DIR__ . "/../../../frontend/images/rewards";
@@ -21,16 +21,39 @@ $imagePath = "images/rewards";
 switch ($method) {
     case "GET":
 
-        header("Content-Type: application/json");
+        switch ($action) {
 
-        $result = $controllers->getAllReward();
+            case "all":
+                requireAdmin("../../../frontend/admin/rewards.php?auth=not_allowed");
 
-        echo json_encode([
-            "success" => true,
-            "data" => $result
-        ]);
+                header("Content-Type: application/json");
 
-        exit;
+                $result = $controllers->getAllReward();
+
+                echo json_encode([
+                    "success" => true,
+                    "data" => $result
+                ]);
+
+                exit;
+
+            case "single":
+
+                requireLogin();
+
+                header("Content-Type: application/json");
+
+                $result = $controllers->getUserRewards($_SESSION["user_id"]);
+
+                echo json_encode([
+                    "success" => true,
+                    "data" => $result
+                ]);
+
+                exit;
+        }
+
+
 
     case "POST":
 

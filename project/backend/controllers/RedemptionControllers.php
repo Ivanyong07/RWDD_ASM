@@ -108,4 +108,24 @@ class RedemptionsControllers
             return mysqli_insert_id($this->conn);
         }
     }
+
+    public function getUserRedemptions(int $user_id): array
+    {
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "SELECT rd.user_id, rd.reward_id, rd.points_spent, rd.redeemed_at,
+                r.reward_item, r.points_cost, r.image
+         FROM redemptions rd
+         JOIN rewards r ON r.reward_id = rd.reward_id
+         WHERE rd.user_id = ?
+         ORDER BY rd.redeemed_at DESC"
+        );
+
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+
+        return mysqli_fetch_all($result, MYSQLI_ASSOC);
+    }
 }

@@ -78,4 +78,21 @@ class RewardControllers
 
         return mysqli_stmt_affected_rows($stmt);
     }
+
+    public function getUserRewards(int $user_id): array
+    {
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "SELECT r.reward_id, r.reward_item, r.points_cost, r.image,
+                (u.points >= r.points_cost) AS can_redeem
+         FROM rewards r
+         JOIN users u ON u.user_id = ?
+         ORDER BY r.points_cost ASC"
+        );
+
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
+
+        return mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+    }
 }
