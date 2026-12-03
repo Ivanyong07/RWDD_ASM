@@ -15,7 +15,7 @@ require_once __DIR__ . "/../helpers/common.php";
 
 $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
 $action = $_POST["action"] ?? $_GET["action"] ?? null;
-$controllers = new RankControllers($conn);
+$controller = new RankControllers($conn);
 
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
@@ -23,18 +23,13 @@ switch ($method) {
 
     case "GET":
 
-        switch ($action) {
-            case "all":
+        $data = ['all_rank' => $controller->getAllRank()];
 
-            case "single":
+        // normal user also gets own rank
+        if ($_SESSION['role'] !== 'admin') {
+            $data['my_rank'] = $controller->getUserRank($_SESSION['user_id'], $_SESSION['season_id']);
         }
 
-
-    case "POST":
-
-
-    case "PUT":
-
-
-    case "DELETE":
+        echo json_encode(['success' => true, 'data' => $data]);
+        break;
 }

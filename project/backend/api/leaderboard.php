@@ -68,9 +68,4 @@ switch ($method) {
         $controller->resetLeaderboard($season_id);
         echo json_encode(['success' => true, 'message' => 'Leaderboard reset']);
         break;
-
-    default:
-        http_response_code(405);
-        echo json_encode(['success' => false, 'message' => 'Method not allowed']);
-        break;
 }
