@@ -6,6 +6,7 @@ require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . "/../controllers/UserControllers.php";
 require_once __DIR__ . "/../validation/DataValidation.php";
 require_once __DIR__ . "/../model/Users.php";
+require_once __DIR__ . "/../config/Cookies.php";
 
 $error = "";
 
@@ -48,9 +49,24 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $error = "This Tp Number is already registered";
             }
         } else {
+
+            // create new user
             $user = new Users($username, $password, $email, (int)$age, $tp_number, $course, "seed", 0, 0, "user");
 
             $newId = $controller->createUser($user);
+
+            // get season id for the leaderboard and rank
+            $result = mysqli_query($conn, "SELECT season_id FROM season WHERE is_active = 1 LIMIT 1");
+            $season = mysqli_fetch_assoc($result);
+
+            //  get the lowest rank
+            $result = mysqli_query($conn, "SELECT rank_id FROM `rank` ORDER BY xp_require ASC LIMIT 1");
+            $lowest = mysqli_fetch_assoc($result);
+
+            // create leaderbaord for the user wiht 0 xp
+            $stmt = mysqli_prepare($conn, "INSERT INTO leaderboard(user_id, rank_id, season_id, xp_point) VALUES (?,?,?,0)");
+            mysqli_stmt_bind_param($stmt, "iii", $newId, $lowest['rank_id'], $season['season_id']);
+            mysqli_stmt_execute($stmt);
 
             session_regenerate_id(true);
             $_SESSION["user_id"] = $newId;
