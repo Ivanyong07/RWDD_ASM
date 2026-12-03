@@ -39,15 +39,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
 
         $controller = new UserControllers($conn);
-        $existingUser = $controller->checkExistingUser($email, $username, $tp_number);
+        $existingUser = $controller->checkExistingUser($email, $tp_number);
 
         if ($existingUser) {
             if ($existingUser["email"] === $email) {
                 $error = "This email is already registered";
-            } elseif ($existingUser["username"] === $username) {
-                $error = "This username is aleady registered";
-            } elseif ($existingUser["password"] === $password) {
-                $error = "This password is already registered";
             } elseif ($existingUser["tp_number"] === $tp_number) {
                 $error = "This Tp Number is already registered";
             }
