@@ -6,7 +6,7 @@ function goBack(string $location)
     exit;
 }
 
-function requireLogin()
+function requireLogin() // for all the user such as get the leaderboard or rank
 {
     if (empty($_SESSION["user_id"])) {
         http_response_code(401);
@@ -16,14 +16,14 @@ function requireLogin()
     }
 }
 
-function denyJson(int $status, string $message)
+function denyJson(int $status, string $message) // set http code
 {
     http_response_code($status);
     header("Content-Type: application/json");
     echo json_encode(["success" => false, "error" => $message]);
 }
 
-function requireAdmin(string $location = "")
+function requireAdmin(string $location = "") // only admin can perform the function
 {
     if (($_SESSION["role"] ?? "") !== "admin") {
         denyJson(403, "Admin only");
@@ -32,14 +32,14 @@ function requireAdmin(string $location = "")
     }
 }
 
-function requireUser()
+function requireUser() // only user can perform the function
 {
     if (($_SESSION["role"] ?? "") !== "user") {
         denyJson(403, "User only");
     }
 }
 
-function requireAdminOrMarker()
+function requireAdminOrMarker() // allow both role to use it
 {
 
     if ($_SESSION["role"] !== "admin" && $_SESSION["role"] !== "marker") {

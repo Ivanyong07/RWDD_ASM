@@ -42,7 +42,7 @@ switch ($method) {
 
                 requireAdmin("../../../frontend/admin/index.php?auth=not_allowed");
 
-                header("Content-Type: application/json");
+
 
                 $result = $controllers->getAllSubmissions();
 
@@ -57,8 +57,7 @@ switch ($method) {
                 exit;
 
             case "single":
-                requireLogin();
-                header("Content-Type: application/json");
+                requireUser();
 
                 if ($id === false || $id === null || $id < 0) {
                     echo json_encode(["success" => false, "message" => "Invalid ID"]);
@@ -76,10 +75,13 @@ switch ($method) {
     case "PUT":
 
         // approve or reject: id, action ("approve" or "reject"), reason
+        header("Content-Type: application/json");
 
 
         switch ($action) { // user can only submit the photo
             case "user":
+
+                requireUser();
 
                 $img = saveImage("image", $imageFolder, $imagePath);;
                 $submitted_at = $_POST["submitted_at"];
@@ -90,7 +92,7 @@ switch ($method) {
 
 
 
-                requireLogin();
+
 
 
 
