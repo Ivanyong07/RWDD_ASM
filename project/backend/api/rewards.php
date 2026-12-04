@@ -21,13 +21,14 @@ $imagePath = "images/rewards";
 
 switch ($method) {
     case "GET":
+        header("Content-Type: application/json");
 
         switch ($action) {
 
             case "all":
-                requireAdmin("../../../frontend/admin/rewards.php?auth=not_allowed");
 
-                header("Content-Type: application/json");
+
+                requireAdminOrMarker();
 
                 $result = $controllers->getAllReward();
 
@@ -40,7 +41,7 @@ switch ($method) {
 
             case "single":
 
-                requireLogin();
+                requireUser();
 
                 header("Content-Type: application/json");
 

@@ -36,9 +36,8 @@ switch ($method) {
 
             case "single":
 
-                requireLogin();
+                requireUser();
 
-                header("Content-Type: application/json");
 
                 $result = $controllers->getUserRedemptions($_SESSION["user_id"]);
 
