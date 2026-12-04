@@ -15,6 +15,7 @@ require_once __DIR__ . "/../helpers/common.php";
 
 $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
 $action = $_POST["action"] ?? $_GET["action"] ?? null;
+
 $controller = new RankControllers($conn);
 
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
@@ -23,13 +24,37 @@ switch ($method) {
 
     case "GET":
 
-        $data = ['all_rank' => $controller->getAllRank()];
+        header("Content-Type: application/json");
 
-        // normal user also gets own rank
-        if ($_SESSION['role'] !== 'admin') {
-            $data['my_rank'] = $controller->getUserRank($_SESSION['user_id'], $_SESSION['season_id']);
+        switch ($action) {
+
+            case "all":
+
+                requireLogin();
+
+                $result = $controller->getAllRank();
+
+                echo json_encode([
+                    "success" => true,
+                    "data" => $result
+                ]);
+
+                exit;
+
+
+
+
+            case "single":
+
+                requireUser();
+
+                $result = $controller->getUserRank($_SESSION["session_id"], $_SESSION["user_id"]);
+
+                echo json_encode([
+                    "success" => true,
+                    "data" => $result
+                ]);
+
+                exit;
         }
-
-        echo json_encode(['success' => true, 'data' => $data]);
-        break;
 }
