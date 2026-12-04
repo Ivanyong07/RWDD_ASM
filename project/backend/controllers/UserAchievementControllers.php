@@ -32,26 +32,42 @@ class UserAchievementControllers
         return mysqli_stmt_execute($stmt);
     }
 
-    public function checkAndUnlockedAchievement(int $user_id)
-    // check is the achievement 
-    // and the user submission issit match to requrieemtn value and
-    // the submission status must be approved
+    public function checkAndUnlockedAchievement(int $user_id, int $achievement_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT
-        COUNT(*) AS total_submission WHERE user_id = ? AND status = 'approved");
+        // 1. Count approved submissions
+        $stmt = mysqli_prepare($this->conn, "SELECT COUNT(*) AS total_submission FROM submissions WHERE user_id = ? AND status = 'approved'");
+
         mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
+
         $total_submission = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))["total_submission"];
 
-        $stmt = mysqli_prepare(
-            $this->conn,
-            "SELECT achievement_id, achievement_name FROM achievement WHERE requirement_value <= ? 
-        AND achievement_id NOT IN (SELECT achievement_id FROM user_achievement WHERE user_id = ?"
-        );
+        // 2. Check achievement requirement
+        $stmt = mysqli_prepare($this->conn, "SELECT requirement_value FROM achievement WHERE achievement_id = ?");
 
-        mysqli_stmt_bind_param($stmt, "ii", $total_submission, $user_id);
+        mysqli_stmt_bind_param($stmt, "i", $achievement_id);
         mysqli_stmt_execute($stmt);
-        $unlocked = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+
+        $achievement = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        if (!$achievement || $total_submission < $achievement["requirement_value"]) {
+            return [
+                "success" => false,
+                "message" => "Requirements not met."
+            ];
+        }
+
+        // 3. Unlock achievement
+        $stmt = mysqli_prepare($this->conn, "INSERT INTO user_achievement (user_id, achievement_id) VALUES (?, ?)");
+
+        mysqli_stmt_bind_param($stmt, "ii", $user_id, $achievement_id);
+        mysqli_stmt_execute($stmt);
+
+        return [
+            "success" => true,
+            "message" => "Achievement unlocked!",
+            "redirect_url" => "badges.php"
+        ];
     }
 
     public function getAllUserAchievement()
@@ -85,7 +101,7 @@ class UserAchievementControllers
 
         $result = mysqli_stmt_get_result($stmt);
 
-        return mysqli_fetch_assoc($result);
+        return mysqli_fetch_all($result);
     }
 
     public function deleteUserAchievement(int $user_id, int $achievement_id)

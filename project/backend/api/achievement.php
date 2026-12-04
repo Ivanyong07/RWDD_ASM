@@ -5,12 +5,14 @@ require_once __DIR__ . '/../controllers/AchievementControllers.php';
 require_once __DIR__ . '/../controllers/UserAchievementControllers.php';
 require_once __DIR__ . '/../model/Achievement.php';
 require_once __DIR__ . '/../helpers/common.php';
+require_once __DIR__ . '/../config/Auth.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
 $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
+$action = $_POST["action"] ?? $_GET["action"] ?? null;
 $controllers = new AchievementControllers($conn);
 $userAchivementControllers = new UserAchievementControllers($conn);
 
@@ -25,23 +27,42 @@ $imagePath = "images/achievements/";
 switch ($method) {
 
     case "GET":
-
-        requireLogin();
-
         header("Content-Type: application/json");
 
-        if (isset($_GET["mine"])) {
-            $result = $userAchivementControllers->getUserAchievement($_SESSION["user_id"]);
-        } else {
-            $result = $controllers->getAllAchievement();
-        }
+        switch ($action) {
 
-        echo json_encode(["success" => true, "data" => $result]);
-        exit;
+
+            case "all":
+
+                requireLogin();
+
+                $result = $controllers->getAllAchievement();
+
+                echo json_encode(["success" => true, "data" => $result]);
+                exit;
+
+            case "unlocked":
+
+                requireUser();
+                $result = $userAchivementControllers->getUserAchievement($_SESSION["user_id"]);
+                echo json_encode([
+                    "success" => true,
+                    "data" => $result
+                ]);
+                exit;
+
+            default:
+                http_response_code(400);
+                echo json_encode([
+                    "success" => false,
+                    "error" => "invalid action"
+                ]);
+                exit;
+        }
 
     case "POST": // only for admin create achievement
 
-        requireAdmin("../../../frontend/admin/achievement.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin/achievement.php?auth=not_allowed");
 
         $achievement_name = $_POST["achievement_name"];
         $achievement_description = $_POST["achievement_description"];
@@ -52,7 +73,7 @@ switch ($method) {
         );
 
         if ($achievement_image === false) {
-            goBack("../../../frontend/admin/achievement.php?error=image_failed");
+            goBack("../../frontend/admin/achievement.php?error=image_failed");
         }
         $requirement_value = (int)$_POST["requirement_value"];
 
@@ -61,11 +82,11 @@ switch ($method) {
         $result = $controllers->createAchievement($achievement);
 
         if ($result === false) {
-            goBack("../../../frontend/admin/achievement.php?error=create_failed");
+            goBack("../../frontend/admin/achievement.php?error=create_failed");
         } elseif ($result === 0) {
-            goBack("../../../frontend/admin/achievement.php?error=no_changes");
+            goBack("../../frontend/admin/achievement.php?error=no_changes");
         } else {
-            goBack("../../../frontend/admin/achievement.php?success=created");
+            goBack("../../frontend/admin/achievement.php?success=created");
         }
 
         exit;
@@ -73,10 +94,10 @@ switch ($method) {
 
     case "PUT": // only for admin update achievement
 
-        requireAdmin("../../../frontend/admin/achievement.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin/achievement.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
-            goBack("../../../frontend/admin/achievement.php?id_failed=invalid_id");
+            goBack("../../frontend/admin/achievement.php?id_failed=invalid_id");
         }
 
         $achievement_image = saveImage(
@@ -86,13 +107,13 @@ switch ($method) {
         );
 
         if ($achievement_image === false) {
-            goBack("../../../frontend/admin/achievement.php?error=invalid_image");
+            goBack("../../frontend/admin/achievement.php?error=invalid_image");
         }
 
         $existingAchievement = $controllers->getAchievementId($id);
 
         if (!$existingAchievement) {
-            goBack("../../../frontend/admin/achievement.php?error=achievement_not_found");
+            goBack("../../frontend/admin/achievement.php?error=achievement_not_found");
         }
 
         if ($achievement_image === null) {
@@ -108,16 +129,16 @@ switch ($method) {
 
         $result = $controllers->updateAchievement($id, $achievement);
         if ($result === false) {
-            goBack("../../../frontend/admin/achievement.php?error=update_failed");
+            goBack("../../frontend/admin/achievement.php?error=update_failed");
         } else {
-            goBack("../../../frontend/admin/achievement.php?success=updated");
+            goBack("../../frontend/admin/achievement.php?success=updated");
         }
 
         exit;
 
     case "DELETE": // only for admin delete achievements
 
-        requireAdmin("../../../frontend/admin/achievement.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin/achievement.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
             goBack("../../frontend/admin/achievement.php?id_failed=invalid_id");
@@ -126,9 +147,9 @@ switch ($method) {
         $result = $controllers->deleteAchievement($id);
 
         if ($result === false || $result === 0) {
-            goBack("../../../frontend/admin/achievement.php?error=delete_failed");
+            goBack("../../frontend/admin/achievement.php?error=delete_failed");
         } else {
-            goBack("../../../frontend/admin/achievement.php?success=deleted");
+            goBack("../../frontend/admin/achievement.php?success=deleted");
         }
 
         exit;

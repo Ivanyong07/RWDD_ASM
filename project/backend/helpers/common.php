@@ -6,13 +6,6 @@ function goBack(string $location)
     exit;
 }
 
-function requireAdmin(string $redirectUrl)
-{
-    if (($_SESSION["role"] ?? "") !== "admin") {
-        goBack($redirectUrl);
-    }
-}
-
 function requireLogin()
 {
     if (empty($_SESSION["user_id"])) {
@@ -20,6 +13,37 @@ function requireLogin()
         header("Content-Type: application/json");
         echo json_encode(["success" => false, "error" => "Not logged in"]);
         exit;
+    }
+}
+
+function denyJson(int $status, string $message)
+{
+    http_response_code($status);
+    header("Content-Type: application/json");
+    echo json_encode(["success" => false, "error" => $message]);
+}
+
+function requireAdmin(string $location = "")
+{
+    if (($_SESSION["role"] ?? "") !== "admin") {
+        denyJson(403, "Admin only");
+    } else {
+        goBack($location);
+    }
+}
+
+function requireUser()
+{
+    if (($_SESSION["role"] ?? "") !== "user") {
+        denyJson(403, "User only");
+    }
+}
+
+function requireAdminOrMarker()
+{
+
+    if ($_SESSION["role"] !== "admin" && $_SESSION["role"] !== "marker") {
+        denyJson(403, "Admin or marker only");
     }
 }
 

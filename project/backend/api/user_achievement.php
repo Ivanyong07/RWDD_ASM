@@ -4,6 +4,7 @@ require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . "/../controllers/UserAchievementControllers.php";
 require_once __DIR__ . "/../model/UserAchievement.php";
 require_once __DIR__ . "/../helpers/common.php";
+require_once __DIR__ . '/../config/auth.php';
 
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -12,7 +13,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
 $controllers = new UserAchievementControllers($conn);
-
+$action = $_POST["action"] ?? $_GET["action"] ?? null;
 
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
@@ -20,14 +21,34 @@ switch ($method) {
 
     case "GET":
 
-        requireLogin();
+        header("Content-Type: application/json");
 
-        if ($_SESSION["role"] === "admin") {
-            $result = $controllers->getAllUserAchievement();
-        } else {
-            $user_id = $_SESSION["user_id"];
-            $result = $controllers->getUserAchievement($user_id);
+        switch ($action) {
+
+            case "history":
+
+                requireLogin();
+
+                $result = $controllers->getAllUserAchievement();
+
+                echo json_encode(["success" => true, "data" => $result]);
+                exit;
+
+            case "single":
+
+                requireUser();
+
+                $result = $controllers->getUserAchievement($_SESSION["user_id"]);
+
+                echo json_encode(["success" => true, "data" => $result]);
+                exit;
         }
+
+    case "POST":
+
+        requireUser();
+
+        $result = $controllers->checkAndUnlockedAchievement($_SESSION["user_id"], $id);
 
         echo json_encode(["success" => true, "data" => $result]);
 
