@@ -25,7 +25,7 @@ switch ($method) {
 
             case "all":
 
-                requireAdmin("../../../frontend/admin/history.php?auth=not_allowed");
+                requireAdminOrMarker();
 
                 header("Content-Type: application/json");
 
