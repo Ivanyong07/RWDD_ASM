@@ -53,14 +53,4 @@ switch ($method) {
         echo json_encode(["success" => true, "data" => $result]);
 
         exit;
-
-    case "DELETE":
-        requireAdmin("../../../frontend/admin/history.php?auth=not_allowed");
-
-        if ($id === false || $id === null || $id <= 0) {
-            goBack("../../frontend/admin/history.php?id_failed=invalid_id");
-        } else {
-            goBack("../../frontend/admin/history.php/success=deleted");
-        }
-        exit;
 }

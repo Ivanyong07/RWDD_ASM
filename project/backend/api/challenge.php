@@ -23,14 +23,12 @@ $imageFolder = __DIR__ . "/../../../frontend/images/challenges";
 $imagePath = "images/challenges";
 
 switch ($method) {
-
     case "GET":
+        header("Content-Type: application/json");
         switch ($action) {
             case "all":
 
                 requireLogin();
-
-                header("Content-Type: application/json");
 
                 $result = $controllers->getAllChallenge();
 
@@ -39,16 +37,14 @@ switch ($method) {
 
             case "single":
 
-                requireLogin();
-
-                header("Content-Type: application/json");
+                requireUser();
 
                 if ($id === false || $id === null || $id <= 0) {
                     echo json_encode(["success" => false, "message" => "Invalid ID"]);
                     exit;
                 }
 
-                $result = $controllers->getChallengeId($id);
+                $result = $controllers->getUserChallenge($_SESSION["user_id"]);
 
                 echo json_encode(["success" => true, "data" => $result]);
                 exit;
@@ -105,7 +101,7 @@ switch ($method) {
 
             case "join":
 
-                requireLogin();
+                requireUser();
 
                 $result = $controllers->joinChallenge($user_id, $id); // initial form submission
 

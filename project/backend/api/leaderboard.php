@@ -13,57 +13,48 @@ require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../controller/LeaderboardControllers.php';
 
 $controller = new LeaderboardControllers($conn);
-$method     = $_SERVER['REQUEST_METHOD'];
+
+$method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
+$action = $_POST["action"] ?? $_GET["action"] ?? null;
+
 $user_id    = isset($_GET['user_id']) ? (int) $_GET['user_id'] : null;
 $season_id  = isset($_GET['season_id']) ? (int) $_GET['season_id'] : null;
-
-if (!isset($_SESSION['user_id'])) {
-    http_response_code(401);
-    echo json_encode(['success' => false, 'message' => 'Please login first']);
-    exit;
-}
-
-if ($season_id === null) {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'season_id is required']);
-    exit;
-}
 
 switch ($method) {
 
     // Get
     case 'GET':
-        // get one user leaderboard
-        if ($user_id !== null) {
-            $data = $controller->getUserLeaderboard($user_id, $season_id);
 
-            if (!$data) {
-                http_response_code(404);
-                echo json_encode(['success' => false, 'message' => 'User not found in leaderboard']);
-                break;
-            }
+        header("Content-Type: application/json");
 
-            echo json_encode(['success' => true, 'data' => $data]);
-            break;
+        switch ($action) {
+
+            case "all":
+
+                requireLogin();
+                $result = $controller->getAllLeaderboard($_SESSION["season_id"]);
+                echo json_encode([
+                    "success" => true,
+                    "data" => $result
+                ]);
+
+                exit;
+
+            case "single":
+
+                requireUser();
+
+                $result = $controller->getUserLeaderboard($_SESSION["user_id"], $_SESSION["season_id"]);
+
+                echo json_encode(["success" => true, "data" => $result]);
+
+                exit;
         }
+        exit;
 
-        // get all leaderboard, admin only
-        if ($_SESSION['role'] !== 'admin') {
-            http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Admin only']);
-            break;
-        }
-
-        echo json_encode(['success' => true, 'data' => $controller->getAllLeaderboard($season_id)]);
-        break;
-
-    // Reset, admin only
+        // Reset, admin only
     case 'DELETE':
-        if ($_SESSION['role'] !== 'admin') {
-            http_response_code(403);
-            echo json_encode(['success' => false, 'message' => 'Admin only']);
-            break;
-        }
+        requireAdmin("../../../frontend/admin/leaderboard.php?auth=not_allowed");
 
         $controller->resetLeaderboard($season_id);
         echo json_encode(['success' => true, 'message' => 'Leaderboard reset']);

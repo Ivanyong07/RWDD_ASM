@@ -95,6 +95,21 @@ class ChallengeController
         return mysqli_fetch_assoc($result);
     }
 
+    public function getUserChallenge(int $user_id)
+    {
+        $stmt = mysqli_prepare($this->conn, "SELECT s.user_id, s.challenge_id, c.challenge_title, c.challenge_description, c.xp_reward
+             FROM submission s JOIN challenges c ON c.challenge_id = s.challenge_id WHERE s.user_id = ?");
+
+
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+
+        mysqli_stmt_execute($stmt);
+
+        $result = mysqli_stmt_get_result($stmt);
+
+        return mysqli_fetch_all($result, MYSQLI_ASSOC);
+    }
+
     public function joinChallenge(int $user_id, int $challenge_id)
     {
 

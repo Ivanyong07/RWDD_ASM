@@ -2,8 +2,6 @@
 require_once "../../backend/auth/user_check.php";
 ?>
 
-
-
 <!doctype html>
 <!--
 =================================
