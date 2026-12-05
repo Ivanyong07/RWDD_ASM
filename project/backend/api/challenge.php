@@ -18,7 +18,7 @@ $user_id = $_SESSION["user_id"];
 
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
-$imageFolder = __DIR__ . "/../../../frontend/images/challenges";
+$imageFolder = __DIR__ . "/../../images/challenges";
 
 $imagePath = "images/challenges";
 
@@ -57,7 +57,7 @@ switch ($method) {
 
         switch ($action) {
             case "create":
-                requireAdmin("../../../frontend/admin/challenges.php?auth=not_allowed");
+                requireAdmin("../../frontend/admin-marker/challenges.php?auth=not_allowed");
 
                 $title = $_POST["title"];
                 $quantity = (int)$_POST["quantity"];
@@ -69,7 +69,7 @@ switch ($method) {
                 $image = saveImage("image", $imageFolder, $imagePath);
 
                 if ($image === false) {
-                    goBack("../../../frontend/admin/challenges.php?error=image_failed");
+                    goBack("../../frontend/admin-marker/challenges.php?error=image_failed");
                 }
 
                 $location = $_POST["location"];
@@ -91,11 +91,11 @@ switch ($method) {
 
 
                 if ($result === false) {
-                    goBack("../../../frontend/admin/challenges.php?error=create_failed");
+                    goBack("../../frontend/admin-marker/challenges.php?error=create_failed");
                 } elseif ($result === 0) {
-                    goBack("../../../frontend/admin/challenges.php?error=no_changes");
+                    goBack("../../frontend/admin-marker/challenges.php?error=no_changes");
                 } else {
-                    goBack("../../../frontend/admin/challenges.php?success=created");
+                    goBack("../../frontend/admin-marker/challenges.php?success=created");
                 }
                 exit;
 
@@ -119,22 +119,22 @@ switch ($method) {
 
     case "PUT":
 
-        requireAdmin("../../../frontend/admin/challenges.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/challenges.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
-            goBack("../../../frontend/admin/challenges.php?id_failed=invalid_id");
+            goBack("../../frontend/admin-marker/challenges.php?id_failed=invalid_id");
         }
 
         $image = saveImage("image", $imageFolder, $imagePath);
 
         if ($image === false) {
-            goBack("../../../frontend/admin/challenges.php?invaid_image");
+            goBack("../../frontend/admin-marker/challenges.php?invaid_image");
         }
 
         $existingChallenge = $controllers->getChallengeId($id);
 
         if (!$existingChallenge) {
-            goBack("../../../frontend/admin/challenges.php?error=challenge_not_found");
+            goBack("../../frontend/admin-marker/challenges.php?error=challenge_not_found");
         }
 
         if ($image === null) {
@@ -156,27 +156,27 @@ switch ($method) {
 
         $result = $controllers->updateChallenge($id, $challenge);
         if ($result === false) {
-            goBack("../../../frontend/admin/challenge.php?error=update_failed");
+            goBack("../../frontend/admin-marker/challenge.php?error=update_failed");
         } else {
-            goBack("../../../frontend/admin/challenge.php?success=updated");
+            goBack("../../frontend/admin-marker/challenge.php?success=updated");
         }
 
         exit;
 
     case "DELETE":
 
-        requireAdmin("../../../frontend/admin/challenges.php?auth=not_allowed");
+        requireAdmin("../../../frontend/admin-marker/challenges.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
-            goBack("../../../frontend/challenges.php?id_failed=invalid_id");
+            goBack("../../frontend/challenges.php?id_failed=invalid_id");
         }
 
         $result = $controllers->deleteChallenge($id);
 
         if ($result === false || $result === 0) {
-            goBack("../../../frontend/admin/challenges.php?error=delete_failed");
+            goBack("../../frontend/admin-marker/challenges.php?error=delete_failed");
         } else {
-            goBack("../../../frontend/admin/challenges.php?success=deleted");
+            goBack("../../frontend/admin-marker/challenges.php?success=deleted");
         }
 
         exit;
