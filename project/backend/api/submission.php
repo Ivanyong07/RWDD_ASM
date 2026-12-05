@@ -34,6 +34,8 @@ switch ($method) {
 
     case "GET":
 
+        header("Content-Type: application/json");
+
         switch ($action) {
 
             case "all":
@@ -54,11 +56,6 @@ switch ($method) {
 
             case "single":
                 requireUser();
-
-                if ($id === false || $id === null || $id < 0) {
-                    echo json_encode(["success" => false, "message" => "Invalid ID"]);
-                    exit;
-                }
 
                 $result = $controllers->getSubmissionsByUserId($_SESSION["user_id"]);
 

@@ -10,7 +10,12 @@ header('Content-Type: application/json; charset=utf-8');
 session_start();
 
 require_once __DIR__ . '/../config/Database.php';
-require_once __DIR__ . '/../controller/LeaderboardControllers.php';
+require_once __DIR__ . '/../controllers/LeaderboardControllers.php';
+require_once __DIR__ . "/../helpers/common.php";
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 $controller = new LeaderboardControllers($conn);
 
@@ -56,7 +61,7 @@ switch ($method) {
     case 'DELETE':
         requireAdmin("../../frontend/admin-marker/leaderboard.php?auth=not_allowed");
 
-        $controller->resetLeaderboard($season_id);
+        $controller->resetLeaderboard($_SESSION[$season_id]);
         echo json_encode(['success' => true, 'message' => 'Leaderboard reset']);
         break;
 }

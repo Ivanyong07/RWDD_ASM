@@ -26,7 +26,7 @@ switch ($method) {
 
             case "history":
 
-                requireLogin();
+                requireAdminOrMarker();
 
                 $result = $controllers->getAllUserAchievement();
 
