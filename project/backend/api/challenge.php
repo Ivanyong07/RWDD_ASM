@@ -15,7 +15,7 @@ $controllers = new ChallengeController($conn);
 
 $user_id = $_SESSION["user_id"];
 
-$id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
+$id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
 $imageFolder = __DIR__ . "/../../frontend/images/achievements/";
 
