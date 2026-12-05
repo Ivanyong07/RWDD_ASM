@@ -88,9 +88,6 @@ require_once "../../backend/security/user_check.php";
           <div class="menu-info">
             <b id="menuRank"></b><span class="muted" id="menuPts"></span>
           </div>
-          <button id="demoApprove" hidden>
-            Demo: approve my pending photos
-          </button>
           <!-- BACKEND: the logout should also end the session -->
           <a href="../auth/index.html">Log out</a>
         </div>
@@ -100,7 +97,7 @@ require_once "../../backend/security/user_check.php";
 
   <!-- 3. MENU: sidebar on a computer, bar at the bottom on a tablet or phone (same in every page) -->
   <nav class="sidebar" aria-label="Dashboard">
-    <a href="index.html" class="active" aria-current="page">
+    <a href="index.php" class="active" aria-current="page">
       <svg viewBox="0 0 24 24">
         <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
       </svg>
@@ -133,6 +130,13 @@ require_once "../../backend/security/user_check.php";
         <path d="M3 21h18M5 21v-8h4v8M10 21V8h4v13M15 21v-5h4v5" />
       </svg>
       Leaderboard
+    </a>
+    <a href="profile.php">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4 4-7 8-7s8 3 8 7" />
+      </svg>
+      Profile
     </a>
   </nav>
 
@@ -214,13 +218,7 @@ require_once "../../backend/security/user_check.php";
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
-  <script src="js/config.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/sample-data.js"></script>
-  <script src="js/sample-store.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/effects.js"></script>
+  <script src="js/user.js"></script>
   <script src="js/challenge.js"></script>
 </body>
 
