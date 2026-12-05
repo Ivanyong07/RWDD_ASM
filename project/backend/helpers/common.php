@@ -21,12 +21,16 @@ function denyJson(int $status, string $message) // set http code
     http_response_code($status);
     header("Content-Type: application/json");
     echo json_encode(["success" => false, "error" => $message]);
+    exit;
 }
 
 function requireAdmin(string $location = "") // only admin can perform the function
 {
     if (($_SESSION["role"] ?? "") !== "admin") {
-        denyJson(403, "Admin only");
+
+        if ($location === "") {
+            denyJson(403, "Admin only");
+        }
     } else {
         goBack($location);
     }
@@ -42,7 +46,8 @@ function requireUser() // only user can perform the function
 function requireAdminOrMarker() // allow both role to use it
 {
 
-    if ($_SESSION["role"] !== "admin" && $_SESSION["role"] !== "marker") {
+    $role = $_SESSION["role"];
+    if ($role !== "admin" && $role !== "marker") {
         denyJson(403, "Admin or marker only");
     }
 }
