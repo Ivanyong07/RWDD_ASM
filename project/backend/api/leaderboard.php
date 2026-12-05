@@ -54,7 +54,7 @@ switch ($method) {
 
         // Reset, admin only
     case 'DELETE':
-        requireAdmin("../../../frontend/admin/leaderboard.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/leaderboard.php?auth=not_allowed");
 
         $controller->resetLeaderboard($season_id);
         echo json_encode(['success' => true, 'message' => 'Leaderboard reset']);
