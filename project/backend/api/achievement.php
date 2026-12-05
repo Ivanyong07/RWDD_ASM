@@ -20,7 +20,7 @@ $userAchivementControllers = new UserAchievementControllers($conn);
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
 // where the pictures are saved on the computer, and the path that is saved in the database
-$imageFolder = __DIR__ . "/../../images/achievements/";
+$imageFolder = __DIR__ . "/../../frontend/images/achievements/";
 
 $imagePath = "images/achievements/";
 

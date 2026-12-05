@@ -18,7 +18,7 @@ $user_id = $_SESSION["user_id"];
 
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
-$imageFolder = __DIR__ . "/../../images/challenges";
+$imageFolder = __DIR__ . "/../../frontend/images/achievements/";
 
 $imagePath = "images/challenges";
 

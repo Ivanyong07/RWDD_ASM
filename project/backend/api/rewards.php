@@ -15,7 +15,7 @@ $controllers = new RewardControllers($conn);
 $action = $_POST["action"] ?? $_GET["action"] ?? null;
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
-$imageFolder = __DIR__ . "/../../images/rewards";
+$imageFolder = __DIR__ . "/../../frontend/images/achievements/";
 
 $imagePath = "images/rewards";
 

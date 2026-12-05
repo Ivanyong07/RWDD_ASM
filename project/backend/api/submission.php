@@ -25,10 +25,8 @@ $action = $_POST["action"] ?? $_GET["action"] ?? null;
 $controllers = new SubmissionControllers($conn);
 $challengeControllers = new ChallengeController($conn);
 
-$imageFolder = "images/submissions";
-
-
-$imagePath = __DIR__ . "../../../frontend/images/submissions";
+$imageFolder = __DIR__ . "/../../frontend/images/submissions/";
+$imagePath   = "images/submissions/";
 
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
@@ -40,9 +38,7 @@ switch ($method) {
 
             case "all":
 
-                requireAdmin("../../../frontend/admin/index.php?auth=not_allowed");
-
-
+                requireAdminOrMarker();
 
                 $result = $controllers->getAllSubmissions();
 
@@ -83,21 +79,19 @@ switch ($method) {
 
                 requireUser();
 
-                $img = saveImage("image", $imageFolder, $imagePath);;
-                $submitted_at = $_POST["submitted_at"];
-                $status = "pending";
+                $img = saveImage("image", $imageFolder, $imagePath);
 
+                if (!$img) {
+                    http_response_code(422);
+                    echo json_encode(["success" => false, "error" => "Image upload failed"]);
+                }
 
                 $result = $controllers->submitPhoto($id, $_SESSION["user_id"], $img);
-
-
-
-
-
-
+                echo json_encode(["success" => true, "data" => $result]);
+                exit;
 
             case "admin":
-                requireAdmin("../../../frontend/admin/submission.php?auth=not_allowed");
+                requireAdminOrMarker();
 
                 $status = $_POST["status"];
                 $reason = $_POST["reason"];
@@ -108,7 +102,7 @@ switch ($method) {
                     exit;
                 }
 
-                if (!in_array($action, ["approve", "reject"], true)) {
+                if (!in_array($status, ["approve", "reject"], true)) {
                     http_response_code(422);
                     echo json_encode(["error" => 'Action must be "approve" or "reject"']);
                     exit;
@@ -124,7 +118,7 @@ switch ($method) {
 
     case "DELETE":
 
-        requireAdmin("../../../frontend/admin/submission.php?auth=not_allowed");
+        requireAdminOrMarker();
 
         if ($id === false || $id === null || $id <= 0) {
             http_response_code(422);
