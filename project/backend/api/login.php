@@ -1,10 +1,13 @@
 <?php
 
-session_start();
+require_once __DIR__ . "/../config/Cookies.php";   // must be first
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once __DIR__ . "/../validation/DataValidation.php";
 require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . "/../controllers/UserControllers.php";
-require_once __DIR__ . "/../config/Cookies.php";
 
 $error = "";
 
@@ -34,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["season_id"] = $season["season_id"];
 
             if ($user["role"] === "admin" || $user["role"] === "marker") {
-                header("Location: ../../frontend/admin/index.php");
+                header("Location: ../../frontend/admin-marker/index.php");
             } else {
                 header("Location: ../../frontend/user/index.php");
             }

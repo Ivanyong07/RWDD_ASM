@@ -1,12 +1,15 @@
 <?php
 
-session_start();
+require_once __DIR__ . "/../config/Cookies.php";   // must be first
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . "/../controllers/UserControllers.php";
 require_once __DIR__ . "/../validation/DataValidation.php";
 require_once __DIR__ . "/../model/Users.php";
-require_once __DIR__ . "/../config/Cookies.php";
 
 $error = "";
 
@@ -40,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
 
         $controller = new UserControllers($conn);
-        $existingUser = $controller->checkExistingUser($email, $tp_number);
+        $existingUser = $controller->checkExistingUser($email, $tp_number, $_SESSION["user_id"]);
 
         if ($existingUser) {
             if ($existingUser["email"] === $email) {
@@ -72,7 +75,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["user_id"] = $newId;
             $_SESSION["role"] = "user";
 
-            header("Location: /RSWW/project/frontend/admin-marker/index.php");
+            $_SESSION["season_id"] = $season["season_id"];
+
+            header("Location: /RSWW/project/frontend/user/index.php");
             exit;
         }
     }

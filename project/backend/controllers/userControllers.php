@@ -128,19 +128,19 @@ class UserControllers
         return $user;
     }
 
-    public function checkExistingUser(string $email, string $tp_number)
+    public function checkExistingUser(string $email, string $tp_number, int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE email = ? OR tp_number = ?");
-        mysqli_stmt_bind_param($stmt, "ss", $email, $tp_number);
+        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE (email = ? OR tp_number = ?) AND user_id = ?");
+        mysqli_stmt_bind_param($stmt, "ss", $email, $tp_number, $user_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 
         return mysqli_fetch_assoc($result);
     }
 
-    public function updateProfile(int $user_id, string $username, string $email, string $tp_number, string $course)
+    public function updateProfile(int $user_id, string $username, string $email, int $age, string $tp_number, string $course)
     {
-        $stmt = mysqli_prepare($this->conn, "UPDATE users SET username = ?, email = ?, age = ?, tp_numer = ?, course = ? WHERE user_id = ?");
+        $stmt = mysqli_prepare($this->conn, "UPDATE users SET username = ?, email = ?, age = ?, tp_number = ?, course = ? WHERE user_id = ?");
         mysqli_stmt_bind_param($stmt, "ssissi", $username, $email, $age, $tp_number, $course, $user_id);
 
         if (!mysqli_stmt_execute($stmt)) {

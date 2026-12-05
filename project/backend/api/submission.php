@@ -86,6 +86,7 @@ switch ($method) {
                 if (!$img) {
                     http_response_code(422);
                     echo json_encode(["success" => false, "error" => "Image upload failed"]);
+                    exit;
                 }
 
                 $result = $controllers->submitPhoto($id, $_SESSION["user_id"], $img);

@@ -9,7 +9,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$user_id = $_SESSION["user_id"];
+$user_id = $_SESSION["user_id"] ?? null;
 
 
 if (!$user_id) {
@@ -49,18 +49,25 @@ switch ($method) {
         $tp_number = trim($_POST["tp_number"] ?? "");
         $course = trim($_POST["course"] ?? "");
 
-        if ($username === "" || $course === "" || validateEmail($email) !== null || validateAge($age) !== null || validateTpNumber($tp_number) != null) {
-            header("Location: ../../../frontend/admin/profile.php?error=update_failed");
+        if ($username === "" || $course === "" || validateEmail($email) !== null || validateAge($age) !== null || validateTpNumber($tp_number) !== null) {
+            header("Location: ../../frontend/admin-marker/profile.php?error=update_failed");
             exit;
         }
 
-        if ($controllers->checkExistingUser($email, $tp_number)) {
-            header("Location: ../../../frontend/admin/profile.php?error=already_used");
+        if ($controllers->checkExistingUser($email, $tp_number, $user_id)) {
+            header("Location: ../../frontend/admin-marker/profile.php?error=already_used");
+            exit;
+        }
+
+        $result = $controllers->updateProfile($user_id, $username, $email, (int)$age, $tp_number, $course);
+
+        if ($result === false) {
+            header("Location: ../../frontend/admin-marker/profile.php?error=update_failed");
             exit;
         }
 
         $_SESSION["username"] = $username;
 
-        header("Location: ../../../frontend/admin/profile.php?success=updated");
+        header("Location: ../../frontend/admin-marker/profile.php?success=updated");
         exit;
 }

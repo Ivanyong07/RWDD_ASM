@@ -7,6 +7,7 @@
 // =================================
 
 require_once __DIR__ . '/../model/Submissions.php';
+require_once __DIR__ . "/../controllers/RankControllers.php";
 
 class SubmissionControllers
 {
@@ -99,14 +100,32 @@ class SubmissionControllers
 
     public function reviewSubmission(int $submission_id, int $verified_by, string $status, string $reason)
     {
-        $stmt =  mysqli_prepare($this->conn, "UPDATE submissions SET status = ?,
-        rejection_reason = ?, verified_by = ?, verified_at = NOW() WHERE submission_id = ? AND status = 'pending'");
+        // convert what the form sends into what the table stores
+        $status = ($status === "approve") ? "approved" : "rejected";
+
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "UPDATE submissions SET status = ?, rejection_reason = ?, verified_by = ?, verified_at = NOW()
+         WHERE submission_id = ? AND status = 'pending'"
+        );
         mysqli_stmt_bind_param($stmt, "ssii", $status, $reason, $verified_by, $submission_id);
 
         if (!mysqli_stmt_execute($stmt)) {
             return false;
         }
 
-        return mysqli_stmt_affected_rows($stmt);
+        $affected = mysqli_stmt_affected_rows($stmt);
+        if ($status === "approved" && $affected > 0) {
+
+            $stmt = mysqli_prepare($this->conn, "SELECT user_id, challenge_id FROM submissions WHERE submission_id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $submission_id);
+            mysqli_stmt_execute($stmt);
+            $sub = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+            $rankController = new RankControllers($this->conn);
+            $rankController->addXpToLeaderboard($sub["user_id"], $sub["challenge_id"], $_SESSION["season_id"]);
+        }
+
+        return $affected;
     }
 }

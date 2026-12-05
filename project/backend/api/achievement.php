@@ -93,10 +93,10 @@ switch ($method) {
 
     case "PUT": // only for admin update achievement
 
-        requireAdmin("../../frontend/admin/achievement.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/achievement.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
-            goBack("../../frontend/admin/achievement.php?id_failed=invalid_id");
+            goBack("../../frontend/admin-marker/achievement.php?id_failed=invalid_id");
         }
 
         $achievement_image = saveImage(
@@ -106,13 +106,13 @@ switch ($method) {
         );
 
         if ($achievement_image === false) {
-            goBack("../../frontend/admin/achievement.php?error=invalid_image");
+            goBack("../../frontend/admin-marker/achievement.php?error=invalid_image");
         }
 
         $existingAchievement = $controllers->getAchievementId($id);
 
         if (!$existingAchievement) {
-            goBack("../../frontend/admin/achievement.php?error=achievement_not_found");
+            goBack("../../frontend/admin-marker/achievement.php?error=achievement_not_found");
         }
 
         if ($achievement_image === null) {
@@ -128,27 +128,27 @@ switch ($method) {
 
         $result = $controllers->updateAchievement($id, $achievement);
         if ($result === false) {
-            goBack("../../frontend/admin/achievement.php?error=update_failed");
+            goBack("../../frontend/admin-marker/achievement.php?error=update_failed");
         } else {
-            goBack("../../frontend/admin/achievement.php?success=updated");
+            goBack("../../frontend/admin-marker/achievement.php?success=updated");
         }
 
         exit;
 
     case "DELETE": // only for admin delete achievements
 
-        requireAdmin("../../frontend/admin/achievement.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/achievement.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
-            goBack("../../frontend/admin/achievement.php?id_failed=invalid_id");
+            goBack("../../frontend/admin-marker/achievement.php?id_failed=invalid_id");
         }
 
         $result = $controllers->deleteAchievement($id);
 
         if ($result === false || $result === 0) {
-            goBack("../../frontend/admin/achievement.php?error=delete_failed");
+            goBack("../../frontend/admin-marker/achievement.php?error=delete_failed");
         } else {
-            goBack("../../frontend/admin/achievement.php?success=deleted");
+            goBack("../../frontend/admin-marker/achievement.php?success=deleted");
         }
 
         exit;

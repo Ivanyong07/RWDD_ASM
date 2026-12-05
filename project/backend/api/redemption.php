@@ -52,13 +52,13 @@ switch ($method) {
 
     case "POST":
 
-        requireLogin();
+        requireUser();
 
         header("Content-Type: application/json");
 
         $points_spend = (int)$_POST["points_reward"];
 
-        $result = $controllers->redeemReward($id, $$_SESSION["user_id"], $points_spend);
+        $result = $controllers->redeemReward($id, $_SESSION["user_id"], $points_spend);
 
         echo json_encode(["success" => true, "data" => $result]);
         exit;
