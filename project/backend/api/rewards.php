@@ -5,7 +5,7 @@ require_once __DIR__ . "/../controllers/RewardControllers.php";
 require_once __DIR__ . "/../model/Rewards.php";
 require_once __DIR__ . "/../helpers/common.php";
 
-if (session_start() === PHP_SESSION_NONE) {
+if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
@@ -14,7 +14,7 @@ $controllers = new RewardControllers($conn);
 $action = $_POST["action"] ?? $_GET["action"] ?? null;
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
-$imageFolder = __DIR__ . "/../../frontend/images/achievements/";
+$imageFolder = __DIR__ . "/../../frontend/images/rewards/";
 
 $imagePath = "images/rewards";
 

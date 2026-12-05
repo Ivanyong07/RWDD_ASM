@@ -13,13 +13,13 @@ $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
 $action = $_POST["action"] ?? $_GET["action"] ?? null;
 $controllers = new ChallengeController($conn);
 
-$user_id = $_SESSION["user_id"];
+$user_id = $_SESSION["user_id"] ?? null;
 
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
-$imageFolder = __DIR__ . "/../../frontend/images/achievements/";
+$imageFolder = __DIR__ . "/../../frontend/images/challenges/";
 
-$imagePath = "images/challenges";
+$imagePath = "images/challenges/";
 
 switch ($method) {
     case "GET":
@@ -37,11 +37,6 @@ switch ($method) {
             case "single":
 
                 requireUser();
-
-                if ($id === false || $id === null || $id <= 0) {
-                    echo json_encode(["success" => false, "message" => "Invalid ID"]);
-                    exit;
-                }
 
                 $result = $controllers->getUserChallenge($_SESSION["user_id"]);
 
@@ -76,7 +71,7 @@ switch ($method) {
 
                 $challenge = new Challenges(
                     $title,
-                    $quantity,
+                    (int)$quantity,
                     $description,
                     $category,
                     $points_reward,
@@ -102,6 +97,10 @@ switch ($method) {
 
                 requireUser();
 
+                if ($id === false || $id === null || $id <= 0) {
+                    goBack("../../frontend/user/challenges.php?error=invalid_id");
+                }
+
                 $result = $controllers->joinChallenge($user_id, $id); // initial form submission
 
                 if ($result === false) {
@@ -110,6 +109,12 @@ switch ($method) {
                     goBack("../../frontend/user/challenges.php?success=joined");
                 }
 
+                exit;
+
+            default:
+                http_response_code(400);
+                header("Content-Type: application/json");
+                echo json_encode(["success" => false, "error" => "invalid action"]);
                 exit;
         }
         break;
@@ -164,7 +169,7 @@ switch ($method) {
 
     case "DELETE":
 
-        requireAdmin("../../../frontend/admin-marker/challenges.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/challenges.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
             goBack("../../frontend/challenges.php?id_failed=invalid_id");
