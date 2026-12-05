@@ -5,7 +5,6 @@ require_once __DIR__ . '/../controllers/AchievementControllers.php';
 require_once __DIR__ . '/../controllers/UserAchievementControllers.php';
 require_once __DIR__ . '/../model/Achievement.php';
 require_once __DIR__ . '/../helpers/common.php';
-require_once __DIR__ . '/../config/Auth.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

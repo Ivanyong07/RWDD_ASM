@@ -4,7 +4,6 @@ require_once __DIR__  . "/../config/Database.php";
 require_once __DIR__ . "/../controllers/ChallengeControllers.php";
 require_once __DIR__ . "/../model/Challenges.php";
 require_once __DIR__ . "/../helpers/common.php";
-require_once __DIR__ . '/../config/auth.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
