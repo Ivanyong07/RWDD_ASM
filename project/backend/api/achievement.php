@@ -20,7 +20,7 @@ $userAchivementControllers = new UserAchievementControllers($conn);
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
 // where the pictures are saved on the computer, and the path that is saved in the database
-$imageFolder = __DIR__ . "/../../frontend/images/achievements/";
+$imageFolder = __DIR__ . "/../../images/achievements/";
 
 $imagePath = "images/achievements/";
 
@@ -62,7 +62,7 @@ switch ($method) {
 
     case "POST": // only for admin create achievement
 
-        requireAdmin("../../frontend/admin/achievement.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/achievement.php?auth=not_allowed");
 
         $achievement_name = $_POST["achievement_name"];
         $achievement_description = $_POST["achievement_description"];
@@ -73,7 +73,7 @@ switch ($method) {
         );
 
         if ($achievement_image === false) {
-            goBack("../../frontend/admin/achievement.php?error=image_failed");
+            goBack("../../frontend/admin-marker/achievement.php?error=image_failed");
         }
         $requirement_value = (int)$_POST["requirement_value"];
 
@@ -82,11 +82,11 @@ switch ($method) {
         $result = $controllers->createAchievement($achievement);
 
         if ($result === false) {
-            goBack("../../frontend/admin/achievement.php?error=create_failed");
+            goBack("../../frontend/admin-marker/achievement.php?error=create_failed");
         } elseif ($result === 0) {
-            goBack("../../frontend/admin/achievement.php?error=no_changes");
+            goBack("../../frontend/admin-marker/achievement.php?error=no_changes");
         } else {
-            goBack("../../frontend/admin/achievement.php?success=created");
+            goBack("../../frontend/admin-marker/achievement.php?success=created");
         }
 
         exit;
