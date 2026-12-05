@@ -41,6 +41,11 @@ switch ($method) {
 
                 echo json_encode(["success" => true, "data" => $result]);
                 exit;
+
+            default:
+                http_response_code(400);
+                echo json_encode(["success" => false, "error" => "invalid action"]);
+                exit;
         }
 
     case "POST":
