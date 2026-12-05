@@ -15,7 +15,7 @@ $controllers = new RewardControllers($conn);
 $action = $_POST["action"] ?? $_GET["action"] ?? null;
 $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
-$imageFolder = __DIR__ . "/../../../frontend/images/rewards";
+$imageFolder = __DIR__ . "/../../images/rewards";
 
 $imagePath = "images/rewards";
 
@@ -59,7 +59,7 @@ switch ($method) {
 
     case "POST":
 
-        requireAdmin("../../../frontend/admin/rewards.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/rewards.php?auth=not_allowed");
 
         $reward_item = $_POST["reward_item"];
         $description = $_POST["description"];
@@ -68,7 +68,7 @@ switch ($method) {
         $image = saveImage("image", $imageFolder, $imagePath);
 
         if ($image === false) {
-            goBack("../../../frontend/admin.rewards.php?error=image_failed");
+            goBack("../../frontend/admin-marker/rewards.php?error=image_failed");
         }
 
         $reward = new Rewards($reward_item, $description, $points_cost, $stock, $image);
@@ -76,21 +76,21 @@ switch ($method) {
         $result = $controllers->createReward($reward);
 
         if ($result === false) {
-            goBack("../../../frontend/admin/rewards.php?error=create_failed");
+            goBack("../../frontend/admin-marker/rewards.php?error=create_failed");
         } elseif ($result === 0) {
-            goBack("../../../frontend/admin/rewards.php?error=no_changes");
+            goBack("../../frontend/admin-marker/rewards.php?error=no_changes");
         } else {
-            goBack("../../../frontend/admin/rewards.php?success=created");
+            goBack("../../frontend/admin-marker/rewards.php?success=created");
         }
 
         exit;
 
     case "PUT":
 
-        requireAdmin("../../../frontend/admin/rewards.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/rewards.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
-            goBack("../../../frontend/admin/rewards.php?id_failed=invalid_id");
+            goBack("../../frontend/admin-marker/rewards.php?id_failed=invalid_id");
         }
 
         $image = saveImage(
@@ -100,13 +100,13 @@ switch ($method) {
         );
 
         if ($image === false) {
-            goBack("../../../frontend/admin/rewards.php?error=invalid_image");
+            goBack("../../frontend/admin-marker/rewards.php?error=invalid_image");
         }
 
         $existingReward = $controllers->getRewardId($id);
 
         if (!$existingReward) {
-            goBack("../../../frontend/admin/rewards.php?error=reward_not_found");
+            goBack("../../frontend/admin-marker/rewards.php?error=reward_not_found");
         }
 
         if ($image === null) {
@@ -124,27 +124,27 @@ switch ($method) {
         $result = $controllers->updateReward($id, $reward);
 
         if ($result === false) {
-            goBack("../../../frontend/admin/rewards.php?error=update_failed");
+            goBack("../../frontend/admin-marker/rewards.php?error=update_failed");
         } else {
-            goBack("../../../frontend/admin/rewards.php?success=updated");
+            goBack("../../frontend/admin-marker/rewards.php?success=updated");
         }
 
         exit;
 
     case "DELETE":
 
-        requireAdmin("../../../frontend/admin/rewards.php?auth=not_allowed");
+        requireAdmin("../../frontend/admin-marker/rewards.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id < 0) {
-            goBack("../../../frontend/rewards.php?id_failed=invalid_id");
+            goBack("../../frontend/admin-marker/rewards.php?id_failed=invalid_id");
         }
 
         $result = $controllers->deleteReward($id);
 
         if ($result === false || $result === 0) {
-            goBack("../../../frontend/admin/rewards.php?error=delete_failed");
+            goBack("../../frontend/admin-marker/rewards.php?error=delete_failed");
         } else {
-            goBack("../../../frontend/admin/rewards.php?success=deleted");
+            goBack("../../frontend/admin-marker/rewards.php?success=deleted");
         }
 
         exit;
