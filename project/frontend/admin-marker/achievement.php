@@ -87,7 +87,7 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
     <br />
     <p>Account</p>
     <a href="profile.php"><img src="images/profile.png" alt="Reviews Submission" />Profile</a>
-    <a href="../auth/index.php"><img src="images/logout.png" alt="Reviews Submission" />Log Out</a>
+    <a href="../auth/index.html"><img src="images/logout.png" alt="Reviews Submission" />Log Out</a>
   </nav>
 
   <!-- ============ PAGE CONTENT: leaderboard Submission ============ -->
