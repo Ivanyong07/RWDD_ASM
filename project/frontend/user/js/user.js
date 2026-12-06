@@ -17,14 +17,14 @@ const API_BASE = "http://127.0.0.1:8000/backend/api";
 
 // The PHP file used for each action (inside API_BASE). Change the names to match the backend.
 const ENDPOINTS = {
-    profile: "user/profile.php",
-    challenges: "user/challenges.php",
-    submitChallenge: "user/submit_challenge.php",
-    history: "user/history.php",
-    badges: "user/badges.php",
-    rewards: "user/rewards.php",
-    redeem: "user/redeem.php",
-    leaderboard: "user/leaderboard.php"
+    profile: "profile.php",
+    challenges: "challenges.php",
+    submitChallenge: "submit_challenge.php",
+    history: "history.php",
+    badges: "badges.php",
+    rewards: "rewards.php",
+    redeem: "redeem.php",
+    leaderboard: "leaderboard.php"
 };
 
 const LOGIN_PAGE = "../auth/index.html";      // where a user who is not logged in is sent
