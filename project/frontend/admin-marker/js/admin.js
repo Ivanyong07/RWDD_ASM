@@ -14,6 +14,7 @@
 // =======================
 const API_BASE = "../../backend/api";
 const USE_SAMPLE_DATA = false;
+let currentRole = "";
 
 const ENDPOINTS = {
     users: "admin/users.php",
@@ -34,6 +35,16 @@ const PHOTO_TYPES = [
     "images/png",
     "images/webp"
 ];
+// ===============================
+// get role
+// ==============================
+async function getRole(){
+    if (!currentRole){
+        currentRole = (await request("me.php")).role;
+    }
+
+    return currentRole;
+}
 
 // ===============================
 // API_BASE

@@ -148,9 +148,11 @@ function renderAchievement(){
                     <div><dt>Requirement</dt><dd>${esc(item.requirement_value)}</dd></div>
                 </dl>
  
-                <div class="achievement-foot">
+                <div class="achievement-foot"> ${isAdmin ? `
+
                     <button onclick="openUpdateAchievementDialog(${Number(item.achievement_id)})">Edit</button>
                     <button class="del" onclick="openDeleteAchievementDialog(${Number(item.achievement_id)})">Delete</button>
+                ` : ""}
                 </div>
  
             </article>`);
@@ -174,6 +176,12 @@ applySearch(refreshAchievement);
 
 async function initializeAchievementPage(){
     try {
+
+        currentRole = await getRole();
+
+        if (currentRole != "admin"){
+            $("btnCreate").style.display = "none";
+        }
         achievements = await getAchievement();
         refreshAchievement();
     } catch (error) {
