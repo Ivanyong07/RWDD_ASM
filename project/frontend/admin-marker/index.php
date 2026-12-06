@@ -79,7 +79,7 @@ require_once "../../backend/security/admin_check.php";
         Management</a>
       <a href="challenges.php"><img src="images/challenge.png" alt="Reviews Submission" />Challenges
         Management</a>
-      <a href="achievement  .php"><img src="images/badge.png" alt="Reviews Submission" />Badges
+      <a href="achievement.php"><img src="images/badge.png" alt="Reviews Submission" />Badges
         Management</a>
 
       <a href="rewards.php"><img src="images/reward.png" alt="Reviews Submission" />Reward
