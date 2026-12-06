@@ -8,7 +8,9 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
-if ($_SESSION["role"] !== "admin" && $_SESSION["marker"] !== "marker") {
+$role = $_SESSION["role"] ?? "";
+
+if ($role !== "admin" && $role !== "marker") {
     header("Location: /RSWW/project/frontend/user/index.php");
     exit;
 }
