@@ -124,6 +124,7 @@ function openDeleteAchievementDialog(id){
 // show achievement
 // =================================
 function renderAchievement(){
+    const isAdmin = currentRole === "admin";
  
     const cards = achievements
         .filter(item => matches(item.achievement_name, item.achievement_description))

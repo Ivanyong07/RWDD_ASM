@@ -22,7 +22,7 @@ const ENDPOINTS = {
     challenge: "challenge.php",
     submission: "submission.php",
     history: "history.php",
-    badges: "achievement.php",
+    achievements: "achievement.php",
     rewards: "rewards.php",
     redeem: "redeem.php",
     leaderboard: "leaderboard.php"
@@ -109,7 +109,7 @@ async function getHistory() {
 }
 
 async function getAchievement() {
-        return (await request(ENDPOINTS.badges + "?action/all")).data;    
+    return (await request(ENDPOINTS.achievements + "?action=all")).data;    
 }
 
 // Rewards page
