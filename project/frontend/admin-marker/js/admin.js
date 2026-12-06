@@ -17,14 +17,14 @@ const USE_SAMPLE_DATA = false;
 
 const ENDPOINTS = {
     users: "admin/users.php",
-    profile: "admin/profile.php",
-    challenge: "admin/challenge.php",
-    submission: "admin/submission.php",
-    history: "admin/history.php",
-    badges: "admin/achievement.php",
-    rewards: "admin/rewards.php",
-    redeem: "admin/redeem.php",
-    leaderboard: "admin/leaderboard.php"
+    profile: "profile.php",
+    challenge: "challenge.php",
+    submission: "submission.php",
+    history: "history.php",
+    badges: "achievement.php",
+    rewards: "rewards.php",
+    redeem: "redeem.php",
+    leaderboard: "leaderboard.php"
 };
 
 const LOGIN_PAGE = "../auth/index.html";
@@ -63,65 +63,18 @@ async function request(file, options = {}) {
 // Get Data
 // ========================
 async function getSubmissions(){
-  
-    if (USE_SAMPLE_DATA) {
-      const response = await fetch("sample-data/submission.json");
 
-      if (!response.ok){
-        throw new Error(`Could not load submission (${response.status}).`);
-      }
-
-      const data = await response.json();
-
-      if (!Array.isArray(data.submission)){
-        throw new Error("The JSON file must contain a submission array");
-      }
-
-      return data.submission;
-    }
-
-    if (typeof ENDPOINTS === "undefined" || !ENDPOINTS.submission){
-      throw new Error("ENPOINTS.submission is not configured.")
-    }
-
-    if (typeof request !=="function"){
-      throw new Error("The request() API function is not loaded");
-    }
-
-    return (await request(ENDPOINTS.submission)).submission;
+    return (await request(ENDPOINTS.submission)).data;
 }
 
 
 // Leaderboard page: the top users by points, and the logged-in user's own position
 async function getLeaderboard() {
-    if (USE_SAMPLE_DATA) {
-      const response = await fetch("sample-data/leaderboard.json");
-
-      if (!response.ok){
-        throw new Error(`Could not load submission (${response.status}).`);
-      }
-
-      const data = await response.json();
-
-      return data.leaderboard;
-    }
-    const data = await request(ENDPOINTS.leaderboard);
     return { list: data.leaderboard};
 }
 
 async function getUsers(){
 
-    if (USE_SAMPLE_DATA){
-        const response = await fetch("sample-data/users.json");
-
-        if(!response.ok){
-            throw new Error(`Could not load users (${response.status})`);
-        }
-
-        const data = await response.json();
-
-        return data.users;
-    }
 
     const data = await request(ENDPOINTS.users);
 
@@ -144,9 +97,8 @@ async function getHistory() {
     return (await request(ENDPOINTS.history)).history;
 }
 
-// Badges page: every badge, with earned = true or false
 async function getAchievement() {
-    return (await request(ENDPOINTS.badges)).data;
+        return (await request(ENDPOINTS.badges + "?action/all")).data;    
 }
 
 // Rewards page

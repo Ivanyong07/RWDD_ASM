@@ -18,6 +18,8 @@ const findAchievement = id => achievements.find(achievement => Number(achievemen
 const params = new URLSearchParams(window.location.search);
 const success = params.get("success");
 const error = params.get("error");
+const auth = params.get("auth");
+const id_failed = params.get("id_failed");
 const hue = name => (String(name).charCodeAt(0) * 37) % 360;
 
 if (success){
@@ -37,11 +39,36 @@ if (error){
     const error_message = {
         create_failed: "Achievement created failed",
         update_failed: "Achievement updated failed",
-        delete_failed: "Achievement deleted failed"
+        delete_failed: "Achievement deleted failed",
+        image_failed: "Imgae upload failed",
+        no_chages: "Database no changes",
+        achievements_not_found: "Achievement not found"
     };
 
     if(error_message[error]){
         alert(error_message[error]);
+    }
+}
+
+if (auth){
+
+    const error_message = {
+        auth: "You are not allow to perform this action"
+    };
+
+    if(error_message[auth]){
+        alert(error_message[auth]);
+    }
+}
+
+if (id_failed){
+
+    const error_message = {
+        invalid_id: "You are not allow to perform this action"
+    };
+
+    if(error_message[id_failed]){
+        alert(error_message[id_failed]);
     }
 }
 
@@ -106,7 +133,7 @@ function renderAchievement(){
                 <div class="achievement-media">
                     <div class="achievement-thumb" style="--h:${hue(item.achievement_name)}">
                         ${esc(String(item.achievement_name)[0] ?? "?")}
-                        ${item.achievement_image ? `<img src="images/achievement/${esc(item.achievement_image)}" alt="" onerror="this.remove()">` : ""}
+                        ${item.achievement_image ? `<img src="../${esc(item.achievement_image)}" alt="" onerror="this.remove()">` : ""}
                     </div>
                 </div>
  

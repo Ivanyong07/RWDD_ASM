@@ -106,7 +106,7 @@ switch ($method) {
         );
 
         if ($achievement_image === false) {
-            goBack("../../frontend/admin-marker/achievement.php?error=invalid_image");
+            goBack("../../frontend/admin-marker/achievement.php?error=image_failed");
         }
 
         $existingAchievement = $controllers->getAchievementId($id);
