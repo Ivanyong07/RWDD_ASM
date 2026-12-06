@@ -103,7 +103,7 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
 
     <div class="header">
       <label class="search">
-        <img src="images/search.png" alt="Search" />
+        <img src="../images/search.png" alt="Search" />
         <input
           type="search"
           id="search"
@@ -128,7 +128,7 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
       </div>
 
       <div class="dialog-body">
-        <form action="../../backend/api/admin/achievement.php" method="POST" enctype="multipart/form-data">
+        <form action="../../backend/api/achievement.php" method="POST" enctype="multipart/form-data">
           <dl class="dialog-info">
 
 
@@ -162,7 +162,7 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
         <button class="btn-close" id="dialogUpdateClose" type="button" aria-label="Close">✕</button>
       </div>
 
-      <form action="../../backend/api/admin/achievement.php" method="POST" enctype="multipart/form-data">
+      <form action="../../backend/api/achievement.php" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="_method" value="PUT" />
         <input type="hidden" name="id" id="updateAchievementId" />
 
@@ -187,7 +187,7 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
     </dialog>
 
     <!-- hidden form for delete -->
-    <form action="../../backend/api/admin/achievement.php" method="POST" id="deleteForm">
+    <form action="../../backend/api/achievement.php" method="POST" id="deleteForm">
       <input type="hidden" name="_method" value="DELETE">
       <input type="hidden" name="id" id="deleteAchievementId">
     </form>

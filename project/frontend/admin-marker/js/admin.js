@@ -100,7 +100,7 @@ async function getProfile() {
 
 // Rank page: the challenges and what the user already sent for each
 async function getChallenges() {
-    return (await request(ENDPOINTS.challenge)).data;
+    return (await request(ENDPOINTS.challenge + "?action=all")).data;
 }
 
 // History page: points earned and spent, photos waiting or rejected

@@ -31,7 +31,6 @@ function requireAdmin(string $location = "") // only admin can perform the funct
         if ($location === "") {
             denyJson(403, "Admin only");
         }
-    } else {
         goBack($location);
     }
 }

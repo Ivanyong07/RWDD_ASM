@@ -20,13 +20,15 @@ const findChallenge = id => challenges.find(challenge => Number(challenge.challe
 const params = new URLSearchParams(window.location.search);
 const success = params.get("success");
 const error = params.get("error");
+const auth = params.get("auth");
+const id_failed = params.get("id_failed");
 const hue = name => (String(name).charCodeAt(0) * 37) % 360;
 
 if (success){
     const success_message = {
-        created: "User created successfully",
-        updated: "User updated succesfully",
-        deleted: "User deleted successfully"
+        created: "Achievement created successfully",
+        updated: "Achievement updated succesfully",
+        deleted: "Achievement deleted successfully"
     };
 
     if (success_message[success]){
@@ -39,11 +41,37 @@ if (error){
     const error_message = {
         create_failed: "Achievement created failed",
         update_failed: "Achievement updated failed",
-        delete_failed: "Achievement deleted failed"
+        delete_failed: "Achievement deleted failed",
+        challenge_not_found: "Challenge not found",
+        image_failed: "Image Failed",
+        no_chages: "Database not changes",
+        invalid_image: "Invalid Image"
     };
 
     if(error_message[error]){
         alert(error_message[error]);
+    }
+}
+
+if (auth){
+
+    const error_message = {
+        auth: "You are not allowed to perform this action"
+    };
+
+    if(error_message[auth]){
+        alert(error_message[auth]);
+    }
+}
+
+if (id_failed){
+
+    const error_message = {
+        invalid_id: "Invalid ID"
+    };
+
+    if(error_message[id_failed]){
+        alert(error_message[id_failed]);
     }
 }
 
@@ -68,6 +96,7 @@ function openViewChallengeDialog(id){
 
     $("challengeId").textContent = challenge.challenge_id;
     $("title").textContent = challenge.title;
+    $("quantity").textContent = challenge.quantity;
     $("description").textContent = challenge.description;
     $("category").textContent = challenge.category;
     $("pointsReward").textContent = challenge.points_reward;
@@ -75,6 +104,9 @@ function openViewChallengeDialog(id){
     $("deadline").textContent = challenge.deadline;
     $("location").textContent = challenge.location;
     $("image").textContent = challenge.image;
+
+    $("image").src = challenge.image ? "../" + challenge.image : "";
+    $("image").style.display = challenge.image ? "" : "none";
 
 
     viewDialog.showModal();
@@ -95,12 +127,12 @@ function openUpdateChallengeDialog(id){
 
     $("updateChallengeId").value = challenge.challenge_id;
     $("updateTitle").value = challenge.title;
+    $("updateQuantity").value = challenge.quantity;
     $("updateDescription").value = challenge.description;
     $("updateCategory").value = challenge.category;
     $("updatePointsReward").value = challenge.points_reward;
     $("updateXpReward").value = challenge.xp_reward;
-    $("updateDeadline").value = challenge.deadline;
-    $("updateImage").value = challenge.image;
+    $("updateDeadline").value = String(challenge.deadline).replace(" ", "T").slice(0, 16);
     $("updateLocation").value = challenge.location;
 
     updateDialog.showModal();
@@ -114,6 +146,8 @@ function openCreateChallengeDialog(){
 // ===========================
 
 function renderChallengeTable(){
+
+    const isAdmin = currentRole === "admin";
     challengeBody.innerHTML = "";
 
 
@@ -130,9 +164,12 @@ function renderChallengeTable(){
                 <td>${item.deadline}</td>
                 <td>${item.created_by}</td>
                 <td>
+                
                 <button data-view="${item.challenge_id}">View</button>
+                ${isAdmin ? `
                 <button data-update="${item.challenge_id}">Update</button>
                 <button data-delete="${item.challenge_id}">Delete</button>
+                `: ""}
                 </td>
             </tr>
         `
@@ -193,8 +230,20 @@ function refreshChallengeTable(){
 applySearch(refreshChallengeTable);
 
 async function initializeChallengePage(){
-    challenges = await getChallenges();
-    refreshChallengeTable();
+
+    try{
+        currentRole = await getRole();
+
+        if (currentRole != "admin"){
+            btnCreateChallenge.style.display = "none";
+        }
+        challenges = await getChallenges();
+        refreshChallengeTable();
+    } catch (error){
+        console.error(error);
+        challengeBody.innerHTML = `<p class="ach-empty">Could not load challenges: ${esc(error.message)}</p>`;
+    }
+    
 }
 
 initializeChallengePage();

@@ -77,7 +77,7 @@ require_once "../../backend/security/admin_check.php";
       Management</a>
     <a href="challenges.php"><img src="images/challenge.png" alt="Reviews Submission" />Challenges
       Management</a>
-    <a href="badges.php"><img src="images/badge.png" alt="Reviews Submission" />Badges
+    <a href="achievement.php"><img src="images/badge.png" alt="Reviews Submission" />Achievements
       Management</a>
 
     <a href="rewards.php"><img src="images/reward.png" alt="Reviews Submission" />Reward
@@ -87,7 +87,7 @@ require_once "../../backend/security/admin_check.php";
     <br />
     <p>Account</p>
     <a href="profile.php"><img src="images/profile.png" alt="Reviews Submission" />Profile</a>
-    <a href="../auth/index.php"><img src="images/logout.png" alt="Reviews Submission" />Log Out</a>
+    <a href="../auth/index.html"><img src="images/logout.png" alt="Reviews Submission" />Log Out</a>
   </nav>
   <!-- ============ PAGE CONTENT: leaderboard Submission ============ -->
   <main class="main">

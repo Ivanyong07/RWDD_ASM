@@ -59,7 +59,7 @@ require_once "../../backend/security/admin_check.php";
           <b id="menuRank"></b>
         </div>
 
-        <a href="../auth/index.php">Log Out</a>
+        <a href="../auth/index.html">Log Out</a>
       </div>
 
     </div>
@@ -196,9 +196,10 @@ require_once "../../backend/security/admin_check.php";
       <div class="dialog-body">
 
         <form
-          action="../../backend/api/admin/challenge.php"
+          action="../../backend/api/challenge.php"
           method="POST"
           enctype="multipart/form-data">
+          <input type="hidden" name="action" value="create">
 
           <dl class="dialog-info">
 
@@ -283,8 +284,8 @@ require_once "../../backend/security/admin_check.php";
             <dt>Location</dt>
             <dd>
               <select name="location" id="createLocation" required>
-                <option value="block_c">Block C</option>
-                <option value="block_a">Block A</option>
+                <option value="block c">block C</option>
+                <option value="block a">block A</option>
               </select>
             </dd>
 
@@ -323,6 +324,9 @@ require_once "../../backend/security/admin_check.php";
 
           <dt>Title</dt>
           <dd id="title"></dd>
+
+          <dt>Title</dt>
+          <dd id="quantity"></dd>
 
           <dt>Description</dt>
           <dd id="description"></dd>
@@ -368,7 +372,7 @@ require_once "../../backend/security/admin_check.php";
       <div class="dialog-body">
 
         <form
-          action="../../backend/api/admin/challenge.php"
+          action="../../backend/api/challenge.php"
           method="POST"
           enctype="multipart/form-data">
 
@@ -381,7 +385,7 @@ require_once "../../backend/security/admin_check.php";
               <input
                 type="text"
                 id="updateChallengeId"
-                name="challenge_id"
+                name="id"
                 readonly>
             </dd>
 
@@ -391,6 +395,16 @@ require_once "../../backend/security/admin_check.php";
                 type="text"
                 id="updateTitle"
                 name="title"
+                required>
+            </dd>
+
+            <dt>Quantity</dt>
+            <dd>
+              <input
+                type="number"
+                id="updateQuantity"
+                name="quantity"
+                min="1"
                 required>
             </dd>
 
@@ -451,9 +465,9 @@ require_once "../../backend/security/admin_check.php";
             <dt>Location</dt>
             <dd>
               <select id="updateLocation" name="location" required>
-                <option value="level_a">Level A</option>
-                <option value="level_b">Level B</option>
-                <option value="level_c">Level C</option>
+                <option value="block a">block a</option>
+                <option value="block b">block b</option>
+                <option value="block c">block c</option>
               </select>
             </dd>
 
@@ -466,7 +480,7 @@ require_once "../../backend/security/admin_check.php";
     </dialog>
   </main>
 
-  <form action="../../backend/api/admin/challenge.php" method="POST" id="deleteForm">
+  <form action="../../backend/api/challenge.php" method="POST" id="deleteForm">
     <input type="hidden" name="_method" value="DELETE">
     <input type="hidden" name="id" id="deleteChallengeId">
   </form>

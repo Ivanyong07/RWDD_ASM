@@ -42,6 +42,11 @@ switch ($method) {
 
                 echo json_encode(["success" => true, "data" => $result]);
                 exit;
+
+            default:
+                http_response_code(400);
+                echo json_encode(["success" => false, "error" => "invalid action"]);
+                exit;
         }
         break;
 
@@ -132,7 +137,7 @@ switch ($method) {
         $image = saveImage("image", $imageFolder, $imagePath);
 
         if ($image === false) {
-            goBack("../../frontend/admin-marker/challenges.php?invaid_image");
+            goBack("../../frontend/admin-marker/challenges.php?error=invalid_image");
         }
 
         $existingChallenge = $controllers->getChallengeId($id);
@@ -154,15 +159,15 @@ switch ($method) {
             (int)$_POST["xp_reward"],
             $_POST["deadline"],
             $_POST["location"],
-            (int)$_SESSION["created_by"],
+            (int)$existingChallenge["created_by"],
             $image
         );
 
         $result = $controllers->updateChallenge($id, $challenge);
         if ($result === false) {
-            goBack("../../frontend/admin-marker/challenge.php?error=update_failed");
+            goBack("../../frontend/admin-marker/challenges.php?error=update_failed");
         } else {
-            goBack("../../frontend/admin-marker/challenge.php?success=updated");
+            goBack("../../frontend/admin-marker/challenges.php?success=updated");
         }
 
         exit;
@@ -172,7 +177,7 @@ switch ($method) {
         requireAdmin("../../frontend/admin-marker/challenges.php?auth=not_allowed");
 
         if ($id === false || $id === null || $id <= 0) {
-            goBack("../../frontend/challenges.php?id_failed=invalid_id");
+            goBack("../../frontend/admin-marker/challenges.php?id_failed=invalid_id");
         }
 
         $result = $controllers->deleteChallenge($id);
