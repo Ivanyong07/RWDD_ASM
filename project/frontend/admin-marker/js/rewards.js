@@ -137,7 +137,7 @@ function renderReward(){
                 <div class="reward-media">
                     <div class="reward-thumb" style="--h:${hue(item.reward_item)}">
                         ${esc(String(item.reward_item)[0] ?? "?")}
-                        ${item.image ? `<img src="images/reward/${esc(item.image)}" alt="" onerror="this.remove()">` : ""}
+                        ${item.image ? `<img src="../${esc(item.image)}" alt="" onerror="this.remove()">` : ""}
                     </div>
                 </div>
 

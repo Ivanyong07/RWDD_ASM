@@ -27,7 +27,7 @@ switch ($method) {
             case "all":
 
 
-                requireAdminOrMarker();
+                requireLogin();
 
                 $result = $controllers->getAllReward();
 
