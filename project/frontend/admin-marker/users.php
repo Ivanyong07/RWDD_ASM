@@ -22,15 +22,6 @@ require_once "../../backend/security/admin_check.php";
 </head>
 
 <body>
-  <div id="swap">
-    <div class="band"></div>
-    <div class="band"></div>
-    <div class="band">
-      <h1>Fun Collectors</h1>
-    </div>
-    <div class="band"></div>
-  </div>
-
   <header class="topbar">
     <a href="index.php" class="brand">
       <span class="logo">
@@ -64,35 +55,32 @@ require_once "../../backend/security/admin_check.php";
   <nav class="sidebar" aria-label="Dashboard">
     <p>Review</p>
     <a href="index.php">
-      <img src="images/review.png" alt="Reviews Submission" />
+      <img src="../images/review.png" alt="Reviews Submission" />
       Reviews Submission
     </a>
     <a href="leaderboard.php"><img
-        src="images/leaderboard.png"
+        src="../images/leaderboard.png"
         alt="Reviews Submission" />Leaderboard</a>
-    <a href="history.php"><img src="images/history.png" alt="Reviews Submission" />History</a>
+    <a href="history.php"><img src="../images/history.png" alt="Reviews Submission" />History</a>
     <br />
     <br />
     <p>Management</p>
-    <a href="users.php" class="active" aria-current="page"><img src="images/user.png" alt="Reviews Submission" />User
+    <a href="users.php" class="active" aria-current="page"><img src="../images/user.png" alt="Reviews Submission" />User
       Management</a>
-    <a href="challenges.php"><img src="images/challenge.png" alt="Reviews Submission" />Challenges
+    <a href="challenges.php"><img src="../images/challenge.png" alt="Reviews Submission" />Challenges
       Management</a>
-    <a href="badges.php"><img src="images/badge.png" alt="Reviews Submission" />Badges
+    <a href="achievement.php"><img src="../images/badge.png" alt="Reviews Submission" />Achievement
       Management</a>
 
-    <a href="rewards.php"><img src="images/reward.png" alt="Reviews Submission" />Reward
+    <a href="rewards.php"><img src="../images/reward.png" alt="Reviews Submission" />Reward
       Management</a>
 
     <br />
     <br />
     <p>Account</p>
-    <a href="profile.php"><img src="images/profile.png" alt="Reviews Submission" />Profile</a>
-    <a href="../auth/index.php"><img src="images/logout.png" alt="Reviews Submission" />Log Out</a>
+    <a href="profile.php"><img src="../images/profile.png" alt="Reviews Submission" />Profile</a>
+    <a href="../auth/index.html"><img src="../images/logout.png" alt="Reviews Submission" />Log Out</a>
   </nav>
-
-
-
 
   <!-- ============ PAGE CONTENT: leaderboard Submission ============ -->
   <main class="main">
@@ -104,7 +92,7 @@ require_once "../../backend/security/admin_check.php";
     <!-- Header -->
     <div class="header">
       <label class="search">
-        <img src="images/search.png" alt="Search" />
+        <img src="../images/search.png" alt="Search" />
         <input
           type="search"
           id="search"

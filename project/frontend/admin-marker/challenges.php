@@ -22,16 +22,6 @@ require_once "../../backend/security/admin_check.php";
 
 <body>
 
-  <!-- Loading Transition -->
-  <div id="swap">
-    <div class="band"></div>
-    <div class="band"></div>
-    <div class="band">
-      <h1>Fun Collectors</h1>
-    </div>
-    <div class="band"></div>
-  </div>
-
   <!-- Header -->
   <header class="topbar">
 
@@ -72,17 +62,17 @@ require_once "../../backend/security/admin_check.php";
     <p>Review</p>
 
     <a href="index.html">
-      <img src="images/review.php" alt="">
+      <img src="../images/review.php" alt="">
       Reviews Submission
     </a>
 
     <a href="leaderboard.html">
-      <img src="images/leaderboard.png" alt="">
+      <img src="../images/leaderboard.png" alt="">
       Leaderboard
     </a>
 
     <a href="history.php">
-      <img src="images/history.png" alt="">
+      <img src="../images/history.png" alt="">
       History
     </a>
 
@@ -91,22 +81,22 @@ require_once "../../backend/security/admin_check.php";
     <p>Management</p>
 
     <a href="users.php">
-      <img src="images/user.png" alt="">
+      <img src="../images/user.png" alt="">
       User Management
     </a>
 
     <a href="challenges.php" class="active" aria-current="page">
-      <img src="images/challenge.png" alt="">
+      <img src="../images/challenge.png" alt="">
       Challenges Management
     </a>
 
     <a href="achievement.php">
-      <img src="images/badge.png" alt="">
-      Badges Management
+      <img src="../images/badge.png" alt="">
+      Achievement Management
     </a>
 
     <a href="rewards.php">
-      <img src="images/reward.png" alt="">
+      <img src="../images/reward.png" alt="">
       Reward Management
     </a>
 
@@ -115,12 +105,12 @@ require_once "../../backend/security/admin_check.php";
     <p>Account</p>
 
     <a href="profile.php">
-      <img src="images/profile.png" alt="">
+      <img src="../images/profile.png" alt="">
       Profile
     </a>
 
-    <a href="../auth/index.php">
-      <img src="images/logout.png" alt="">
+    <a href="../auth/index.html">
+      <img src="../images/logout.png" alt="">
       Log Out
     </a>
 
@@ -140,7 +130,7 @@ require_once "../../backend/security/admin_check.php";
     <div class="header">
 
       <label class="search">
-        <img src="images/search.png" alt="">
+        <img src="../images/search.png" alt="">
 
         <input
           type="search"

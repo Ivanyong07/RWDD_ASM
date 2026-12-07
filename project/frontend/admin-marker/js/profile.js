@@ -33,7 +33,6 @@ if (params.toString()) {
 function renderProfile() {
     $("profileName").textContent = profile.username;
     $("profileRole").textContent = profile.role;
-    $("profileAvatar").textContent = String(profile.username)[0]?.toUpperCase() ?? "?";
 }
 
 function renderAbout() {
