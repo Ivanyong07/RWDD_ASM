@@ -21,11 +21,13 @@ const ENDPOINTS = {
     profile: "profile.php",
     challenge: "challenge.php",
     submission: "submission.php",
-    history: "history.php",
+    rank: "rank.php",
     achievements: "achievement.php",
     rewards: "rewards.php",
     redeem: "redeem.php",
-    leaderboard: "leaderboard.php"
+    leaderboard: "leaderboard.php",
+    user_achievement: "user_achievement.php",
+    redemption: "redemption.php"
 };
 
 const LOGIN_PAGE = "../auth/index.html";
@@ -77,25 +79,34 @@ async function getSubmissions(){
 
     return (await request(ENDPOINTS.submission)).data;
 }
-
-
 // Leaderboard page: the top users by points, and the logged-in user's own position
 async function getLeaderboard() {
-    return { list: data.leaderboard};
+    return (await request(ENDPOINTS.leaderboard + "?action=all"));
 }
 
 async function getUsers(){
+    return (await request(ENDPOINTS.users));
+}
 
+async function getProfile() {
+    return (await request(ENDPOINTS.profile)).data;
+}
 
-    const data = await request(ENDPOINTS.users);
+async function getRank(){
+    return (await request(ENDPOINTS.rank + "?action=all")).data;
+}
 
-    return data.data;
+async function getUserAchievement(){
+    return (await request(ENDPOINTS.user_achievement + "?action=history")).data;
 }
 
 
-// name, picture, points, rank, next rank, all ranks and numbers (used by every page)
-async function getProfile() {
-    return USE_SAMPLE_DATA ? sampleProfile() : request(ENDPOINTS.profile);
+async function getSubmissions(){
+    return (await request(ENDPOINTS.submission + "?action=all")).data;
+}
+
+async function getRedemption(){
+    return (await request(ENDPOINTS.redemption + "?action=all")).data;
 }
 
 // Rank page: the challenges and what the user already sent for each
