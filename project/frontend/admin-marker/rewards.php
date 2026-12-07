@@ -32,7 +32,7 @@ require_once "../../backend/security/admin_check.php";
   </div>
 
   <header class="topbar">
-    <a href="index.html" class="brand">
+    <a href="index.php" class="brand">
       <span class="logo">
         <img src="../images/lee.jpeg" alt="Fun Collectors Logo" />
       </span>
@@ -56,7 +56,7 @@ require_once "../../backend/security/admin_check.php";
 
       <div class="menu" id="userMenu" hidden>
         <div class="menu-info"><b id="menuRank"></b></div>
-        <a href="../auth/index.html">Log Out</a>
+        <a href="../auth/index.php">Log Out</a>
       </div>
     </div>
   </header>
@@ -78,7 +78,7 @@ require_once "../../backend/security/admin_check.php";
       Management</a>
     <a href="challenges.php"><img src="images/challenge.png" alt="Reviews Submission" />Challenges
       Management</a>
-    <a href="badges.php"><img src="images/badge.png" alt="Reviews Submission" />Badges
+    <a href="achievement.php"><img src="images/badge.png" alt="Reviews Submission" />Badges
       Management</a>
 
     <a href="rewards.php" class="active" aria-current="page"><img src="images/reward.png" alt="Reviews Submission" />Reward
@@ -112,7 +112,7 @@ require_once "../../backend/security/admin_check.php";
       <button class="btn-create" id="btnCreate">Create</button>
     </div>
 
-    <div id="rewards" class="reward-grid"></div>
+    <div id="cards" class="reward-grid"></div>
 
     <!-- Create -->
     <dialog id="createDialog">

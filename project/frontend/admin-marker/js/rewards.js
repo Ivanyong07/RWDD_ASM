@@ -16,14 +16,16 @@ const findReward = id => rewards.find(reward => Number(reward.reward_id) === Num
 const params = new URLSearchParams(window.location.search);
 const success = params.get("success");
 const error = params.get("error");
+const auth = params.get("auth");
+const id_failed = params.get("id_failed");
 const hue = name => (String(name).charCodeAt(0) * 37) % 360;
 
 if (success){
     const success_message = {
-        created: "Reward created successfully",
-        updated: "Reward updated successfully",
-        deleted: "Reward deleted successfully"
-    }
+        created: "Achievement created successfully",
+        updated: "Achievement updated succesfully",
+        deleted: "Achievement deleted successfully"
+    };
 
     if (success_message[success]){
         alert(success_message[success]);
@@ -35,11 +37,37 @@ if (error){
     const error_message = {
         create_failed: "Achievement created failed",
         update_failed: "Achievement updated failed",
-        delete_failed: "Achievement deleted failed"
+        delete_failed: "Achievement deleted failed",
+        reward_not_found: "Challenge not found",
+        image_failed: "Image Failed",
+        no_chages: "Database not changes",
+        invalid_image: "Invalid Image"
     };
 
     if(error_message[error]){
         alert(error_message[error]);
+    }
+}
+
+if (auth){
+
+    const error_message = {
+        not_allowed: "You are not allowed to perform this action"
+    };
+
+    if(error_message[auth]){
+        alert(error_message[auth]);
+    }
+}
+
+if (id_failed){
+
+    const error_message = {
+        invalid_id: "Invalid ID"
+    };
+
+    if(error_message[id_failed]){
+        alert(error_message[id_failed]);
     }
 }
 
@@ -99,6 +127,8 @@ function openDeleteRewardDialog(id){
 // =================================
 function renderReward(){
 
+    const isAdmin = currentRole === "admin";
+
     const cards = rewards
         .filter(item => matches(item.reward_item, item.description))
         .map(item => `
@@ -123,14 +153,16 @@ function renderReward(){
                     <div><dt>In stock</dt><dd class="${Number(item.stock) === 0 ? "bad" : ""}">${Number(item.stock) === 0 ? "Out of stock" : esc(item.stock)}</dd></div>
                 </dl>
 
+                ${isAdmin ? `
                 <div class="reward-foot">
                     <button onclick="openUpdateRewardDialog(${Number(item.reward_id)})">Edit</button>
                     <button class="del" onclick="openDeleteRewardDialog(${Number(item.reward_id)})">Delete</button>
                 </div>
+                `: ""}
 
             </article>`);
 
-    $("rewards").innerHTML = cards.length ? cards.join("") : '<p class="reward-empty">No rewards found.</p>';
+    $("cards").innerHTML = cards.length ? cards.join("") : '<p class="reward-empty">No rewards found.</p>';
 }
 
 // ================================
@@ -149,11 +181,16 @@ applySearch(refreshReward);
 
 async function initializeRewardPage() {
     try {
+        currentRole = await getRole();
+
+        if (currentRole != "admin"){
+            $("btnCreate").style.display = "none";
+        }
         rewards = await getRewards();
         refreshReward();
     } catch(error){
         console.error(error);
-        $("message").innerHTML = cards.length ? cards.join("") : '<p class="reward-empty">No rewards found.</p>';
+        $("message").innerHTML = `<p class="reward-empty">Could not load rewards: ${esc(error.message)}</p>`;
     }
 }
 

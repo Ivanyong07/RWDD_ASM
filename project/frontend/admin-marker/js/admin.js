@@ -114,7 +114,7 @@ async function getAchievement() {
 
 // Rewards page
 async function getRewards() {
-    return (await request(ENDPOINTS.rewards)).data;
+    return (await request(ENDPOINTS.rewards + "?action=all")).data;
 }
 
 
