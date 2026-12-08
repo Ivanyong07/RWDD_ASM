@@ -189,98 +189,23 @@ stat
     color: var(--muted);
 }
 
-.piechart{}
-
-.barChart{}
-
-.searchBar{}
-
-.btn{}
-
-/* 
-===========================
-swap
-=========================== */
-
-#swap{
-    z-index: 2000;
-    position: fixed;
-    inset: 0;
-}
-
-.band{
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 25%;
-    background: #191f1d;
-    transform: translateX(-100%);
-}
-
-.band.play{
-    animation: swapIn 0.5s ease forwards;
-
-}
-
-.band.play-back{
-    animation: swapOut 0.5s ease both;
-}
-
-.band:nth-child(1){
-    top: 0%;
-    animation-delay: 0s;
-}
-
-.band:nth-child(2){
-    top: 25%;
-    animation-delay: 0.08s;
-}
-
-.band:nth-child(3){
-    top: 50%;
-    animation-delay: 0.16s;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.band:nth-child(4){
-    top: 75%;
-    animation-delay: 0.24s;
-}
-
-
-@keyframes swapIn {
-    from{
-        transform: translateX(-100%);
-    } to {
-        transform: translateX(0%);
-    }
-}
-
-@keyframes swapOut{
-    from{
-        transform: translateX(0%);
-    } to {
-        transform:translateX(-100%) ;
-    }
-}
-
 /* =====================================
 Top Bar
 ==================================== */
 
 .topbar {
   position: fixed;
-  top: 0; left: 0; right: 0;
-  height: var(--topbar-h);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 0 24px;
-  background: var(--dark);
-  color: #fff;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    height: calc(var(--top-h) + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0px) 28px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
 }
 
 .brand{
@@ -414,6 +339,7 @@ sidebar
     font-weight: 600;
     color: var(--muted);
     border-radius: 12px;
+    font-size: 13px;
 }
 
 .sidebar img{
