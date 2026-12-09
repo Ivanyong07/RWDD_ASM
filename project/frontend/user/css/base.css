@@ -31,7 +31,7 @@
 
     /* sizes of the bars */
     --top-h: 68px;
-    --side-w: 232px;
+    --side-w: 270px;
     --nav-h: 68px;
 
     --font: "Figtree", system-ui, sans-serif;
@@ -79,6 +79,13 @@ img:not([src]) {                 /* a picture slot with no file yet stays empty 
 a {
     color: inherit;
     text-decoration: none;
+}
+
+p{
+    margin: 0;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 13px;
 }
 
 button, input {

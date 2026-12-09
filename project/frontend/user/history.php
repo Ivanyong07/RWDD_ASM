@@ -66,7 +66,7 @@ require_once "../../backend/security/user_check.php";
           <div class="menu-info"><b id="menuRank"></b><span class="muted" id="menuPts"></span></div>
           <button id="demoApprove" hidden>Demo: approve my pending photos</button>
           <!-- BACKEND: the logout should also end the session -->
-          <a href="../auth/index.php">Log out</a>
+          <a href="../auth/index.html">Log out</a>
         </div>
       </div>
     </div>
@@ -74,6 +74,7 @@ require_once "../../backend/security/user_check.php";
 
   <!-- 3. MENU: sidebar on a computer, bar at the bottom on a tablet or phone (same in every page) -->
   <nav class="sidebar" aria-label="Dashboard">
+    <p>Challenge & Submission</p>
     <a href="index.php">
       <img src="../images/challenge.png" alt="Challenges">
       Challenge
@@ -82,6 +83,9 @@ require_once "../../backend/security/user_check.php";
       <img src="../images/history.png" alt="History">
       History
     </a>
+    <br>
+    <br>
+    <p>Fun Collectors Hub</p>
     <a href="achievement.php">
       <img src="../images/badge.png" alt="Achievement">
       Achievements
@@ -94,8 +98,16 @@ require_once "../../backend/security/user_check.php";
       <img src="../images/leaderboard.png" alt="Leaderboard">
       Leaderboard
     </a>
+
+    <br>
+    <br>
+    <p>Account</p>
     <a href="profile.php">
       <img src="../images/profile.png" alt="Profile">
+      Profile
+    </a>
+    <a href="../auth/index.html">
+      <img src="../images/logout.png" alt="Log Out">
       Profile
     </a>
   </nav>
