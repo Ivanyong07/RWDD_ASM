@@ -7,28 +7,22 @@
 =================================
 */
 
-/* ---------- 1. SETTINGS OF THIS PAGE ---------- */
+let profile = []
+let leaderboard = [];
+let achievements = [];
+let rewards = []
+let rank = [];
+let myLeaderboard = [];
+let redemptions = [];
 
-// The cover picture behind the profile picture, left blank (for example "profile-cover.jpeg" inside images/)
-const COVER_PICTURE = "";
+let activeTab = "overview";
 
-// Icons used only on this page (the shared icons are in icons.js)
-const P_ICON = {
-    flag: '<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" /></svg>',
-    medal: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" /><path d="M8.5 14L7 22l5-3 5 3-1.5-8" /></svg>',
-    trophy: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" /></svg>',
-    podium: '<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21v-8h4v8M10 21V8h4v13M15 21v-5h4v5" /></svg>'
-};
-
-/* ---------- 2. PAGE DATA ---------- */
-let history = [];                       // from getHistory() in api.js
-let badges = [];                        // from getBadges() in api.js
-let board = { list: [], me: null };     // from getLeaderboard() in api.js (only used for the position)
-let activeTab = "overview";             // overview or badges
-
-/* ---------- 3. LOAD THE DATA, THEN DRAW THE PAGE ---------- */
 async function loadAndRender() {
-    [history, badges, board] = await Promise.all([getHistory(), getBadges(), getLeaderboard()]);
+    [history, badges, board] = await Promise.all([getMyAchievement(), 
+        getLeaderboard(), getMyRedemption(), getMyRewards(), 
+        getMyUserAchievement(), getMyRedemption(),
+        getMyRank(), getMyLeaderboard(), getProfile()]);
+
     render();
 }
 
