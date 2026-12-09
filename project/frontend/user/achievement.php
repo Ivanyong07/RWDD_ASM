@@ -102,7 +102,7 @@ require_once "../../backend/security/user_check.php";
       </svg>
       History
     </a>
-    <a href="badges.php" class="active" aria-current="page">
+    <a href="achievement.php" class="active" aria-current="page">
       <svg viewBox="0 0 24 24">
         <circle cx="12" cy="9" r="6" />
         <path d="M8.5 14L7 22l5-3 5 3-1.5-8" />
@@ -166,6 +166,11 @@ require_once "../../backend/security/user_check.php";
         <h2>Your badges</h2>
       </div>
       <div class="grid" id="badgeGrid"></div>
+      <div class="section-head">
+        <h2>Available badges</h2>
+        <p class="muted">Click a badge to unlock it if you have enough XP.</p>
+      </div>
+      <div class="grid" id="availableGrid"></div>
     </div>
   </main>
 
@@ -174,7 +179,7 @@ require_once "../../backend/security/user_check.php";
 
   <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
   <script src="js/user.js"></script>
-  <script src="js/badges.js"></script>
+  <script src="js/achievement.js"></script>
 </body>
 
 </html>

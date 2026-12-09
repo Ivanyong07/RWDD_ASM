@@ -6,42 +6,6 @@
 * Description : The few animations: opening picture, fade-in, hover and toast
 =================================
 */
-
-/* ---------- 1. OPENING PICTURE: strips that wipe left (made by js/effects.js) ---------- */
-#splash {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-}
-
-#splash .slice {
-    position: absolute;
-    inset: 0;
-    background: var(--green) center / cover no-repeat;
-    transition: transform 0.6s cubic-bezier(0.77, 0, 0.18, 1);
-    transition-delay: calc(var(--i) * 90ms);          /* each strip starts a little later */
-}
-
-#splash.wipe-left .slice {
-    transform: translateX(-100%);
-}
-
-.splash-brand {                                       /* shown only when there is no opening picture */
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    font-size: 2.4rem;
-    font-weight: 700;
-    color: #fff;
-    transition: opacity 0.3s;
-}
-
-#splash.wipe-left .splash-brand {
-    opacity: 0;
-}
-
 /* ---------- 2. SMALL LEAVES MOVING IN THE BACKGROUND (made by js/effects.js) ---------- */
 #leaves {
     position: fixed;

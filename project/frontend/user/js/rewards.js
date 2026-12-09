@@ -7,59 +7,110 @@
 =================================
 */
 
-/* ---------- 1. PAGE DATA ---------- */
-let rewards = [];                       // from getRewards() in api.js
 
-/* ---------- 2. LOAD THE DATA, THEN DRAW THE PAGE ---------- */
-async function loadAndRender() {
-    rewards = await getRewards();
-    render();
+let rewards = [];
+let myRewards = [];
+const hue = name => (String(name).charCodeAt(0) * 37) % 360;
+
+function renderRewards() {
+    const redeemedIds = myRewards.map(item => Number(item.reward_id));
+
+    const available = rewards.filter(item =>
+        !redeemedIds.includes(Number(item.reward_id)) &&
+        matches(item.reward_item, item.description)
+    );
+
+    // Create both grids inside the existing rewardGrid element
+    $("rewardGrid").innerHTML = `
+        <section>
+            <div class="section-head"><h2>Available rewards</h2></div>
+            <div class="grid" id="availableGrid"></div>
+        </section>
+        <section>
+            <div class="section-head"><h2>Already redeemed</h2></div>
+            <div class="grid" id="redeemedGrid"></div>
+        </section>
+    `;
+
+    $("redeemedGrid").innerHTML = myRewards.length
+        ? myRewards.map(item => `
+            <article class="card reward-card item fade">
+              <div class="photo">
+                ${item.image
+                    ? `<img src="../${item.image}" alt="" onerror="this.remove()">`
+                    : ""}
+              </div>
+              <h3>${item.reward_item}</h3>
+              <p class="muted">ID: ${item.reward_id}</p>
+              <p>${item.description}</p>
+              <p class="muted">Cost: ${item.points_cost} points</p>
+              <p><b>Redeemed</b></p>
+            </article>`).join("")
+        : '<p class="muted">No rewards redeemed yet.</p>';
+
+    $("availableGrid").innerHTML = available.length
+        ? available.map(item => `
+            <article class="card reward-card item fade locked">
+              <div class="photo">
+                ${item.image
+                    ? `<img src="../${item.image}" alt="" onerror="this.remove()">`
+                    : ""}
+              </div>
+              <h3>${item.reward_item}</h3>
+              <p class="muted">ID: ${item.reward_id}</p>
+              <p>${item.description}</p>
+              <p class="muted">Cost: ${item.points_cost} points</p>
+              <p class="muted">Stock: ${item.stock}</p>
+              <button type="button" class="btn-unlock" data-unlock="${Number(item.reward_id)}">
+                Redeem
+              </button>
+            </article>`).join("")
+        : '<p class="muted">No more rewards available.</p>';
 }
 
-/* ---------- 3. REDEEM A REWARD (the backend checks the rank and the points too) ---------- */
-async function redeem(id) {
+async function loadRewards() {
+
+    rewards = await getRewards() || [];
+
+    myRewards = await getMyRewards() || [];
+
+    renderRewards();
+}
+
+$("rewardGrid").addEventListener("click", async event => {
+    const btn = event.target.closest(".btn-unlock");
+
+    if (!btn) return;
+
+    btn.disabled = true;   // stop double clicks
+
     try {
-        const result = await redeemReward(id);
-        showToast(result.message);
-        showNewBadges(result.new_badges);
-        startPage(loadAndRender, true);                  // refresh the balance and the buttons
+        const result = await redeemReward(btn.dataset.unlock);
+
+        alert(result.message);
+
+        if (result.success) {
+            await loadRewards();
+            return;
+        }
     } catch (error) {
-        showToast(error.message);
+        console.error(error);
+        alert(error.message);
+    }
+
+    btn.disabled = false;
+});
+
+applySearch(renderRewards);
+
+async function initializeRewardPage(){
+    try {
+        await loadRewards();
+    } catch (error){
+        console.error(error);
+        $("rewardGrid").innerHTML = `<p class="muted">Could not load rewards: ${error.message}</p>`;
     }
 }
 
-/* ---------- 4. DRAW THE PAGE ---------- */
-function render() {
-    $("balancePoints").dataset.count = profile.points;
+initializeRewardPage();
 
-    $("rewardGrid").innerHTML = rewards.map(reward => {
-        const rankTooLow = profile.rank.level < reward.min_level;      // the user's rank is too low
-        const notEnough = profile.points < reward.cost;                // not enough points
-        const needed = profile.ranks.find(rank => rank.level === reward.min_level);
-
-        return `
-        <article class="card reward-card item fade lift ${rankTooLow ? "locked" : ""}">
-          <div class="photo">${photo(reward.image, reward.name)}</div>
-          <h3 class="card-title">${escapeHtml(reward.name)}</h3>
-          <p class="card-text">${escapeHtml(reward.description)}</p>
-          <div class="card-meta">
-            <span class="chip chip--amber">${ICON.star} ${reward.cost} points</span>
-            ${rankTooLow ? `<span class="chip">${ICON.lock} ${escapeHtml(needed.name)} rank</span>` : ""}
-          </div>
-          <button class="btn btn--full" data-reward="${reward.id}" ${rankTooLow || notEnough ? "disabled" : ""}>
-            ${rankTooLow ? "Locked" : notEnough ? "Need " + (reward.cost - profile.points) + " more points" : "Redeem"}
-          </button>
-        </article>`;
-    }).join("");
-
-    applySearch();
-}
-
-/* ---------- 5. EVENTS ---------- */
-$("rewardGrid").addEventListener("click", event => {
-    const button = event.target.closest("[data-reward]");
-    if (button && !button.disabled) redeem(button.dataset.reward);
-});
-
-/* ---------- 6. START ---------- */
-startPage(loadAndRender);

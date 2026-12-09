@@ -19,42 +19,44 @@ class UserAchievementControllers
         $this->conn = $conn;
     }
 
-    public function checkAndUnlockedAchievement(int $user_id, int $achievement_id)
+    public function checkAndUnlockedAchievement(int $user_id, int $achievement_id, int $season_id)
     {
-        // 1. Count approved submissions
-        $stmt = mysqli_prepare($this->conn, "SELECT COUNT(*) AS total_submission FROM submissions WHERE user_id = ? AND status = 'approved'");
-
-        mysqli_stmt_bind_param($stmt, "i", $user_id);
-        mysqli_stmt_execute($stmt);
-
-        $total_submission = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))["total_submission"];
-
-        // 2. Check achievement requirement
+        // 1. get the achievement
         $stmt = mysqli_prepare($this->conn, "SELECT requirement_value FROM achievement WHERE achievement_id = ?");
-
         mysqli_stmt_bind_param($stmt, "i", $achievement_id);
         mysqli_stmt_execute($stmt);
-
         $achievement = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
-        if (!$achievement || $total_submission < $achievement["requirement_value"]) {
-            return [
-                "success" => false,
-                "message" => "Requirements not met."
-            ];
+        if (!$achievement) {
+            return ["success" => false, "message" => "Achievement not found."];
         }
 
-        // 3. Unlock achievement
-        $stmt = mysqli_prepare($this->conn, "INSERT INTO user_achievement (user_id, achievement_id) VALUES (?, ?)");
-
+        // 2. already unlocked?
+        $stmt = mysqli_prepare($this->conn, "SELECT 1 FROM user_achievement WHERE user_id = ? AND achievement_id = ?");
         mysqli_stmt_bind_param($stmt, "ii", $user_id, $achievement_id);
         mysqli_stmt_execute($stmt);
 
-        return [
-            "success" => true,
-            "message" => "Achievement unlocked!",
-            "redirect_url" => "badges.php"
-        ];
+        if (mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))) {
+            return ["success" => false, "message" => "Already unlocked."];
+        }
+
+        // 3. user's xp from the leaderboard
+        $stmt = mysqli_prepare($this->conn, "SELECT xp_point FROM leaderboard WHERE user_id = ? AND season_id = ?");
+        mysqli_stmt_bind_param($stmt, "ii", $user_id, $season_id);
+        mysqli_stmt_execute($stmt);
+        $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+        $xp = (int)($row["xp_point"] ?? 0);
+
+        if ($xp < (int)$achievement["requirement_value"]) {
+            return ["success" => false, "message" => "Not enough XP. You have {$xp}, need {$achievement["requirement_value"]}."];
+        }
+
+        // 4. unlock
+        $stmt = mysqli_prepare($this->conn, "INSERT INTO user_achievement (user_id, achievement_id, unlocked_at) VALUES (?, ?, NOW())");
+        mysqli_stmt_bind_param($stmt, "ii", $user_id, $achievement_id);
+        mysqli_stmt_execute($stmt);
+
+        return ["success" => true, "message" => "Achievement unlocked!"];
     }
 
     public function getAllUserAchievement()

@@ -98,12 +98,12 @@
             </svg>
             History
         </a>
-        <a href="badges.php">
+        <a href="achievements.php">
             <svg viewBox="0 0 24 24">
                 <circle cx="12" cy="9" r="6" />
                 <path d="M8.5 14L7 22l5-3 5 3-1.5-8" />
             </svg>
-            Badges
+            Achievements
         </a>
         <a href="rewards.php">
             <svg viewBox="0 0 24 24">

@@ -13,17 +13,17 @@
    ===================================================== */
 
 // Same address as API_BASE in frontend/auth/index.js
-const API_BASE = "http://127.0.0.1:8000/backend/api";
+const API_BASE = "../../backend/api";
 
-// The PHP file used for each action (inside API_BASE). Change the names to match the backend.
+let currentRole = ""
+
 const ENDPOINTS = {
     profile: "profile.php",
     challenges: "challenges.php",
-    submitChallenge: "submit_challenge.php",
-    history: "history.php",
-    badges: "badges.php",
+    submission: "submission.php",
+    achievement: "achievement.php",
     rewards: "rewards.php",
-    redeem: "redeem.php",
+    redemption: "redemption.php",
     leaderboard: "leaderboard.php"
 };
 
@@ -47,19 +47,6 @@ const MAX_PHOTO_BYTES = 5 * 1024 * 1024;      // 5 MB
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 /* =====================================================
-   2. ICONS
-   ===================================================== */
-const ICON = {
-    leaf: '<svg viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg>',
-    star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>',
-    level: '<svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>',
-    lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-    gift: '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C10 4 6 5 7 8c.5 1.5 3 1 5 0zm0 0c2-4 6-3 5 0-.5 1.5-3 1-5 0z"/></svg>',
-    hourglass: '<svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 6 5 6 5 9s-5 3-5 9M17 3c0 6-5 6-5 9s5 3 5 9"/></svg>',
-    cross: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
-};
-
-/* =====================================================
    3. API (the ONLY part that talks to the backend)
    ===================================================== */
 async function request(file, options = {}) {
@@ -71,39 +58,124 @@ async function request(file, options = {}) {
     return data;
 }
 
-function postJson(file, body) {
-    return request(file, {
+async function getRole(){
+    if (!currentRole){
+        currentRole = (await request("me.php")).role;
+    }
+
+    return currentRole;
+}
+
+// =======================
+// profile
+// =====================
+// name, picture, points, rank, next rank, all ranks and numbers (used by every page)
+async function getProfile() {
+    return (await request(ENDPOINTS.profile)).data;
+}
+
+// ===================
+// Challenge
+// ======================
+async function getChallenges() {
+    return (await request(ENDPOINTS.challenges + "?action=all")).challenges;
+}
+
+async function getMyChallenges() {
+    return (await request(ENDPOINTS.challenges + "?action=single")).data;
+}
+
+// ===================
+// Achievement
+// ======================
+async function getAchievement(){
+    return (await request(ENDPOINTS.achievement + "?action=all")).data;
+}
+
+async function getMyAchievement() {
+    return (await request(ENDPOINTS.achievement + "?action=unlocked")).data;
+}
+
+async function unlockAchievement(id) {
+    const formData = new FormData();
+    formData.append("id", id);
+
+    return await request("user_achievement.php", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
+        body: formData
     });
 }
 
-// name, picture, points, rank, next rank, all ranks and numbers (used by every page)
-async function getProfile() {
-    return request(ENDPOINTS.profile);
+// ================
+// history
+// ===================
+
+async function getMyRedemption(){
+    return (await request(ENDPOINTS.redemption + "?action=single")).data;
 }
 
-async function getChallenges() {
-    return (await request(ENDPOINTS.challenges)).challenges;
+async function getMyUserAchievement() {
+    return (await request(ENDPOINTS.achievements + "?action=single")).data;
 }
 
-async function getHistory() {
-    return (await request(ENDPOINTS.history)).history;
+async function getMyRedemption(){
+    return (await request(ENDPOINTS.redemption + "?action=single")).data;
 }
 
-async function getBadges() {
-    return (await request(ENDPOINTS.badges)).badges;
+
+// =====================
+// rewards
+// ===================
+
+async function redeemReward(id){
+    const formData = new FormData();
+    formData.append("id", id);
+
+    return await request("redemption.php", {
+        method: "POST",
+        body: formData
+    });
 }
 
 async function getRewards() {
-    return (await request(ENDPOINTS.rewards)).rewards;
+    return (await request(ENDPOINTS.rewards + "?action=all")).data;
 }
 
-async function getLeaderboard() {
-    const data = await request(ENDPOINTS.leaderboard);
-    return { list: data.leaderboard, me: data.me };
+async function getMyRewards(){
+    return (await request(ENDPOINTS.rewards + "?action=single")).data;
 }
+
+// =======================
+// rank
+// =====================
+async function getRank(){
+    return (await request(ENDPOINTS.rank + "?action=all")).data;
+}
+
+async function getMyRank(){
+    return (await request(ENDPOINTS.rank + "?action=single")).data;
+}
+
+// =================
+// leaderboard
+// ===================
+
+async function getLeaderboard() {
+    return (await request(ENDPOINTS.leaderboard + "?action=all")).data;
+}
+
+async function getMyLeaderboard(){
+    return (await request(ENDPOINTS.leaderboard + "?action=single")).data;
+}
+
+// =================
+// submission
+// ===================
+async function getMySubmission(){
+    return (await request(ENDPOINTS.submission + "?action=single")).data;
+}
+
+
 
 // The user sends a photo as proof for a challenge (an admin approves it later)
 async function submitChallengePhoto(challengeId, file) {
@@ -158,11 +230,19 @@ function showNewBadges(names) {              // names = badges unlocked by the l
 }
 
 /* ---------- Search box (hides every ".item" that does not match) ---------- */
-function applySearch() {
-    const query = $("search").value.trim().toLowerCase();
-    document.querySelectorAll(".item").forEach(item => {
-        item.hidden = query !== "" && !item.textContent.toLowerCase().includes(query);
-    });
+let query = "";
+
+function applySearch(refreshTable){
+    const box = $("search")
+
+    if (!box){
+        return;
+    }
+
+    box.addEventListener("input", () => {
+        query = box.value.trim().toLowerCase();
+        refreshTable();
+    })
 }
 
 /* ---------- The user's profile (top bar + banner) ---------- */
@@ -203,6 +283,10 @@ function renderHero() {
         </div>`;
 }
 
+function matches(...input){
+    return input.join("").toLowerCase().includes(query);
+}
+
 function renderShared() {
     const points = profile.points.toLocaleString();
     renderHero();
@@ -217,22 +301,6 @@ function renderShared() {
     $("menuRank").textContent = profile.rank.name + " member";
     $("menuPts").textContent = points + " points";
     $("ptsText").textContent = points;
-}
-
-/* ---------- Start a page ----------
-   Each page calls startPage(loadAndRender). It loads the profile, runs the page's own
-   function, then counts the numbers up. Call it again to refresh the page after an action. */
-let currentPageFunction = null;
-
-async function startPage(pageFunction, quiet = false) {
-    currentPageFunction = pageFunction;
-    try {
-        await loadProfile();
-        await pageFunction();
-    } catch (error) {
-        showToast(error.message);
-    }
-    runPageEffects(quiet);
 }
 
 /* ---------- Events used by every page ---------- */
@@ -263,40 +331,6 @@ function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-// Opening picture: stays a moment, then strips wipe left
-function playOpeningAnimation() {
-    const splash = $("splash");
-
-    for (let i = 0; i < OPENING_SLICES; i++) {
-        const strip = document.createElement("div");
-        const top = i * 100 / OPENING_SLICES;
-        const bottom = 100 - (i + 1) * 100 / OPENING_SLICES;
-
-        strip.className = "slice";
-        strip.style.setProperty("--i", i);
-        strip.style.clipPath = `inset(calc(${top}% - 0.5px) 0 calc(${bottom}% - 0.5px) 0)`;
-        if (OPENING_PICTURE) strip.style.backgroundImage = `url("${IMAGE_FOLDER}${OPENING_PICTURE}")`;
-        splash.appendChild(strip);
-    }
-
-    if (!OPENING_PICTURE) {
-        splash.insertAdjacentHTML("beforeend", '<div class="splash-brand">Fun Collectors</div>');
-    }
-
-    function finish() {
-        splash.remove();
-        document.body.classList.remove("splash-on");
-    }
-
-    setTimeout(() => {
-        if (prefersReducedMotion()) { finish(); return; }
-        splash.classList.add("wipe-left");
-        const strips = splash.querySelectorAll(".slice");
-        strips[strips.length - 1].addEventListener("transitionend", finish, { once: true });
-        setTimeout(finish, 2500);                                   // safety: always remove it
-    }, OPENING_HOLD_MS);
-}
-
 // Small leaves moving in the background
 function spawnFallingLeaves(count = 14) {
     if (prefersReducedMotion()) return;
@@ -314,26 +348,4 @@ function spawnFallingLeaves(count = 14) {
     }
 }
 
-// Numbers that count up (called by startPage). In the HTML: <b data-count="120">0</b>
-function runPageEffects() {
-    document.querySelectorAll("[data-count]").forEach(countUp);
-}
-
-function countUp(element) {
-    const target = Number(element.dataset.count);
-    const format = value => Math.round(value).toLocaleString();
-
-    if (prefersReducedMotion()) { element.textContent = format(target); return; }
-
-    const start = performance.now();
-    const duration = 900;
-    function step(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        element.textContent = format(target * (1 - Math.pow(1 - progress, 3)));
-        if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-}
-
-playOpeningAnimation();
 spawnFallingLeaves();

@@ -59,3 +59,21 @@
     width: 16px;
     height: 16px;
 }
+
+.badge-card .photo img { 
+    width: 80px; 
+    height: 80px; 
+    object-fit: cover; 
+    border-radius: 50%; 
+}
+
+.btn-unlock { 
+    margin-top: 8px; 
+    padding: 8px 14px; 
+    cursor: pointer; 
+}
+
+.btn-unlock:disabled { 
+    opacity: .6; 
+    cursor: not-allowed; 
+}

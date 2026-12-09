@@ -87,24 +87,26 @@ body::after  { width: 34px; height: 20px; bottom: 14%; right: 9%; transform: rot
 @keyframes swapOut { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
 /* ==============================
-   Page layout (centered card)
+   Page layout (centered card, fits one screen)
 ============================== */
 .auth-page {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh; /* exactly one screen tall, no page scrolling */
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 32px 16px;
+  padding: 16px;
 }
 
 .auth-card {
   width: 100%;
   max-width: 1000px;
+  height: 100%;      /* fills the screen... */
+  max-height: 760px; /* ...but never taller than this */
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); /* left photo : right form */
-  height: 720px; /* fixed size: login and register pages stay the same size */
   background: #fff;
   border-radius: 28px;
   overflow: hidden;
@@ -114,7 +116,7 @@ body::after  { width: 34px; height: 20px; bottom: 14%; right: 9%; transform: rot
 /* ==============================
    Wall (left side: photo background)
    >>> Photo is at: images/home.png
-   >>> or change the path in --hero-image below
+   >>> or change the path in --hero-image above
 ============================== */
 .wall {
   position: relative;
@@ -159,11 +161,11 @@ body::after  { width: 34px; height: 20px; bottom: 14%; right: 9%; transform: rot
    Auth section + tabs
 ============================== */
 #auth-section {
-  padding: 48px;
+  padding: clamp(20px, 4vh, 48px) clamp(24px, 4vw, 48px); /* shrinks on short screens */
   display: flex;
   flex-direction: column;
   justify-content: flex-start; /* tabs stay in the same place on both pages */
-  overflow-y: auto;
+  overflow-y: auto;            /* last-resort scroll on very short screens */
 }
 
 #swap-page {
@@ -220,7 +222,7 @@ body::after  { width: 34px; height: 20px; bottom: 14%; right: 9%; transform: rot
 /* ==============================
    Forms (shared by login & register)
 ============================== */
-.field { margin-bottom: 16px; }
+.field { margin-bottom: clamp(8px, 1.6vh, 16px); }
 
 .row { display: flex; gap: 14px; }
 .row .field { flex: 1; min-width: 0; }
@@ -237,10 +239,10 @@ input[type="email"],
 input[type="password"],
 input[type="number"] {
   width: 100%;
-  padding: 12px 18px;
+  padding: clamp(8px, 1.5vh, 12px) 18px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background-color: #fff;
   font-size: 0.95rem;
   color: var(--ink);
   outline: none;
@@ -257,7 +259,7 @@ input:focus {
 input[type="submit"] {
   width: 100%;
   margin-top: 8px;
-  padding: 13px;
+  padding: clamp(9px, 1.6vh, 13px);
   border: none;
   border-radius: 999px;
   background: var(--green);
@@ -283,6 +285,37 @@ input[type="submit"]:hover  { background: #0aa06a; }
 input[type="submit"]:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
 
 /* ==============================
+   Field icons (stay visible while typing / autofill)
+   >>> Put the icon files in: images/icons/
+   >>> index.html wraps each input like this:
+       <div class="input-wrap icon-email"><input ... /></div>
+============================== */
+.input-wrap { position: relative; }
+
+.input-wrap::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.input-wrap input { padding-left: 46px; } /* room for the icon */
+
+.input-wrap.icon-email::before    { background-image: url("../images/icons/email.png"); }
+.input-wrap.icon-password::before { background-image: url("../images/icons/password.png"); }
+.input-wrap.icon-username::before { background-image: url("../images/icons/username.png"); }
+.input-wrap.icon-age::before      { background-image: url("../images/icons/age.png"); }
+.input-wrap.icon-tp::before       { background-image: url("../images/icons/tp.png"); }
+.input-wrap.icon-course::before   { background-image: url("../images/icons/course.png"); }
+
+/* ==============================
    Login
 ============================== */
 #login { display: block; margin: auto 0; /* centered in the free space */ }
@@ -296,7 +329,8 @@ input[type="submit"]:active { transform: translateY(3px); box-shadow: 0 1px 0 va
    Mobile
 ============================== */
 @media (max-width: 800px) {
-  .auth-card { grid-template-columns: 1fr; max-width: 480px; height: auto; }
+  .auth-page { height: auto; min-height: 100dvh; } /* phone: page may scroll */
+  .auth-card { grid-template-columns: 1fr; max-width: 480px; height: auto; max-height: none; }
   .wall { padding: 32px 24px; }
   #header h1 { font-size: 1.6rem; }
   #auth-section { padding: 28px 24px 32px; }

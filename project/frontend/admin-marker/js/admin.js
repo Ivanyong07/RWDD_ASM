@@ -163,23 +163,3 @@ function applyRoles(role){
 }
 
 const esc = text => String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-// =========================
-// CRUD
-// =========================
-
-async function createItem(ENDPOINTS, data, action){
-    return (await request(ENDPOINTS + action, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({id: Number(id)})
-    }));
-}
-
-async function updateItem(id, ENDPOINTS, data){
-    return await request(ENDPOINTS + "?id=" + id, {
-        method: "PUT",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify(data)
-    });
-}
