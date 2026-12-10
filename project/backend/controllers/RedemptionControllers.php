@@ -36,13 +36,23 @@ class RedemptionsControllers
 
     public function getAllRedemptions()
     {
-        $result = mysqli_query($this->conn, "SELECT redemption_id, user_id, reward_id, points_spent, redeemed_at FROM redemptions");
+        $result = mysqli_query($this->conn, "SELECT r.redemption_id, r.user_id, r.reward_id, 
+        r.points_spent, r.redeemed_at, re.reward_item, re.reward_description, re.points_cost, re.image
+        u.username, u.email
+        FROM redemptions r JOIN rewards re ON r.reward_id = re.reward_id
+                            JOIN users u ON r.user_id = u.user_id");
+
+
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
     public function getRedemptionId(int $redemption_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT redemption_id, user_id, reward_id, points_spent, redeemed_at FROM redemptions WHERE redemption_id = ?");
+        $stmt = mysqli_prepare($this->conn, "SELECT redemption_id, 
+        user_id, reward_id, points_spent, redeemed_at 
+        FROM redemptions WHERE redemption_id = ?");
+
+
         mysqli_stmt_bind_param($stmt, "i", $redemption_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);

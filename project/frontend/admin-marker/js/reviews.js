@@ -148,7 +148,7 @@ function renderReviewTable() {
       <td>${esc(s.title)}</td>
       <td>${esc(s.username)}</td>
       <td>${esc(s.status)}</td>
-      <td><button class="btn" Sdata-view="${s.submission_id}">View</button></td>
+      <td><button class="btn" data-view="${s.submission_id}">View</button></td>
     </tr>`).join("");
 }
 

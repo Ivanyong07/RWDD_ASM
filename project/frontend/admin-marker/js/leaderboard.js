@@ -7,10 +7,6 @@
 =================================
 */
 
-// ========================
-// rank intro
-// =========================
-
 const track = $("track");
 const items = [...track.querySelectorAll(".item")];
 let index = 2;
@@ -41,14 +37,15 @@ let leaderboard = [];
 function renderLeaderboard(){
 
     return $("leaderboardBody").innerHTML = Object.entries(leaderboard)
-    .filter(([id, person]) => matches(person.name, person.rank))
+    .filter(([rank_id, person]) => matches(person.name, person.rank))
     .sort((a, b) => b[1].points - a[1].points) // if b - a is (+) remain b else remain a
     .map(([id, person]) => `
             <tr>
-                <td>${id}</td>
-                <td>${person.name}</td>
-                <td>${person.rank}</td>
+                <td>${rank_id}</td>
+                <td>${person.username}</td>
+                <td>${person.rank_name}</td>
                 <td>${person.points}</td>
+                <td>${person.xp_required}</td>
             </tr>`).join("");
 }
 
@@ -65,7 +62,7 @@ async function initializeLeaderboardPage(){
         leaderboard = await getLeaderboard();
         refreshLeaderboard();
     } catch (error){
-        
+
     }
     
     

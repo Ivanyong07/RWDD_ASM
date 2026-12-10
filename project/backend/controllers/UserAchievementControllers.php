@@ -73,7 +73,7 @@ class UserAchievementControllers
         FROM user_achievement ua
         JOIN achievement a
             ON a.achievement_id = ua.achievement_id
-        JOIN user u
+        JOIN users u
             ON u.user_id = ua.user_id");
 
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
