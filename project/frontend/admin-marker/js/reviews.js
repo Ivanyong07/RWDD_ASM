@@ -10,6 +10,8 @@
 // =======================
 // the 3 card stat
 // =======================
+let submission = [];
+let stats = [];
 
 function getReviewCounts(){
   return submission.reduce((counts, submission) => {
@@ -80,7 +82,7 @@ function renderReivewLineChart() {
   const labels = ["Mon", "Tue", "Wed", "Thu", "Fri"];
   const counts = labels.map((_, index) =>
     submission.filter(s => {
-      const date = new Date(String(s.date).replace(" ", "T"));
+      const date = new Date(String(s.submitted_at).replace(" ", "T"));
       return !Number.isNaN(date.getTime()) && date.getDay() === index + 1;   // Mon = 1
     }).length
   );
@@ -142,37 +144,40 @@ let current = null;                       // the submission being viewed
 function renderReviewTable() {
   tbody.innerHTML = submission.map(s => `
     <tr>
-      <td>${s.id}</td>
-      <td>${s.challenge}</td>
-      <td>${s.user}</td>
-      <td>${s.status}</td>
-      <td><button class="btn" data-view="${s.id}">View</button></td>
+      <td>${s.submission_id}</td>
+      <td>${esc(s.title)}</td>
+      <td>${esc(s.username)}</td>
+      <td>${esc(s.status)}</td>
+      <td><button class="btn" Sdata-view="${s.submission_id}">View</button></td>
     </tr>`).join("");
 }
 
 // 2. open the dialog and fill it
 function openDialog(id) {
-  current = submission.find(s => s.id === Number(id));
-  if (!current) return;
+  current = submission.find(s => Number(s.submission_id) === Number(id));
 
-  $("dId").textContent = "#" + current.id;
-  $("dChallenge").textContent = current.challenge;
-  $("dUser").textContent = current.user;
-  $("dPoints").textContent = current.points;
-  $("dDate").textContent = current.date;
+  if (!current) {
+    console.log("not found", id, submission);
+    return;
+  }
+
+  dialog.showModal();
+
+  $("dId").textContent = "#" + current.submission_id;
+  $("dChallenge").textContent = current.title ?? current.challenges_id;
+  $("dUser").textContent = current.username ?? current.user_id;
+  $("dPoints").textContent = current.points_reward ?? "-";
+  $("dDate").textContent = current.submitted_at ?? "-";
   $("dStatus").textContent = current.status;
-  $("dNote").value = "";
+  $("dNote").value = current.rejection_reason ?? "";
 
   const img = $("dPhoto");
-  img.src = current.photo;
-  img.hidden = !current.photo;            // hide if there is no photo
+  img.src = current.photo ?? "";
+  img.hidden = !current.photo;
 
-  // only pending submissions can be approved or rejected
   const canReview = current.status === "pending";
   $("dApprove").hidden = !canReview;
   $("dReject").hidden = !canReview;
-
-  dialog.showModal();                     // this opens it
 }
 
 tbody.addEventListener("click", event => {
@@ -182,19 +187,32 @@ tbody.addEventListener("click", event => {
 
 $("dialogClose").onclick = () => dialog.close();
 
+async function reviewCurrent(status) {
+  if (!current) return;
 
-$("dApprove").onclick = () => {
-  current.status = "approved";            // later: call the backend instead
-  dialog.close();
-  renderTable();
-};
+  const formData = new FormData();
+  formData.append("_method", "PUT");
+  formData.append("action", "admin");
+  formData.append("id", current.submission_id);
+  formData.append("status", status);
+  formData.append("reason", $("dNote").value);
 
-$("dReject").onclick = () => {
-  current.status = "rejected";
-  current.note = $("dNote").value;
-  dialog.close();
-  renderTable();
-};
+  try {
+    await request("submission.php", {
+      method: "POST",
+      body: formData
+    });
+
+    dialog.close();
+    submission = await getSubmissions();
+    refreshReview();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+$("dApprove").onclick = () => reviewCurrent("approve");
+$("dReject").onclick = () => reviewCurrent("reject");
 
 // =================================
 // Start
@@ -207,25 +225,14 @@ function refreshReview(){
   renderReviewTable();
 }
 
-let submission = [];
-let stats = [];
-
 async function initializeReviewPage() {
-  submission = await getSubmissions();
-  refreshReview();
+  try {
+    submission = await getSubmissions();
+    refreshReview();
+  } catch (error) {
+    console.error(error);
+    tbody.innerHTML = `<tr><td colspan="5">Could not load submissions: ${esc(error.message)}</td></tr>`;
+  }
 }
-
-$("dApprove").onclick = () => {
-  current.status = "approved";
-  dialog.close();
-  refreshReview();
-}
-
-$("dReject").onclick = () => {
-  current.status = "rejected";
-  dialog.close();
-  refreshReview();
-}
-
 
 initializeReviewPage();

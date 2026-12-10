@@ -5,7 +5,7 @@ require_once "../../backend/security/user_check.php";
 <!doctype html>
 <!--
 =================================
-* Filename : badges.html
+* Filename : achieveemnt.php
 * Date : 18/10/2026
 * Author : (add your name)
 * Description : The Badges page: the badge collection

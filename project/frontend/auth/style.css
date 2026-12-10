@@ -43,50 +43,6 @@ body::before { width: 46px; height: 28px; top: 18%; left: 8%; transform: rotate(
 body::after  { width: 34px; height: 20px; bottom: 14%; right: 9%; transform: rotate(35deg); }
 
 /* ==============================
-   Intro animation (swap bands)
-============================== */
-#swap {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-}
-
-.band {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 25%;
-  background: var(--green); /* intro band color */
-  transform: translateX(-100%);
-}
-
-/* Intro text: centered at exactly 50% of the screen height */
-.band h1 {
-  color: #fff;
-  font-size: 3rem;
-  margin: 0;
-  letter-spacing: 1px;
-  transform: translateY(-50%);
-}
-
-.band.play      { animation: swapIn 0.5s ease forwards; }
-.band.play-back { animation: swapOut 0.5s ease both; }
-
-.band:nth-child(1) { top: 0%;  animation-delay: 0s; }
-.band:nth-child(2) { top: 25%; animation-delay: 0.08s; }
-.band:nth-child(3) {
-  top: 50%;
-  animation-delay: 0.16s;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start; /* text sits on the 50% line; see .band h1 */
-}
-.band:nth-child(4) { top: 75%; animation-delay: 0.24s; }
-
-@keyframes swapIn  { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-@keyframes swapOut { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-
-/* ==============================
    Page layout (centered card, fits one screen)
 ============================== */
 .auth-page {

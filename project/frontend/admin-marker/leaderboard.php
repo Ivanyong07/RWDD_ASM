@@ -125,7 +125,7 @@ require_once "../../backend/security/admin_check.php";
     </div>
     <br />
     <label class="search">
-      <img src="images/search.png" alt="Search" />
+      <img src="../images/search.png" alt="Search" />
       <input
         type="search"
         id="search"

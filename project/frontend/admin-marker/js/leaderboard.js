@@ -61,8 +61,14 @@ function refreshLeaderboard(){
 applySearch(refreshLeaderboard);
 
 async function initializeLeaderboardPage(){
-    leaderboard = await getLeaderboard();
-    refreshLeaderboard();
+    try {
+        leaderboard = await getLeaderboard();
+        refreshLeaderboard();
+    } catch (error){
+        
+    }
+    
+    
 }
 
 initializeLeaderboardPage();

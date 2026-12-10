@@ -2,8 +2,6 @@
 require_once "../../backend/security/admin_check.php";
 ?>
 
-
-
 <!doctype html>
 <html lang="en">
 
@@ -15,10 +13,11 @@ require_once "../../backend/security/admin_check.php";
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
   <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/reviews.css" />
   <link
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/reviews.css" />
+
   <title>Admin</title>
 </head>
 
@@ -34,7 +33,7 @@ require_once "../../backend/security/admin_check.php";
 
     <div class="top-right">
       <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.jpeg" alt="Notifications" />
+        <img src="../images/notification.png" alt="Notifications" />
       </button>
     </div>
 
@@ -49,7 +48,7 @@ require_once "../../backend/security/admin_check.php";
 
       <div class="menu" id="userMenu" hidden>
         <div class="menu-info"><b id="menuRank"></b></div>
-        <a href="../auth/index.php">Log Out</a>
+        <a href="../auth/index.htnl">Log Out</a>
       </div>
     </div>
   </header>
@@ -62,19 +61,19 @@ require_once "../../backend/security/admin_check.php";
     </a>
     <a href="leaderboard.php"><img
         src="../images/leaderboard.png"
-        alt="Reviews Submission" />Leaderboard</a>
-    <a href="history.php"><img src="../images/history.png" alt="Reviews Submission" />History</a>
+        alt="Leaderboard" />Leaderboard</a>
+    <a href="history.php"><img src="../images/history.png" alt="History" />History</a>
     <br />
     <br />
     <p>Management</p>
-    <a href="users.php"><img src="../images/user.png" alt="Reviews Submission" />User
+    <a href="users.php"><img src="../images/user.png" alt="Users" />User
       Management</a>
-    <a href="challenges.php"><img src="../images/challenge.png" alt="Reviews Submission" />Challenges
+    <a href="challenges.php"><img src="../images/challenge.png" alt="Challenges" />Challenges
       Management</a>
-    <a href="achievement.php"><img src="../images/badge.png" alt="Reviews Submission" />Achievement
+    <a href="achievement.php"><img src="../images/badge.png" alt="Achievement" />Achievement
       Management</a>
 
-    <a href="rewards.php"><img src="../images/reward.png" alt="Reviews Submission" />Reward
+    <a href="rewards.php"><img src="../images/reward.png" alt="Reward" />Reward
       Management</a>
 
     <br />
@@ -110,7 +109,7 @@ require_once "../../backend/security/admin_check.php";
       </button>
 
       <label class="search">
-        <img src="images/search.png" alt="Search" />
+        <img src="../images/search.png" alt="Search" />
         <input
           type="search"
           id="search"
@@ -135,6 +134,8 @@ require_once "../../backend/security/admin_check.php";
           <tbody id="submissionBody"></tbody>
         </table>
       </section>
+
+      <!-- Dialog -->
       <dialog id="submissionDialog" class="dialog">
         <div class="dialog-head">
           <h2>Submission <span id="dId"></span></h2>
@@ -171,9 +172,10 @@ require_once "../../backend/security/admin_check.php";
     </div>
   </main>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script src="js/admin.js"></script>
   <script src="js/reviews.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
 </body>
 
 <.php>

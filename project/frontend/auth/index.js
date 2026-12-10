@@ -1,33 +1,6 @@
 const API_BASE = "http://127.0.0.1:8000/backend/api";
 
 /* ==============================
-   Intro animation (swap bands)
-============================== */
-function swap() {
-  const overlay = document.getElementById("swap");
-  const bands = document.querySelectorAll(".band");
-
-  document.body.classList.add("no-scroll");
-
-
-  bands.forEach((b) => b.classList.add("play"));
-
-
-  setTimeout(() => {
-    bands.forEach((b) => {
-      b.classList.remove("play");
-      b.classList.add("play-back");
-    });
-  }, 1800);
-
-
-  setTimeout(() => {
-    overlay.style.display = "none";
-    document.body.classList.remove("no-scroll");
-  }, 2600);
-}
-
-/* ==============================
    Login / Register tab switching
 ============================== */
 function showForm(name) {
