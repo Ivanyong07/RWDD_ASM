@@ -36,17 +36,18 @@ let leaderboard = [];
 
 function renderLeaderboard(){
 
-    return $("leaderboardBody").innerHTML = Object.entries(leaderboard)
-    .filter(([rank_id, person]) => matches(person.name, person.rank))
-    .sort((a, b) => b[1].points - a[1].points) // if b - a is (+) remain b else remain a
-    .map(([id, person]) => `
-            <tr>
-                <td>${rank_id}</td>
-                <td>${person.username}</td>
-                <td>${person.rank_name}</td>
-                <td>${person.points}</td>
-                <td>${person.xp_required}</td>
-            </tr>`).join("");
+    return $("leaderboardBody").innerHTML = leaderboard
+    .filter(person => matches(person.username, person.rank_name))
+    .sort((a, b) => b.xp_points - a.xp_points)
+    .map((person, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${person.username}</td>
+            <td>${person.rank_name}</td>
+            <td>${person.xp_points}</td>
+            <td>${person.xp_required}</td>
+        </tr>
+    `).join("");
 }
 
 
@@ -62,7 +63,7 @@ async function initializeLeaderboardPage(){
         leaderboard = await getLeaderboard();
         refreshLeaderboard();
     } catch (error){
-
+        console.log(error);
     }
     
     

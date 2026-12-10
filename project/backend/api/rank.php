@@ -1,7 +1,5 @@
 <?php
 
-// season -> rank -> leaderboard -> user 
-
 require_once __DIR__ . "/../model/Rank.php";
 require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . "/../controllers/RankControllers.php";
@@ -46,7 +44,7 @@ switch ($method) {
 
                 requireUser();
 
-                $result = $controller->getUserRank($_SESSION["user_id"], $_SESSION["season_id"]);
+                $result = $controller->getUserRank($_SESSION["user_id"]);
 
                 echo json_encode([
                     "success" => true,

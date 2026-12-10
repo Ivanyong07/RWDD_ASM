@@ -83,9 +83,59 @@ require_once "../../backend/security/admin_check.php";
   </nav>
   <!-- ============ PAGE CONTENT: leaderboard Submission ============ -->
   <main class="main">
-    <h1>Leaderboard Page</h1>
-    <p>This page is use to show the rank and leaderboard</p>
+    <h1>History Page</h1>
+    <p>View user achievements, reward redemptions and challenge submissions.</p>
     <hr />
+
+    <!-- User Achievements -->
+    <section class="history-section">
+      <h2>User Achievements</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Achievement</th>
+            <th>Unlocked At</th>
+          </tr>
+        </thead>
+        <tbody id="achievementBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Reward Redemptions -->
+    <section class="history-section">
+      <h2>Reward Redemptions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Redemption ID</th>
+            <th>Username</th>
+            <th>Reward</th>
+            <th>Points Spent</th>
+            <th>Redeemed At</th>
+          </tr>
+        </thead>
+        <tbody id="redemptionBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Challenge Submissions -->
+    <section class="history-section">
+      <h2>Challenge Submissions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Submission ID</th>
+            <th>Username</th>
+            <th>Challenge</th>
+            <th>Status</th>
+            <th>Submitted At</th>
+          </tr>
+        </thead>
+        <tbody id="submissionBody"></tbody>
+      </table>
+    </section>
+
   </main>
   <script src="js/admin.js"></script>
   <script src="js/history.js"></script>

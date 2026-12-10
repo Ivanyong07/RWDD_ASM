@@ -68,14 +68,13 @@ switch ($method) {
         $reward_item = $_POST["reward_item"];
         $description = $_POST["description"];
         $points_cost = (int)$_POST["points_cost"];
-        $stock = (int)$_POST["stock"];
         $image = saveImage("image", $imageFolder, $imagePath);
 
         if ($image === false) {
             goBack("../../frontend/admin-marker/rewards.php?error=image_failed");
         }
 
-        $reward = new Rewards($reward_item, $description, $points_cost, $stock, $image);
+        $reward = new Rewards($reward_item, $description, $points_cost, $image);
 
         $result = $controllers->createReward($reward);
 
@@ -121,7 +120,6 @@ switch ($method) {
             $_POST["reward_item"],
             $_POST["description"],
             (int)$_POST["points_cost"],
-            (int)$_POST["stock"],
             $image
         );
 

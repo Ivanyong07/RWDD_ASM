@@ -124,9 +124,6 @@ require_once "../../backend/security/admin_check.php";
             <dt>Points Cost</dt>
             <dd><input type="number" id="createPointsCost" name="points_cost" min="1" required placeholder="150" /></dd>
 
-            <dt>Stock</dt>
-            <dd><input type="number" id="createStock" name="stock" min="0" required placeholder="10" /></dd>
-
             <dt>Image</dt>
             <dd><input type="file" id="createImage" name="image" accept="image/png,image/jpeg,image/webp" /></dd>
           </dl>
@@ -157,9 +154,6 @@ require_once "../../backend/security/admin_check.php";
 
             <dt><label for="updatePointsCost">Points Cost</label></dt>
             <dd><input type="number" id="updatePointsCost" name="points_cost" min="1" required></dd>
-
-            <dt><label for="updateStock">Stock</label></dt>
-            <dd><input type="number" id="updateStock" name="stock" min="0" required></dd>
 
             <dt><label for="updateImage">Image</label></dt>
             <dd><input type="file" id="updateImage" name="image" accept="image/png,image/jpeg,image/webp"></dd>

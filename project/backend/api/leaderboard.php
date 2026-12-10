@@ -23,7 +23,6 @@ $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
 $action = $_POST["action"] ?? $_GET["action"] ?? null;
 
 $user_id    = isset($_GET['user_id']) ? (int) $_GET['user_id'] : null;
-$season_id  = isset($_GET['season_id']) ? (int) $_GET['season_id'] : null;
 
 switch ($method) {
 
@@ -37,7 +36,7 @@ switch ($method) {
             case "all":
 
                 requireLogin();
-                $result = $controller->getAllLeaderboard($_SESSION["season_id"]);
+                $result = $controller->getAllLeaderboard();
                 echo json_encode([
                     "success" => true,
                     "data" => $result
@@ -49,19 +48,11 @@ switch ($method) {
 
                 requireUser();
 
-                $result = $controller->getUserLeaderboard($_SESSION["user_id"], $_SESSION["season_id"]);
+                $result = $controller->getUserLeaderboard($_SESSION["user_id"]);
 
                 echo json_encode(["success" => true, "data" => $result]);
 
                 exit;
         }
         exit;
-
-        // Reset, admin only
-    case 'DELETE':
-        requireAdmin("../../frontend/admin-marker/leaderboard.php?auth=not_allowed");
-
-        $controller->resetLeaderboard($_SESSION[$season_id]);
-        echo json_encode(['success' => true, 'message' => 'Leaderboard reset']);
-        break;
 }

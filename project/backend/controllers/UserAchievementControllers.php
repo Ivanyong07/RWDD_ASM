@@ -19,7 +19,7 @@ class UserAchievementControllers
         $this->conn = $conn;
     }
 
-    public function checkAndUnlockedAchievement(int $user_id, int $achievement_id, int $season_id)
+    public function checkAndUnlockedAchievement(int $user_id, int $achievement_id)
     {
         // 1. get the achievement
         $stmt = mysqli_prepare($this->conn, "SELECT requirement_value FROM achievement WHERE achievement_id = ?");
@@ -41,8 +41,8 @@ class UserAchievementControllers
         }
 
         // 3. user's xp from the leaderboard
-        $stmt = mysqli_prepare($this->conn, "SELECT xp_point FROM leaderboard WHERE user_id = ? AND season_id = ?");
-        mysqli_stmt_bind_param($stmt, "ii", $user_id, $season_id);
+        $stmt = mysqli_prepare($this->conn, "SELECT xp_point FROM leaderboard WHERE user_id = ?");
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
         $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
         $xp = (int)($row["xp_point"] ?? 0);
@@ -61,20 +61,16 @@ class UserAchievementControllers
 
     public function getAllUserAchievement()
     {
-        $result = mysqli_query($this->conn, "SELECT
-            ua.user_id,
-            u.username,
-            ua.achievement_id,
-            ua.unlocked_at,
-            a.achievement_name,
-            a.achievement_description,
-            a.achievement_image,
-            a.requirement_value
-        FROM user_achievement ua
-        JOIN achievement a
-            ON a.achievement_id = ua.achievement_id
-        JOIN users u
-            ON u.user_id = ua.user_id");
+        $result = mysqli_query(
+            $this->conn,
+            "SELECT ua.user_id, ua.achievement_id, ua.unlocked_at,
+                a.achievement_name, a.achievement_description, a.achievement_image,
+                u.username
+         FROM user_achievement ua
+         JOIN achievement a ON a.achievement_id = ua.achievement_id
+         JOIN users u ON u.user_id = ua.user_id
+         ORDER BY ua.unlocked_at DESC"
+        );
 
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }

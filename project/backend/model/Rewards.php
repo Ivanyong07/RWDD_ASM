@@ -6,14 +6,12 @@ class Rewards
     private string $reward_item;
     private string $description;
     private int $points_cost;
-    private int $stock;
     private ?string $image;
 
     public function __construct(
         string $reward_item,
         string $description,
         int $points_cost,
-        int $stock,
         ?string $image = null,
         ?int $reward_id = null
     ) {
@@ -21,7 +19,6 @@ class Rewards
         $this->setRewardItem($reward_item);
         $this->setDescription($description);
         $this->setPointsCost($points_cost);
-        $this->setStock($stock);
         $this->setImage($image);
         $this->setRewardId($reward_id);
     }
@@ -70,19 +67,6 @@ class Rewards
             throw new InvalidArgumentException("points cost cannot be negative");
         }
         $this->points_cost = $points_cost;
-    }
-
-    public function getStock(): int
-    {
-        return $this->stock;
-    }
-
-    public function setStock(int $stock): void
-    {
-        if ($stock < 0) {
-            throw new InvalidArgumentException("stock cannot be negative");
-        }
-        $this->stock = $stock;
     }
 
     public function getImage(): ?string

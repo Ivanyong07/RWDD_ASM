@@ -36,12 +36,17 @@ class RedemptionsControllers
 
     public function getAllRedemptions()
     {
-        $result = mysqli_query($this->conn, "SELECT r.redemption_id, r.user_id, r.reward_id, 
-        r.points_spent, r.redeemed_at, re.reward_item, re.reward_description, re.points_cost, re.image
-        u.username, u.email
-        FROM redemptions r JOIN rewards re ON r.reward_id = re.reward_id
-                            JOIN users u ON r.user_id = u.user_id");
-
+        $result = mysqli_query(
+            $this->conn,
+            "SELECT r.redemption_id, r.user_id, r.reward_id,
+                r.points_spend, r.redeemed_at,
+                re.reward_item, re.description, re.points_cost, re.image,
+                u.username, u.email
+         FROM redemptions r
+         JOIN rewards re ON re.reward_id = r.reward_id
+         JOIN users u ON u.user_id = r.user_id
+         ORDER BY r.redeemed_at DESC"
+        );
 
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
@@ -99,7 +104,7 @@ class RedemptionsControllers
 
     public function redeemReward(int $reward_id, int $user_id, int $points_spent)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT points_cost FROM rewards WHERE reward_id = ? AND stock < 0");
+        $stmt = mysqli_prepare($this->conn, "SELECT points_cost FROM rewards WHERE reward_id = ?");
         mysqli_stmt_bind_param($stmt, "i", $reward_id);
         mysqli_stmt_execute($stmt);
         $points_cost = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))["points_cost"];

@@ -133,7 +133,7 @@ class SubmissionControllers
             $sub = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
             $rankController = new RankControllers($this->conn);
-            $rankController->addXpToLeaderboard($sub["user_id"], $sub["challenge_id"], $_SESSION["season_id"]);
+            $rankController->addXpToLeaderboard($sub["user_id"], $sub["challenge_id"]);
         }
 
         return $affected;

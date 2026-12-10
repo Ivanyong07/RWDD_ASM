@@ -31,30 +31,30 @@ class RankControllers
     }
 
 
-    public function getUserRank(int $user_id, int $season_id)
+    public function getUserRank(int $user_id)
     {
         $stmt = mysqli_prepare(
             $this->conn,
             "SELECT r.rank_id, r.rank_name, r.xp_require, l.xp_point
              FROM leaderboard l
              JOIN `rank` r ON r.rank_id = l.rank_id
-             WHERE l.user_id = ? AND l.season_id = ?"
+             WHERE l.user_id = ?"
         );
-        mysqli_stmt_bind_param($stmt, "ii", $user_id, $season_id);
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
         return mysqli_fetch_assoc($result);
     }
 
-    public function addXpToLeaderboard(int $user_id, int $challenge_id, int $season_id)
+    public function addXpToLeaderboard(int $user_id, int $challenge_id)
     {
         $stmt = mysqli_prepare(
             $this->conn,
             "UPDATE leaderboard
          SET xp_point = xp_point + (SELECT xp_reward FROM challenges WHERE challenge_id = ?)
-         WHERE user_id = ? AND season_id = ?"
+         WHERE user_id = ?"
         );
-        mysqli_stmt_bind_param($stmt, "iii", $challenge_id, $user_id, $season_id);
+        mysqli_stmt_bind_param($stmt, "ii", $challenge_id, $user_id);
         mysqli_stmt_execute($stmt);
 
         $stmt = mysqli_prepare(
@@ -65,9 +65,9 @@ class RankControllers
              WHERE xp_require <= leaderboard.xp_point
              ORDER BY xp_require DESC LIMIT 1
          )
-         WHERE user_id = ? AND season_id = ?"
+         WHERE user_id = ?"
         );
-        mysqli_stmt_bind_param($stmt, "ii", $user_id, $season_id);
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
         return mysqli_stmt_execute($stmt);
     }
 }

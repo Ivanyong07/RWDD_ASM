@@ -81,7 +81,7 @@ async function getSubmissions(){
 }
 // Leaderboard page: the top users by points, and the logged-in user's own position
 async function getLeaderboard() {
-    return (await request(ENDPOINTS.leaderboard + "?action=all"));
+    return (await request(ENDPOINTS.leaderboard + "?action=all")).data;
 }
 
 async function getUsers(){

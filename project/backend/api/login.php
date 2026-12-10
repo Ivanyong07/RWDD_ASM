@@ -27,14 +27,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $user = $controller->login($email, $password);
 
         if ($user) {
-            $result = mysqli_query($conn, "SELECT season_id FROM season WHERE is_active = 1 LIMIT 1");
-            $season = mysqli_fetch_assoc($result);
             session_regenerate_id(true);
 
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["role"] = $user["role"];
-
-            $_SESSION["season_id"] = $season["season_id"];
 
             if ($user["role"] === "admin" || $user["role"] === "marker") {
                 header("Location: ../../frontend/admin-marker/index.php");

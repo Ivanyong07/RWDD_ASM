@@ -146,6 +146,16 @@ require_once "../../backend/security/admin_check.php";
         </table>
       </section>
     </div>
+    <div class="container">
+      <!-- The top 20 users -->
+      <div class="section-head">
+        <h2>Top 20</h2>
+      </div>
+      <div class="card lb-table">
+        <div class="lb-head"><span>#</span><span>Name</span><span>Rank</span><span>Points</span></div>
+        <div id="lbList"></div>
+      </div>
+    </div>
   </main>
 
   <script src="js/admin.js"></script>

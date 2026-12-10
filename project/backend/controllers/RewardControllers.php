@@ -22,11 +22,10 @@ class RewardControllers
         $reward_item = $reward->getRewardItem();
         $description = $reward->getDescription();
         $points_cost = $reward->getPointsCost();
-        $stock = $reward->getStock();
         $image = $reward->getImage();
 
-        $stmt = mysqli_prepare($this->conn, "INSERT INTO rewards(reward_item, description, points_cost, stock, image) value (?,?,?,?,?)");
-        mysqli_stmt_bind_param($stmt, "ssiis", $reward_item, $description, $points_cost, $stock, $image);
+        $stmt = mysqli_prepare($this->conn, "INSERT INTO rewards(reward_item, description, points_cost, image) value (?,?,?,?)");
+        mysqli_stmt_bind_param($stmt, "ssis", $reward_item, $description, $points_cost, $image);
 
         if (!mysqli_stmt_execute($stmt)) {
             return false;
@@ -37,13 +36,13 @@ class RewardControllers
 
     public function getAllReward()
     {
-        $result = mysqli_query($this->conn, "SELECT reward_id, reward_item, description, points_cost, stock, image FROM rewards");
+        $result = mysqli_query($this->conn, "SELECT reward_id, reward_item, description, points_cost, image FROM rewards");
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
     public function getRewardId(int $reward_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT reward_id, reward_item, description, points_cost, stock, image FROM rewards WHERE reward_id = ?");
+        $stmt = mysqli_prepare($this->conn, "SELECT reward_id, reward_item, description, points_cost, image FROM rewards WHERE reward_id = ?");
         mysqli_stmt_bind_param($stmt, "i", $reward_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
@@ -55,14 +54,13 @@ class RewardControllers
         $reward_item = $reward->getRewardItem();
         $description = $reward->getDescription();
         $points_cost = $reward->getPointsCost();
-        $stock = $reward->getStock();
         $image = $reward->getImage();
 
         $stmt = mysqli_prepare(
             $this->conn,
-            "UPDATE rewards SET reward_item = ?, description = ?, points_cost = ?, stock = ?, image = ? WHERE reward_id = ?"
+            "UPDATE rewards SET reward_item = ?, description = ?, points_cost = ?, image = ? WHERE reward_id = ?"
         );
-        mysqli_stmt_bind_param($stmt, "ssiisi", $reward_item, $description, $points_cost, $stock, $image, $reward_id);
+        mysqli_stmt_bind_param($stmt, "ssiisi", $reward_item, $description, $points_cost, $image, $reward_id);
 
         return mysqli_stmt_execute($stmt);
     }

@@ -100,7 +100,6 @@ function openUpdateRewardDialog(id){
     $("updateRewardItem").value = reward.reward_item;
     $("updateDescription").value = reward.description;
     $("updatePointsCost").value = reward.points_cost;
-    $("updateStock").value = reward.stock;
     $("updateOldImage").value = reward.image ?? "";
 
     updateDialog.showModal();
@@ -150,7 +149,6 @@ function renderReward(){
 
                 <dl class="reward-facts">
                     <div><dt>Cost</dt><dd>${esc(item.points_cost)} pts</dd></div>
-                    <div><dt>In stock</dt><dd class="${Number(item.stock) === 0 ? "bad" : ""}">${Number(item.stock) === 0 ? "Out of stock" : esc(item.stock)}</dd></div>
                 </dl>
 
                 ${isAdmin ? `
