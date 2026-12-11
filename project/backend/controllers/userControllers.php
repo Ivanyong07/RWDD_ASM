@@ -46,11 +46,14 @@ class UserControllers
     {
         $stmt = mysqli_prepare(
             $this->conn,
-            "SELECT u.user_id, u.username, u.email, u.age, u.tp_number, u.course, u.created_at, u.role,
-                u.points_balance, u.rank_id, r.rank_name, r.xp_required
-         FROM users u
-         LEFT JOIN `rank` r ON u.rank_id = r.rank_id
-         WHERE u.user_id = ?"
+            "SELECT u.user_id,u.username, u.email, u.age, u.tp_number, u.course, u.created_at,
+            u.role, u.points_balance, u.rank_id, r.rank_name, r.xp_required, l.xp_points,
+            next_rank.rank_id AS next_rank_id,
+            next_rank.rank_name AS next_rank_name,
+            next_rank.xp_required AS next_xp_required FROM users u
+            LEFT JOIN leaderboard l on l.user_id = u.user_id
+            LEFT JOIN `rank` r  ON u.rank_id = r.rank_id
+            LEFT JOIN `rank` next_rank ON next_rank.rank_id = u.rank_id + 1 WHERE u.user_id = ?"
         );
 
         mysqli_stmt_bind_param($stmt, "i", $user_id);
@@ -58,6 +61,7 @@ class UserControllers
 
         return mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
     }
+
     // Update
     public function updateUser(int $user_id, Users $user)
     {

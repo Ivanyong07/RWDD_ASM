@@ -200,33 +200,41 @@ let profile = null;
 function renderBanner() {
     if (!$("hero")) return;
 
-    const xp = Number(profile.xp_point ?? 0);
-    const current = Number(profile.xp_require ?? 0);
-    const next = profile.next_rank;
+    const xp = Number(profile.xp_points ?? 0);
+    const current  = Number(profile.xp_required ?? 0);
+    const current_rank = profile.rank_name;
+
+    const next = Number(profile.next_xp_required ?? 0);
+    const next_rank = profile.next_rank_name;
 
     let percent = 100;
     let progressText = "You reached the highest rank. Amazing!";
 
     if (next) {
-        percent = Math.round((xp - current) / (next.xp_require - current) * 100);
-        progressText = (next.xp_require - xp) + " more XP to reach " + next.rank_name;
+        percent = Math.round((xp - current ) / (next - current) * 100);
+        progressText = Math.max(0, next - xp) + " more XP to reach " + next_rank;
     }
 
     $("hero").innerHTML = `
         <div>
-          <div class="hero__hello">Welcome back, ${profile.username}</div>
+        <div class="hero__hello">Welcome back, ${profile.username}</div>
         </div>
         <div class="hero__rank">
-          <div class="hero__rank-name">
-            <span>${profile.rank_name ?? "-"}</span>
+        <div class="hero__rank-name">
+            <span>${current_rank ?? "Failed to fetch"}</span>
+            <span>→</span>
+            <span>${next_rank ?? "Highest Rank"}</span>
             <small>${xp.toLocaleString()} XP</small>
-          </div>
-          <div class="bar"><div class="bar__fill" style="width: ${percent}%"></div></div>
-          <div class="hero__sub">${progressText}</div>
+        </div>
+        <div class="bar"><div class="bar__fill" style="width: ${percent}%"></div></div>
+        <div class="hero__sub">${progressText}</div>
         </div>`;
 }
 
 function renderTopBar() {
+    console.log("Profile:", profile);
+    console.log("Points:", profile?.points_balance);
+    console.log("menuPts element:", $("menuPts"));
     const points = Number(profile.points_balance ?? 0).toLocaleString();
 
     renderBanner();
@@ -234,8 +242,8 @@ function renderTopBar() {
     if ($("userName")) $("userName").textContent = profile.username;
     if ($("menuRank")) $("menuRank").textContent = (profile.rank_name ?? "") + " member";
     if ($("menuPts")) $("menuPts").textContent = points + " points";
-    if ($("ptsText")) $("ptsText").textContent = points;
-    if ($("balancePoints")) $("balancePoints").textContent = points;
+    if ($("ptsText")) $("ptsText").textContent = points.toLocaleString();
+    if ($("balancePoints")) $("balancePoints").textContent = points.toLocaleString();
 }
 
 async function loadProfile(){
