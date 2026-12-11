@@ -56,10 +56,13 @@ switch ($method) {
 
         header("Content-Type: application/json");
 
-        $points_spend = (int)$_POST["points_reward"];
+        if ($id === false || $id === null || $id <= 0) {
+            echo json_encode(["success" => false, "message" => "Invalid reward id"]);
+            exit;
+        }
 
-        $result = $controllers->redeemReward($id, $_SESSION["user_id"], $points_spend);
+        $result = $controllers->redeemReward($id, $_SESSION["user_id"]);
 
-        echo json_encode(["success" => true, "data" => $result]);
+        echo json_encode($result);
         exit;
 }

@@ -22,10 +22,10 @@ class RedemptionsControllers
     {
         $user_id      = $redemption->getUserId();
         $reward_id    = $redemption->getRewardId();
-        $points_spent = $redemption->getPointsSpent();
+        $points_spend = $redemption->getPointsSpent();
 
-        $stmt = mysqli_prepare($this->conn, "INSERT INTO redemptions(user_id, reward_id, points_spent) VALUES (?,?,?)");
-        mysqli_stmt_bind_param($stmt, "iii", $user_id, $reward_id, $points_spent);
+        $stmt = mysqli_prepare($this->conn, "INSERT INTO redemptions(user_id, reward_id, points_spend) VALUES (?,?,?)");
+        mysqli_stmt_bind_param($stmt, "iii", $user_id, $reward_id, $points_spend);
 
         if (!mysqli_stmt_execute($stmt)) {
             return false;
@@ -54,7 +54,7 @@ class RedemptionsControllers
     public function getRedemptionId(int $redemption_id)
     {
         $stmt = mysqli_prepare($this->conn, "SELECT redemption_id, 
-        user_id, reward_id, points_spent, redeemed_at 
+        user_id, reward_id, points_spend, redeemed_at 
         FROM redemptions WHERE redemption_id = ?");
 
 
@@ -66,7 +66,7 @@ class RedemptionsControllers
 
     public function getRedemptionsByUserId(int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT redemption_id, user_id, reward_id, points_spent, redeemed_at FROM redemptions WHERE user_id = ?");
+        $stmt = mysqli_prepare($this->conn, "SELECT redemption_id, user_id, reward_id, points_spend, redeemed_at FROM redemptions WHERE user_id = ?");
         mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
@@ -77,15 +77,15 @@ class RedemptionsControllers
     {
         $user_id      = $redemption->getUserId();
         $reward_id    = $redemption->getRewardId();
-        $points_spent = $redemption->getPointsSpent();
+        $points_spend = $redemption->getPointsSpent();
 
         $stmt = mysqli_prepare(
             $this->conn,
             "UPDATE redemptions
-            SET user_id = ?, reward_id = ?, points_spent = ?
+            SET user_id = ?, reward_id = ?, points_spend = ?
           WHERE redemption_id = ?"
         );
-        mysqli_stmt_bind_param($stmt, "iiii", $user_id, $reward_id, $points_spent, $redemption_id);
+        mysqli_stmt_bind_param($stmt, "iiii", $user_id, $reward_id, $points_spend, $redemption_id);
 
         return mysqli_stmt_execute($stmt);
     }
@@ -102,25 +102,47 @@ class RedemptionsControllers
         return mysqli_stmt_affected_rows($stmt);
     }
 
-    public function redeemReward(int $reward_id, int $user_id, int $points_spent)
+    public function redeemReward(int $reward_id, int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT points_cost FROM rewards WHERE reward_id = ?");
-        mysqli_stmt_bind_param($stmt, "i", $reward_id);
-        mysqli_stmt_execute($stmt);
-        $points_cost = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))["points_cost"];
+        mysqli_begin_transaction($this->conn);
 
-        if ($points_cost != $points_spent) {
-            return false;
-        } else {
+        try {
+            $stmt = mysqli_prepare($this->conn, "SELECT points_cost FROM rewards WHERE reward_id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $reward_id);
+            mysqli_stmt_execute($stmt);
+            $reward = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
-            $stmt = mysqli_prepare($this->conn, "INSERT INTO rewards(user_id, reward_id, points_spent, redeemed_at = NOW()) VALUES (?, ?, ?)");
-            mysqli_stmt_bind_param($stmt, "iii", $user_id, $reward_id, $points_spent);
-
-            if (!mysqli_stmt_execute($stmt)) {
-                return false;
+            if (!$reward) {
+                mysqli_rollback($this->conn);
+                return ["success" => false, "message" => "Reward not found."];
             }
 
-            return mysqli_insert_id($this->conn);
+            $stmt = mysqli_prepare($this->conn, "SELECT points_balance FROM users WHERE user_id = ? FOR UPDATE");
+            mysqli_stmt_bind_param($stmt, "i", $user_id);
+            mysqli_stmt_execute($stmt);
+            $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+            $points_spend = (int)$reward["points_cost"];
+
+            if (!$user || (int)$user["points_balance"] < $points_spend) {
+                mysqli_rollback($this->conn);
+                return ["success" => false, "message" => "Not enough points balance."];
+            }
+
+            $stmt = mysqli_prepare($this->conn, "UPDATE users SET points_balance = points_balance - ? WHERE user_id = ?");
+            mysqli_stmt_bind_param($stmt, "ii", $points_spend, $user_id);
+            mysqli_stmt_execute($stmt);
+
+            $stmt = mysqli_prepare($this->conn, "INSERT INTO redemptions (user_id, reward_id, points_spend, redeemed_at) VALUES (?, ?, ?, NOW())");
+            mysqli_stmt_bind_param($stmt, "iii", $user_id, $reward_id, $points_spend);
+            mysqli_stmt_execute($stmt);
+
+            mysqli_commit($this->conn);
+
+            return ["success" => true, "message" => "Reward redeemed!"];
+        } catch (Throwable $e) {
+            mysqli_rollback($this->conn);
+            throw $e;
         }
     }
 
@@ -128,7 +150,7 @@ class RedemptionsControllers
     {
         $stmt = mysqli_prepare(
             $this->conn,
-            "SELECT rd.user_id, rd.reward_id, rd.points_spent, rd.redeemed_at,
+            "SELECT rd.user_id, rd.reward_id, rd.points_spend, rd.redeemed_at,
                 r.reward_item, r.points_cost, r.image
          FROM redemptions rd
          JOIN rewards r ON r.reward_id = rd.reward_id

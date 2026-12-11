@@ -113,7 +113,7 @@ require_once "../../backend/security/user_check.php";
     </a>
     <a href="../auth/index.html">
       <img src="../images/logout.png" alt="Log Out">
-      Profile
+      Log Out
     </a>
   </nav>
 

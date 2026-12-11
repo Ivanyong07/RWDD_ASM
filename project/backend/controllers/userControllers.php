@@ -44,13 +44,20 @@ class UserControllers
     //Read one
     public function getUserById(int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT user_id, username, password, email, age, tp_number, course, created_at FROM users WHERE user_id = ?");
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "SELECT u.user_id, u.username, u.email, u.age, u.tp_number, u.course, u.created_at, u.role,
+                u.points_balance, u.rank_id, r.rank_name, r.xp_required
+         FROM users u
+         LEFT JOIN `rank` r ON u.rank_id = r.rank_id
+         WHERE u.user_id = ?"
+        );
+
         mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_assoc($result);
-    }
 
+        return mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+    }
     // Update
     public function updateUser(int $user_id, Users $user)
     {

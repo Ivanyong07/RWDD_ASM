@@ -87,15 +87,15 @@ $("rewardGrid").addEventListener("click", async event => {
     try {
         const result = await redeemReward(btn.dataset.unlock);
 
-        alert(result.message);
+        showToast(result.message ?? (result.success ? "Redeem Successful" : "Redeem Failed"));
 
         if (result.success) {
             await loadRewards();
             return;
         }
     } catch (error) {
-        console.error(error);
-        alert(error.message);
+        console.log(error);
+        showToast(error.message);
     }
 
     btn.disabled = false;

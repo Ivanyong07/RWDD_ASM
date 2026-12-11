@@ -120,7 +120,6 @@ require_once "../../backend/security/user_check.php";
 
   <main class="main">
     <div class="container">
-      <!-- 4. TOP BANNER: points and rank (filled by js/common.js) -->
       <section class="hero fade" id="hero"></section>
 
       <!-- 5. PAGE TITLE + SEARCH -->
@@ -129,11 +128,10 @@ require_once "../../backend/security/user_check.php";
           <h1>Rewards</h1>
           <p class="muted">Spend your points on rewards.</p>
         </div>
+        <!-- 6. TOAST (small message at the bottom) -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <label class="search">
-          <svg viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-4-4" />
-          </svg>
+          <img src="../images/search.png" alt="Search">
           <input id="search" type="search" placeholder="Search this page" aria-label="Search this page" />
         </label>
       </div>
@@ -148,17 +146,9 @@ require_once "../../backend/security/user_check.php";
         </div>
         <p>Redeeming spends points but keeps your rank progress. Finish more challenges to collect more points.</p>
       </div>
-
-      <!-- Reward cards (filled by js/rewards.js) -->
-      <div class="section-head">
-        <h2>Pick a reward</h2>
-      </div>
       <div id="rewardGrid"></div>
     </div>
   </main>
-
-  <!-- 6. TOAST (small message at the bottom) -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
   <script src="js/user.js"></script>

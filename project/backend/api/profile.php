@@ -31,7 +31,7 @@ switch ($method) {
 
         header("Content-Type: application/json");
 
-        $result = $controllers->getUserById($user_id);
+        $result = $controllers->getUserById($_SESSION["user_id"]);
 
         echo json_encode([
             "success" => true,

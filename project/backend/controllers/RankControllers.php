@@ -70,4 +70,17 @@ class RankControllers
         mysqli_stmt_bind_param($stmt, "i", $user_id);
         return mysqli_stmt_execute($stmt);
     }
+
+    public function getNextRank(int $xp)
+    {
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "SELECT rank_id, rank_name, xp_require FROM `rank`
+         WHERE xp_require > ? ORDER BY xp_require ASC LIMIT 1"
+        );
+        mysqli_stmt_bind_param($stmt, "i", $xp);
+        mysqli_stmt_execute($stmt);
+
+        return mysqli_fetch_assoc(mysqli_stmt_get_result($stmt)) ?: null;
+    }
 }

@@ -8,12 +8,9 @@
 =================================
 */
 
-/* =====================================================
-   1. CONFIG
-   ===================================================== */
-
 // Same address as API_BASE in frontend/auth/index.js
 const API_BASE = "../../backend/api";
+const LOGIN_PAGE = "../auth/index.html";
 
 let currentRole = ""
 
@@ -24,31 +21,11 @@ const ENDPOINTS = {
     achievement: "achievement.php",
     rewards: "rewards.php",
     redemption: "redemption.php",
-    leaderboard: "leaderboard.php"
+    leaderboard: "leaderboard.php",
+    rank: "rank.php"
 };
 
-const LOGIN_PAGE = "../auth/index.html";      // where a user who is not logged in is sent
-
-// Photos: a short path inside the images/ folder. "" = nothing shown, a soft placeholder is used.
-const IMAGE_FOLDER = "images/";
-const LOGO_PICTURE = "";                      // website logo in the top bar
-const DEFAULT_PROFILE_PICTURE = "";           // picture of a user who has no photo
-
-// Opening picture
-const OPENING_PICTURE = "";                   // "" = a green screen is shown
-const OPENING_HOLD_MS = 150;                  // how long the picture stays (1000 = 1 second)
-const OPENING_SLICES = 5;                     // number of strips that wipe left
-
-// Leaderboard
-const LEADERBOARD_LIMIT = 20;
-
-// Upload rules (must match the backend rules)
-const MAX_PHOTO_BYTES = 5 * 1024 * 1024;      // 5 MB
-const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
-
-/* =====================================================
-   3. API (the ONLY part that talks to the backend)
-   ===================================================== */
+// default rquest is get
 async function request(file, options = {}) {
     const response = await fetch(API_BASE + "/" + file, options);
     const data = await response.json().catch(() => ({}));
@@ -78,7 +55,7 @@ async function getProfile() {
 // Challenge
 // ======================
 async function getChallenges() {
-    return (await request(ENDPOINTS.challenges + "?action=all")).challenges;
+    return (await request(ENDPOINTS.challenges + "?action=all")).data;
 }
 
 async function getMyChallenges() {
@@ -115,13 +92,12 @@ async function getMyRedemption(){
 }
 
 async function getMyUserAchievement() {
-    return (await request(ENDPOINTS.achievements + "?action=single")).data;
+    return (await request(ENDPOINTS.achievement + "?action=single")).data;
 }
 
-async function getMyRedemption(){
-    return (await request(ENDPOINTS.redemption + "?action=single")).data;
+async function getMySubmission(){
+    return (await request(ENDPOINTS.submission + "?action=single")).data;
 }
-
 
 // =====================
 // rewards
@@ -142,7 +118,7 @@ async function getRewards() {
 }
 
 async function getMyRewards(){
-    return (await request(ENDPOINTS.rewards + "?action=single")).data;
+    return (await request(ENDPOINTS.redemption + "?action=single")).data;
 }
 
 // =======================
@@ -175,8 +151,6 @@ async function getMySubmission(){
     return (await request(ENDPOINTS.submission + "?action=single")).data;
 }
 
-
-
 // The user sends a photo as proof for a challenge (an admin approves it later)
 async function submitChallengePhoto(challengeId, file) {
     const form = new FormData();
@@ -185,51 +159,22 @@ async function submitChallengePhoto(challengeId, file) {
     return request(ENDPOINTS.submitChallenge, { method: "POST", body: form });
 }
 
-// The user spends points on a reward
-async function redeemReward(rewardId) {
-    return postJson(ENDPOINTS.redeem, { reward_id: Number(rewardId) });
-}
-
-/* =====================================================
-   4. COMMON HELPERS
-   ===================================================== */
+// helpers
 const $ = id => document.getElementById(id);
 
-function escapeHtml(text) {                 // stops text from the database being read as HTML code
-    const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-    return String(text ?? "").replace(/[&<>"']/g, ch => map[ch]);
-}
-
-function formatDate(time) {
-    return new Date(String(time).replace(" ", "T")).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-}
-
-// A photo from the images folder. A blank path gives nothing. If the file does not exist
-// the <img> removes itself and the placeholder behind it shows instead.
-function photo(path, alt) {
-    if (!path) return "";
-    return `<img src="${IMAGE_FOLDER}${escapeHtml(path)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.remove()" />`;
-}
-
-// The round picture of a person: their photo, or the first letter of their name
-function avatar(person, size = 36) {
-    return `<span class="avatar" style="--size: ${size}px"><span>${escapeHtml(person.name.charAt(0).toUpperCase())}</span>${photo(person.picture, person.name)}</span>`;
-}
 
 /* ---------- Toast ---------- */
 function showToast(message) {
     const toast = $("toast");
+    if (!toast) {
+        return;
+    }
     toast.textContent = message;
     toast.classList.add("show");
     clearTimeout(showToast.timer);
     showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
-function showNewBadges(names) {              // names = badges unlocked by the last action
-    if (names && names.length) setTimeout(() => showToast("Badge unlocked: " + names.join(", ")), 1400);
-}
-
-/* ---------- Search box (hides every ".item" that does not match) ---------- */
 let query = "";
 
 function applySearch(refreshTable){
@@ -245,88 +190,77 @@ function applySearch(refreshTable){
     })
 }
 
-/* ---------- The user's profile (top bar + banner) ---------- */
-let profile = null;                          // filled by loadProfile()
-
-async function loadProfile() {
-    profile = await getProfile();
-    renderShared();
+function matches(...input){
+    return input.join("").toLowerCase().includes(query);
 }
 
 // The banner at the top of every page: points to spend, rank and progress to the next rank
-function renderHero() {
+let profile = null;
+
+function renderBanner() {
+    if (!$("hero")) return;
+
+    const xp = Number(profile.xp_point ?? 0);
+    const current = Number(profile.xp_require ?? 0);
     const next = profile.next_rank;
+
     let percent = 100;
     let progressText = "You reached the highest rank. Amazing!";
 
     if (next) {
-        percent = Math.round((profile.lifetime - profile.rank.min_points) / (next.min_points - profile.rank.min_points) * 100);
-        progressText = (next.min_points - profile.lifetime) + " more points to reach " + next.name;
+        percent = Math.round((xp - current) / (next.xp_require - current) * 100);
+        progressText = (next.xp_require - xp) + " more XP to reach " + next.rank_name;
     }
 
     $("hero").innerHTML = `
         <div>
-          <div class="hero__hello">Welcome back, ${escapeHtml(profile.user.name.split(" ")[0])}</div>
-          <div class="hero__points">
-            ${ICON.star}
-            <b data-count="${profile.points}">0</b>
-            <span>points to spend</span>
-          </div>
+          <div class="hero__hello">Welcome back, ${profile.username}</div>
         </div>
         <div class="hero__rank">
           <div class="hero__rank-name">
-            <span>${ICON.leaf} ${escapeHtml(profile.rank.name)}</span>
-            <small>${profile.lifetime.toLocaleString()} earned in total</small>
+            <span>${profile.rank_name ?? "-"}</span>
+            <small>${xp.toLocaleString()} XP</small>
           </div>
           <div class="bar"><div class="bar__fill" style="width: ${percent}%"></div></div>
           <div class="hero__sub">${progressText}</div>
         </div>`;
 }
 
-function matches(...input){
-    return input.join("").toLowerCase().includes(query);
+function renderTopBar() {
+    const points = Number(profile.points_balance ?? 0).toLocaleString();
+
+    renderBanner();
+
+    if ($("userName")) $("userName").textContent = profile.username;
+    if ($("menuRank")) $("menuRank").textContent = (profile.rank_name ?? "") + " member";
+    if ($("menuPts")) $("menuPts").textContent = points + " points";
+    if ($("ptsText")) $("ptsText").textContent = points;
+    if ($("balancePoints")) $("balancePoints").textContent = points;
 }
 
-function renderShared() {
-    const points = profile.points.toLocaleString();
-    renderHero();
-
-    $("userName").textContent = profile.user.name;
-    $("userInitial").textContent = profile.user.name.charAt(0).toUpperCase();
-
-    const picturePath = profile.user.picture || DEFAULT_PROFILE_PICTURE;
-    if ($("userPic") && picturePath) $("userPic").src = IMAGE_FOLDER + picturePath;
-    if ($("logoPic") && LOGO_PICTURE) $("logoPic").src = IMAGE_FOLDER + LOGO_PICTURE;
-
-    $("menuRank").textContent = profile.rank.name + " member";
-    $("menuPts").textContent = points + " points";
-    $("ptsText").textContent = points;
+async function loadProfile(){
+    profile = await getProfile();
+    renderTopBar();
 }
 
 /* ---------- Events used by every page ---------- */
 $("search").addEventListener("input", applySearch);
 
-$("bellBtn").onclick = () => {
-    const waiting = profile ? profile.stats.pending : 0;
-    showToast(waiting > 0 ? waiting + " photo(s) waiting for admin review" : "No new notifications");
-};
+if ($("userBtn")) {
+    $("userBtn").onclick = () => {
+        const menu = $("userMenu");
+        menu.hidden = !menu.hidden;
+        $("userBtn").setAttribute("aria-expanded", !menu.hidden);
+    };
 
-$("userBtn").onclick = () => {
-    const menu = $("userMenu");
-    menu.hidden = !menu.hidden;
-    $("userBtn").setAttribute("aria-expanded", !menu.hidden);
-};
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".user-wrap")) {
+            $("userMenu").hidden = true;
+            $("userBtn").setAttribute("aria-expanded", "false");
+        }
+    });
+}
 
-document.addEventListener("click", event => {          // close the menu when clicking somewhere else
-    if (!event.target.closest(".user-wrap")) {
-        $("userMenu").hidden = true;
-        $("userBtn").setAttribute("aria-expanded", "false");
-    }
-});
-
-/* =====================================================
-   5. EFFECTS
-   ===================================================== */
 function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -347,5 +281,5 @@ function spawnFallingLeaves(count = 14) {
         $("leaves").appendChild(leaf);
     }
 }
-
 spawnFallingLeaves();
+loadProfile();

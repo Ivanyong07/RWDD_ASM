@@ -52,5 +52,20 @@ switch ($method) {
                 ]);
 
                 exit;
+
+            case "next":
+
+                requireUser();
+
+                if (($_SESSION["role"] ?? "") === "user") {
+                    $rankController = new RankControllers($conn);
+                    $myRank = $rankController->getUserRank($_SESSION["user_id"]);
+
+                    $result["rank"] = $myRank;
+                    $result["next_rank"] = $rankController->getNextRank((int)($myRank["xp_point"] ?? 0));
+                }
+
+                echo json_encode(["success" => true, "data" => $result]);
+                exit;
         }
 }
