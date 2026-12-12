@@ -252,9 +252,6 @@ async function loadProfile(){
     renderTopBar();
 }
 
-/* ---------- Events used by every page ---------- */
-$("search").addEventListener("input", applySearch);
-
 if ($("userBtn")) {
     $("userBtn").onclick = () => {
         const menu = $("userMenu");

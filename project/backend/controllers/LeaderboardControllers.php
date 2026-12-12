@@ -21,7 +21,7 @@ class LeaderboardControllers
     {
         $stmt = mysqli_prepare(
             $this->conn,
-            "SELECT l.user_id, u.username, l.xp_points, r.rank_name, r.xp_required
+            "SELECT l.user_id, u.username, u.profile_picture, l.xp_points, r.rank_name, r.xp_required
              FROM leaderboard l
              JOIN users u ON u.user_id = l.user_id
              JOIN `rank` r ON r.rank_id = l.rank_id
@@ -36,7 +36,7 @@ class LeaderboardControllers
     {
         $stmt = mysqli_prepare(
             $this->conn,
-            "SELECT l.user_id, u.username, l.xp_points, r.rank_name
+            "SELECT l.user_id, u.username, u.profile_picture, l.xp_points, r.rank_name
              FROM leaderboard l
              JOIN users u ON u.user_id = l.user_id
              JOIN `rank` r ON r.rank_id = l.rank_id

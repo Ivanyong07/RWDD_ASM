@@ -129,11 +129,9 @@ require_once "../../backend/security/user_check.php";
           <h1>Leaderboard</h1>
           <p class="muted">The users with the most points.</p>
         </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <label class="search">
-          <svg viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-4-4" />
-          </svg>
+          <img src="../images/search.png" alt="Search">
           <input id="search" type="search" placeholder="Search this page" aria-label="Search this page" />
         </label>
       </div>
@@ -153,9 +151,6 @@ require_once "../../backend/security/user_check.php";
       </div>
     </div>
   </main>
-
-  <!-- 6. TOAST (small message at the bottom) -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
   <script src="js/user.js"></script>
