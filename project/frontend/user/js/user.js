@@ -22,7 +22,8 @@ const ENDPOINTS = {
     rewards: "rewards.php",
     redemption: "redemption.php",
     leaderboard: "leaderboard.php",
-    rank: "rank.php"
+    rank: "rank.php",
+    user_achievement: "user_achievement.php"
 };
 
 // default rquest is get
@@ -92,7 +93,7 @@ async function getMyRedemption(){
 }
 
 async function getMyUserAchievement() {
-    return (await request(ENDPOINTS.achievement + "?action=single")).data;
+    return (await request(ENDPOINTS.user_achievement + "?action=single")).data;
 }
 
 async function getMySubmission(){

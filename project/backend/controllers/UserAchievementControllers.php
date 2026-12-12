@@ -86,6 +86,6 @@ class UserAchievementControllers
 
         $result = mysqli_stmt_get_result($stmt);
 
-        return mysqli_fetch_all($result);
+        return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 }

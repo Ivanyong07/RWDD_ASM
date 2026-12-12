@@ -7,61 +7,63 @@
 =================================
 */
 
-/* ---------- 1. PAGE DATA ---------- */
-let rows = [];                          // from getHistory() in api.js
-let filter = "all";                     // all, earn, spend or review
+let submission = []
+let filter = "all";
+let user_achievement = [];
+let redemption = [];
 
-const ROW_ICONS = { earn: ICON.leaf, spend: ICON.gift, pending: ICON.hourglass, rejected: ICON.cross };
-const ROW_NOTES = { pending: "Waiting for review", rejected: "Rejected" };
+function renderHistory(){
 
-/* ---------- 2. LOAD THE DATA, THEN DRAW THE PAGE ---------- */
-async function loadAndRender() {
-    rows = await getHistory();
-    render();
-}
+    let html = "";
+    if (filter === "all" || filter === "submission"){
+        html += submission.filter(s => matches(s.title ?? "", s.status)).map(s => `
+            <div class="row item">
+                <div class="row-title">${s.title ?? "Challenge " + s.challenge_id}</div>
+                <div class="muted">Submission · ${s.status} · ${s.submitted_at ?? "-"}</div>
+            </div>`).join("");
+    }
 
-function matchesFilter(row) {
-    if (filter === "all") return true;
-    if (filter === "review") return row.type === "pending" || row.type === "rejected";
-    return row.type === filter;
-}
+    if (filter === "all" || filter === "achievement") {
+        html += user_achievement
+            .filter(a => matches(a.achievement_name))
+            .map(a => `
+                <div class="row item">
+                  <div class="row-title">${a.achievement_name}</div>
+                  <div class="muted">Achievement · Unlocked · ${a.unlocked_at ?? "-"}</div>
+                </div>`).join("");
+    }
 
-/* ---------- 3. DRAW THE PAGE ---------- */
-function render() {
-    // Three number cards
-    const items = [
-        { value: profile.lifetime, label: "Points earned" },
-        { value: profile.spent, label: "Points spent" },
-        { value: profile.points, label: "Points left to spend" }
-    ];
-    $("summary").innerHTML = items.map(item => `
-        <div class="card stat fade">
-          <span class="stat__label">${item.label}</span>
-          <b class="stat__value" data-count="${item.value}">0</b>
-        </div>`).join("");
+    // redemptions
+    if (filter === "all" || filter === "redemption") {
+        html += redemption
+            .filter(r => matches(r.reward_item))
+            .map(r => `
+                <div class="row item">
+                  <div class="row-title">${r.reward_item}</div>
+                  <div class="muted">Redemption · -${r.points_spend} points · ${r.redeemed_at ?? "-"}</div>
+                </div>`).join("");
+    }
 
-    // Filter buttons
+    $("histList").innerHTML = html || '<p class="empty">Nothing here yet.</p>';
+
     document.querySelectorAll(".filter").forEach(button =>
         button.setAttribute("aria-pressed", button.dataset.filter === filter));
+}
 
-    // List
-    const shown = rows.filter(matchesFilter);
-    $("histList").innerHTML = shown.length ? shown.map(row => {
-        const sign = row.type === "earn" ? "+" : row.type === "spend" ? "\u2212" : "";
-        const style = row.type === "earn" ? "earn" : row.type === "spend" ? "spend" : "wait";
-        const note = ROW_NOTES[row.type] ? ROW_NOTES[row.type] + (row.note ? ": " + row.note : "") + " \u00b7 " : "";
-        return `
-        <div class="row row--${row.type} item">
-          <span class="row-icon">${ROW_ICONS[row.type]}</span>
-          <div class="row-text">
-            <div class="row-title">${escapeHtml(row.title)}</div>
-            <div class="muted">${escapeHtml(note)}${formatDate(row.date)}</div>
-          </div>
-          <span class="row-points row-points--${style}">${sign}${row.points}</span>
-        </div>`;
-    }).join("") : '<p class="empty">Nothing here yet. Complete a challenge to earn points.</p>';
+async function loadHistory() {
+    user_achievement = (await getMyUserAchievement()) ?? [];
+    if (user_achievement.length === 0) console.log("No user achievement record");
+    else console.table(user_achievement);
 
-    applySearch();
+    submission = (await getMySubmission()) ?? [];
+    if (submission.length === 0) console.log("No submission record");
+    else console.table(submission);
+
+    redemption = (await getMyRedemption()) ?? [];
+    if (redemption.length === 0) console.log("No redemption record");
+    else console.table(redemption);
+
+    renderHistory();
 }
 
 /* ---------- 4. EVENTS ---------- */
@@ -69,8 +71,19 @@ $("filters").addEventListener("click", event => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
     filter = button.dataset.filter;
-    render();
+    renderHistory();
 });
 
-/* ---------- 5. START ---------- */
-startPage(loadAndRender);
+applySearch(renderHistory);
+
+async function initializeHistoryPage(){
+
+    try {
+        await loadHistory();
+    } catch (error) {
+        console.error(error);
+        showToast(error.message);
+    }
+}
+
+initializeHistoryPage();

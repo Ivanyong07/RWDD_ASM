@@ -7,14 +7,12 @@
 =================================
 */
 
-/* ---------- 1. PAGE DATA ---------- */
-let board = [];                         // the top users from getLeaderboard() in api.js (highest points first)
-let me = null;                          // the logged-in user and their real position
+let board = [];
+let me = null;
 
-/* ---------- 2. LOAD THE DATA, THEN DRAW THE PAGE ---------- */
 async function loadAndRender() {
     const data = await getLeaderboard();
-    board = data.list.slice(0, LEADERBOARD_LIMIT);      // never show more than the limit
+    board = data.list.slice(0, LEADERBOARD_LIMIT);
     me = data.me;
     render();
 }
@@ -63,6 +61,3 @@ function render() {
     renderTable();
     applySearch();
 }
-
-/* ---------- 6. START ---------- */
-startPage(loadAndRender);

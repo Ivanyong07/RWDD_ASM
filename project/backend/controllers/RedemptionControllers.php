@@ -151,11 +151,11 @@ class RedemptionsControllers
         $stmt = mysqli_prepare(
             $this->conn,
             "SELECT rd.user_id, rd.reward_id, rd.points_spend, rd.redeemed_at,
-                r.reward_item, r.points_cost, r.image
-         FROM redemptions rd
-         JOIN rewards r ON r.reward_id = rd.reward_id
-         WHERE rd.user_id = ?
-         ORDER BY rd.redeemed_at DESC"
+                    r.reward_item, r.description, r.points_cost, r.image
+            FROM redemptions rd
+            JOIN rewards r ON r.reward_id = rd.reward_id
+            WHERE rd.user_id = ?
+            ORDER BY rd.redeemed_at DESC"
         );
 
         mysqli_stmt_bind_param($stmt, "i", $user_id);

@@ -123,6 +123,7 @@ require_once "../../backend/security/user_check.php";
           <h1>History</h1>
           <p class="muted">Your challenges and how you used your points.</p>
         </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <label class="search">
           <svg viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="7" />
@@ -141,9 +142,9 @@ require_once "../../backend/security/user_check.php";
         <h2>Activity</h2>
         <div class="filters" id="filters">
           <button class="filter" data-filter="all" aria-pressed="true">all</button>
-          <button class="filter" data-filter="earn" aria-pressed="false">earned</button>
-          <button class="filter" data-filter="spend" aria-pressed="false">spent</button>
-          <button class="filter" data-filter="review" aria-pressed="false">in review</button>
+          <button class="filter" data-filter="submission" aria-pressed="false">Submission</button>
+          <button class="filter" data-filter="redemption" aria-pressed="false">Redemption</button>
+          <button class="filter" data-filter="achievement" aria-pressed="false">Achievement</button>
         </div>
       </div>
 
@@ -152,10 +153,6 @@ require_once "../../backend/security/user_check.php";
     </div>
   </main>
 
-  <!-- 6. TOAST (small message at the bottom) -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
   <script src="js/user.js"></script>
   <script src="js/history.js"></script>
 </body>
