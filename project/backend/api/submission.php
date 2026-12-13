@@ -28,7 +28,7 @@ $challengeControllers = new ChallengeController($conn);
 $imageFolder = __DIR__ . "/../../frontend/images/submissions/";
 $imagePath   = "images/submissions/";
 
-$id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
+$id = isset($_POST["id"]) ? filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT) : false;
 
 switch ($method) {
 
@@ -91,6 +91,11 @@ switch ($method) {
 
                 $result = $controllers->submitPhoto($id, $_SESSION["user_id"], $img);
                 echo json_encode(["success" => true, "data" => $result]);
+                var_dump([
+                    "submission_id" => $id,
+                    "user_id" => $_SESSION["user_id"],
+                    "photo_path" => $img
+                ]);
                 exit;
 
             case "admin":

@@ -57,10 +57,6 @@ require_once "../../backend/security/user_check.php";
         <span id="ptsText">0</span>
       </span>
 
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.png" alt="Notification">
-      </button>
-
       <div class="user-wrap">
         <button
           class="user"
@@ -135,10 +131,9 @@ require_once "../../backend/security/user_check.php";
           </p>
         </div>
         <label class="search">
-          <svg viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-4-4" />
-          </svg>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+          <img src="../images/search.png" alt="Search">
+
           <input
             id="search"
             type="search"
@@ -149,46 +144,53 @@ require_once "../../backend/security/user_check.php";
 
       <!-- ============ PAGE CONTENT: CHALLENGE ============ -->
 
-      <!-- Three number cards (filled by js/challenge.js) -->
-      <div class="stats" id="stats"></div>
-
-      <!-- Challenges -->
+      <!-- Filters-->
       <div class="section-head">
         <h2>Challenges</h2>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Level</span>
         <div class="filters" id="levelFilters"></div>
       </div>
-      <div class="grid" id="challenges"></div>
 
+      <h2>Available Challenges</h2>
+      <div class="grid" id="challenges"></div>
+      <br>
+      <br>
+      <h2>My Challenges</h2>
+      <div class="grid" id="myChallenge"></div>
+
+      <!-- Join Challenge Section -->
+      <!-- ============ JOIN BOX (asks the user to confirm, because the time limit starts) ============ -->
+      <div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinTitle" hidden>
+        <div class="modal-box">
+          <h2 id="joinTitle">Join challenge</h2>
+          <p class="muted" id="joinInfo"></p>
+          <div class="modal-actions">
+            <button class="btn btn--ghost" id="cancelJoin" type="button">Cancel</button>
+            <button class="btn" id="confirmJoin" type="button">Join now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload section -->
       <!-- ============ UPLOAD PHOTO BOX (opens when the user presses "Upload photo") ============ -->
-      <div
-        class="modal"
-        id="uploadModal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="uploadTitle"
-        hidden>
+      <div class="modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle" hidden>
         <div class="modal-box">
           <h2 id="uploadTitle">Upload photo</h2>
           <p class="muted" id="uploadInfo"></p>
 
           <!-- click, tap or drop a photo here -->
           <label class="dropzone" id="dropzone">
-            <input
-              type="file"
-              id="proofInput"
-              accept="image/jpeg,image/png,image/webp" />
+            <input type="file" id="proofInput" accept="image/jpeg,image/png,image/webp" />
             <img id="proofPreview" alt="Preview of the chosen photo" hidden />
             <span class="dropzone-text" id="dropText"></span>
           </label>
 
           <p class="upload-error" id="uploadError" role="alert" hidden></p>
           <div class="modal-actions">
-            <button class="btn btn--ghost" id="cancelUpload" type="button">
-              Cancel
-            </button>
-            <button class="btn" id="submitUpload" type="button" disabled>
-              Submit photo
-            </button>
+            <button class="btn btn--ghost" id="cancelUpload" type="button">Cancel</button>
+            <button class="btn" id="submitUpload" type="button" disabled>Submit photo</button>
           </div>
         </div>
       </div>
@@ -196,7 +198,7 @@ require_once "../../backend/security/user_check.php";
   </main>
 
   <!-- 6. TOAST (small message at the bottom) -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 
   <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
   <script src="js/user.js"></script>

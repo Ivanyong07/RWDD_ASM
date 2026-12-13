@@ -16,7 +16,7 @@ let currentRole = ""
 
 const ENDPOINTS = {
     profile: "profile.php",
-    challenges: "challenges.php",
+    challenges: "challenge.php",
     submission: "submission.php",
     achievement: "achievement.php",
     rewards: "rewards.php",
@@ -56,7 +56,12 @@ async function getProfile() {
 // Challenge
 // ======================
 async function getChallenges() {
-    return (await request(ENDPOINTS.challenges + "?action=all")).data;
+    const response = await request(ENDPOINTS.challenges + "?action=all");
+
+    console.log("API response:", response);
+    console.log("Response data:", response.data);
+
+    return response.data;
 }
 
 async function getMyChallenges() {
@@ -153,11 +158,14 @@ async function getMySubmission(){
 }
 
 // The user sends a photo as proof for a challenge (an admin approves it later)
-async function submitChallengePhoto(challengeId, file) {
-    const form = new FormData();
-    form.append("challenge_id", challengeId);
-    form.append("photo", file);
-    return request(ENDPOINTS.submitChallenge, { method: "POST", body: form });
+async function submitChallengePhoto(submissionId, file){
+    const formData = new FormData();
+    formData.append("_method", "PUT");
+    formData.append("action", "user");
+    formData.append("id", submissionId);
+    formData.append("image", file);
+
+    return await request(ENDPOINTS.submission, {method: "POST", body: formData});
 }
 
 // helpers
@@ -237,6 +245,18 @@ function renderTopBar() {
     console.log("Points:", profile?.points_balance);
     console.log("menuPts element:", $("menuPts"));
     const points = Number(profile.points_balance ?? 0).toLocaleString();
+    if ($("userPic")) {
+        if (profile.profile_picture) {
+            $("userPic").src = profile.profile_picture;
+            $("userPic").style.display = "block";
+            $("userInitial").style.display = "none";
+        } else {
+            $("userPic").style.display = "none";
+            $("userInitial").textContent =
+                profile.username?.charAt(0).toUpperCase() || "";
+            $("userInitial").style.display = "block";
+        }
+    }
 
     renderBanner();
 

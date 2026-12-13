@@ -45,29 +45,47 @@ switch ($method) {
 
         $username = trim($_POST["username"] ?? "");
         $email = trim($_POST["email"] ?? "");
-        $age = trim($_POST["age"] ?? "");
+        $age = (int)trim($_POST["age"] ?? "");
         $tp_number = trim($_POST["tp_number"] ?? "");
         $course = trim($_POST["course"] ?? "");
+        $profilePage = (($_SESSION["role"] ?? "") === "user")
+            ? "../../frontend/user/profile.php"
+            : "../../frontend/admin-marker/profile.php";
 
-        if ($username === "" || $course === "" || validateEmail($email) !== null || validateAge($age) !== null || validateTpNumber($tp_number) !== null) {
-            header("Location: ../../frontend/admin-marker/profile.php?error=update_failed");
+        if ($username === "" || $course === "") {
+            header("Location: " . $profilePage . "?error=update_failed");
+            exit;
+        }
+
+        if (validateEmail($email) !== null) {
+            header("Location: " . $profilePage . "?error=invalid_email");
+            exit;
+        }
+
+        if (validateAge($age) !== null) {
+            header("Location: " . $profilePage . "?error=invalid_age");
+            exit;
+        }
+
+        if (validateTpNumber($tp_number) !== null) {
+            header("Location: " . $profilePage . "?error=invalid_tp");
             exit;
         }
 
         if ($controllers->checkExistingUser($email, $tp_number, $user_id)) {
-            header("Location: ../../frontend/admin-marker/profile.php?error=already_used");
+            header("Location: " . $profilePage . "?error=already_used");
             exit;
         }
 
-        $result = $controllers->updateProfile($user_id, $username, $email, (int)$age, $tp_number, $course);
+        $result = $controllers->updateProfile($user_id, $username, $email, $age, $tp_number, $course);
 
         if ($result === false) {
-            header("Location: ../../frontend/admin-marker/profile.php?error=update_failed");
+            header("Location: " . $profilePage . "?error=update_failed");
             exit;
         }
 
         $_SESSION["username"] = $username;
 
-        header("Location: ../../frontend/admin-marker/profile.php?success=updated");
+        header("Location: " . $profilePage . "?success=updated");
         exit;
 }

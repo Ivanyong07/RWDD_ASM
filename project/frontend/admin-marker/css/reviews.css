@@ -22,7 +22,7 @@ Dialog
     border: none;
     border-radius: 18px;
     padding: 0;
-    width: min(800px, 92vw);
+    width: min(860px, 94vw);
     max-height: 90vh;
     overflow: hidden;
     background: #fff;
@@ -44,18 +44,25 @@ Dialog
   to   { opacity: 1; transform: none; }
 }
 
+.dialog [hidden] { display: none !important; }
+
 /* header */
 .dialog-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 20px;
+    padding: 16px 22px;
     background: #191f1d;
     color: #fff;
+    border-bottom: 3px solid #5fae1f;
 }
 .dialog-head h2 {
     margin: 0;
     font-size: 1.1rem;
+}
+.dialog-head h2 span {
+    color: #9bd35a;
+    margin-left: 4px;
 }
 
 .btn-close {
@@ -75,27 +82,103 @@ Dialog
 
 /* body */
 .dialog-body {
-    padding: 18px 20px;
+    padding: 22px;
     overflow-y: auto;
     max-height: calc(90vh - 140px);
+}
+
+.dialog-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* left column */
+.dialog-media {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .submission-photo {
     display: block;
     width: 100%;
-    height: 220px;
+    height: 260px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 14px;
     background: #ecebe0;
+    border: 1px solid #e4e2d3;
+}
+
+.reward-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.reward-box {
+    background: #f5f3e9;
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+}
+.reward-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7a7a72;
+}
+.reward-box b {
+    font-size: 1.4rem;
+    color: #3f7d0f;
+}
+
+/* right column */
+.challenge-card {
+    background: #f5f3e9;
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+.challenge-card h3 {
+    margin: 8px 0 6px;
+    font-size: 1.2rem;
+    color: #191f1d;
+}
+.challenge-card p {
+    margin: 0;
+    color: #55554e;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.chip {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: #5fae1f;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.dialog-section {
+    margin: 20px 0 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ecebe0;
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7a7a72;
 }
 
 .dialog-info {
     display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 10px 14px;
-    margin: 18px 0;
+    grid-template-columns: 110px 1fr;
+    gap: 9px 14px;
+    margin: 12px 0 0;
 }
-
 .dialog-info dt {
     color: #7a7a72;
     font-size: 0.9rem;
@@ -103,11 +186,31 @@ Dialog
 .dialog-info dd {
     margin: 0;
     font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.dialog-info small {
+    color: #7a7a72;
+    font-weight: 400;
 }
 
+/* status badge */
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #ecebe0;
+}
+.badge--pending  { background: #fdf0d5; color: #a86a00; }
+.badge--approved { background: #d9f2e6; color: #0c7a4f; }
+.badge--rejected { background: #fbdede; color: #b02a2a; }
+
+/* note */
 .dialog-body label {
     display: block;
-    margin-bottom: 6px;
+    margin: 20px 0 6px;
     font-size: 0.9rem;
     color: #7a7a72;
 }
@@ -130,13 +233,14 @@ Dialog
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    padding: 14px 20px;
+    padding: 14px 22px;
     background: #f5f3e9;
+    border-top: 1px solid #e4e2d3;
 }
 
 .btn-approve,
 .btn-reject {
-    padding: 10px 22px;
+    padding: 10px 24px;
     border: none;
     border-radius: 10px;
     font: inherit;
@@ -144,15 +248,8 @@ Dialog
     cursor: pointer;
     transition: transform 0.15s, filter 0.2s;
 }
-.btn-approve { 
-    background: #5fae1f; 
-    color: #fff; 
-}
-
-.btn-reject  { 
-    background: #e5484d; 
-    color: #fff; 
-}
+.btn-approve { background: #5fae1f; color: #fff; }
+.btn-reject  { background: #e5484d; color: #fff; }
 
 .btn-approve:hover,
 .btn-reject:hover {
@@ -160,3 +257,9 @@ Dialog
     transform: translateY(-1px);
 }
 
+/* phone / small screen */
+@media (max-width: 640px) {
+    .dialog-grid { grid-template-columns: 1fr; }
+    .submission-photo { height: 200px; }
+    .dialog-info { grid-template-columns: 95px 1fr; }
+}

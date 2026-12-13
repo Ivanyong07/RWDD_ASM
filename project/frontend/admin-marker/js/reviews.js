@@ -170,10 +170,20 @@ function openDialog(id) {
   $("dDate").textContent = current.submitted_at ?? "-";
   $("dStatus").textContent = current.status;
   $("dNote").value = current.rejection_reason ?? "";
+   $("dNote").value = current.rejection_reason ?? "";
+  $("dCategory").textContent = current.category ?? "-";
+  $("dDescription").textContent = current.description ?? "-";
+  $("dLocation").textContent = current.location ?? "-";
+  $("dXp").textContent = current.xp_reward ?? "-";
+  $("dUserId").textContent = "(ID " + current.user_id + ")";
+  $("dVerifiedBy").textContent = current.verified_by ?? "-";
+  $("dVerifiedAt").textContent = current.verified_at ?? "-";
+  $("dStatus").className = "badge badge--" + current.status;
+
 
   const img = $("dPhoto");
-  img.src = current.photo ?? "";
-  img.hidden = !current.photo;
+  img.src = current.photo_path ?? "";
+  img.hidden = !current.photo_path;
 
   const canReview = current.status === "pending";
   $("dApprove").hidden = !canReview;

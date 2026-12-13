@@ -29,13 +29,12 @@ class ChallengeController
         $category = $challenge->getCategory();
         $points_reward = $challenge->getPointsReward();
         $xp_reward = $challenge->getXpReward();
-        $deadline = $challenge->getDeadline();
         $image = $challenge->getImage();
         $location = $challenge->getLocation();
         $created_by = $challenge->getCreatedBy();
 
-        $stmt = mysqli_prepare($this->conn, "INSERT INTO challenges(title, quantity, description, category, points_reward, xp_reward, deadline, image, location,  created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        mysqli_stmt_bind_param($stmt, "sissiisssi", $title, $quantity, $description, $category, $points_reward, $xp_reward, $deadline, $image, $location, $created_by);
+        $stmt = mysqli_prepare($this->conn, "INSERT INTO challenges(title, quantity, description, category, points_reward, xp_reward, image, location,  created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        mysqli_stmt_bind_param($stmt, "sissiissi", $title, $quantity, $description, $category, $points_reward, $xp_reward, $image, $location, $created_by);
 
         if (!mysqli_stmt_execute($stmt)) {
             return false;
@@ -46,7 +45,7 @@ class ChallengeController
 
     public function getAllChallenge()
     {
-        $result = mysqli_query($this->conn, "SELECT challenge_id, title, quantity, description, category, points_reward, xp_reward, deadline, image, location, created_by, created_at FROM challenges");
+        $result = mysqli_query($this->conn, "SELECT challenge_id, title, quantity, description, category, points_reward, xp_reward, image, location, created_by, created_at FROM challenges");
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
@@ -68,14 +67,13 @@ class ChallengeController
         $category = $challenge->getCategory();
         $points_reward = $challenge->getPointsReward();
         $xp_reward = $challenge->getXpReward();
-        $deadline = $challenge->getDeadline();
         $location = $challenge->getLocation();
         $image = $challenge->getImage();
         $created_by = $challenge->getCreatedBy();
 
-        $stmt = mysqli_prepare($this->conn, "UPDATE challenges SET title = ?, quantity = ?, description = ?, category = ?, points_reward = ?, xp_reward = ?, deadline = ?, image = ?, location = ?, created_by = ? WHERE challenge_id = ?");
+        $stmt = mysqli_prepare($this->conn, "UPDATE challenges SET title = ?, quantity = ?, description = ?, category = ?, points_reward = ?, xp_reward = ?, image = ?, location = ?, created_by = ? WHERE challenge_id = ?");
 
-        mysqli_stmt_bind_param($stmt, "sissiissssi", $title, $quantity, $description, $category, $points_reward, $xp_reward, $deadline, $image, $location, $created_by, $challenge_id);
+        mysqli_stmt_bind_param($stmt, "sissiisssi", $title, $quantity, $description, $category, $points_reward, $xp_reward, $image, $location, $created_by, $challenge_id);
 
         if (!mysqli_stmt_execute($stmt)) {
             return false;
@@ -87,7 +85,7 @@ class ChallengeController
     public function getChallengeId(int $challenge_id)
     {
 
-        $stmt = mysqli_prepare($this->conn, "SELECT challenge_id, title, quantity, description, category, points_reward, xp_reward, deadline, image, location, created_by, created_at FROM challenges WHERE challenge_id = ?");
+        $stmt = mysqli_prepare($this->conn, "SELECT challenge_id, title, quantity, description, category, points_reward, xp_reward, image, location, created_by, created_at FROM challenges WHERE challenge_id = ?");
         mysqli_stmt_bind_param($stmt, "i", $challenge_id);
         mysqli_stmt_execute($stmt);
 
@@ -97,9 +95,8 @@ class ChallengeController
 
     public function getUserChallenge(int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT s.user_id, s.challenge_id, c.challenge_title, c.challenge_description, c.xp_reward
-             FROM submission s JOIN challenges c ON c.challenge_id = s.challenge_id WHERE s.user_id = ?");
-
+        $stmt = mysqli_prepare($this->conn, "SELECT s.submission_id, s.user_id, s.challenge_id, s.status, s.photo_path,
+        s.rejection_reason, c.title, c.description, c.xp_reward FROM submissions s JOIN challenges c ON c.challenge_id = s.challenge_id WHERE s.user_id = ?");
 
         mysqli_stmt_bind_param($stmt, "i", $user_id);
 
@@ -113,7 +110,7 @@ class ChallengeController
     public function joinChallenge(int $user_id, int $challenge_id)
     {
 
-        $stmt = mysqli_prepare($this->conn, "INSERT INTO submissions(user_id, challenge_id, status) VALUES (?, ?, pending)");
+        $stmt = mysqli_prepare($this->conn, "INSERT INTO submissions(user_id, challenge_id, status) VALUES (?, ?, 'pending')");
         mysqli_stmt_bind_param($stmt, "ii", $user_id, $challenge_id);
 
         if (!mysqli_stmt_execute($stmt)) {

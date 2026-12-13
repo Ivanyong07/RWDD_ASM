@@ -52,10 +52,6 @@ require_once "../../backend/security/user_check.php";
         <span id="ptsText">0</span>
       </span>
 
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.png" alt="Notification">
-      </button>
-
       <div class="user-wrap">
         <button class="user" id="userBtn" aria-haspopup="true" aria-expanded="false">
           <span class="avatar"><span id="userInitial"></span><img id="userPic" alt="Profile picture" onerror="this.remove()" /></span>
@@ -64,7 +60,6 @@ require_once "../../backend/security/user_check.php";
         </button>
         <div class="menu" id="userMenu" hidden>
           <div class="menu-info"><b id="menuRank"></b><span class="muted" id="menuPts"></span></div>
-          <button id="demoApprove" hidden>Demo: approve my pending photos</button>
           <!-- BACKEND: the logout should also end the session -->
           <a href="../auth/index.html">Log out</a>
         </div>

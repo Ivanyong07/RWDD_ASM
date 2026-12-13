@@ -157,7 +157,6 @@ require_once "../../backend/security/admin_check.php";
               <th>Challenge ID</th>
               <th>Title</th>
               <th>Category</th>
-              <th>Deadline</th>
               <th>Created By</th>
               <th>Action</th>
             </tr>
@@ -253,14 +252,6 @@ require_once "../../backend/security/admin_check.php";
                 placeholder="180">
             </dd>
 
-            <dt>Deadline</dt>
-            <dd>
-              <input
-                type="datetime-local"
-                id="createDeadline"
-                name="deadline"
-                required>
-            </dd>
 
             <dt>Image</dt>
             <dd>
@@ -329,9 +320,6 @@ require_once "../../backend/security/admin_check.php";
 
           <dt>XP Reward</dt>
           <dd id="xpReward"></dd>
-
-          <dt>Deadline</dt>
-          <dd id="deadline"></dd>
 
           <dt>Location</dt>
           <dd id="location"></dd>
@@ -431,15 +419,6 @@ require_once "../../backend/security/admin_check.php";
                 id="updateXpReward"
                 name="xp_reward"
                 min="0"
-                required>
-            </dd>
-
-            <dt>Deadline</dt>
-            <dd>
-              <input
-                type="datetime-local"
-                id="updateDeadline"
-                name="deadline"
                 required>
             </dd>
 

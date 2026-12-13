@@ -9,7 +9,13 @@
 
 const track = $("track");
 const items = [...track.querySelectorAll(".item")];
-let index = 2;
+let index = 0;
+
+// const rank_info = {
+//     "seed" : {
+//         points: 
+//     }
+// }
 
 function show(){
     items.forEach((item, i) => item.classList.toggle("active", i === index));
@@ -45,7 +51,6 @@ function renderLeaderboard(){
             <td>${person.username}</td>
             <td>${person.rank_name}</td>
             <td>${person.xp_points}</td>
-            <td>${person.xp_required}</td>
         </tr>
     `).join("");
 }

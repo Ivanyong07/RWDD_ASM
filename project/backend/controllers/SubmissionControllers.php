@@ -20,7 +20,6 @@ class SubmissionControllers
 
     // Create only for user user will join the challenge and create the initial submission form
     // initial form will be create in the api/challenge.php with case "join"
-    // User will need to follow the deadline and submit the challenge
     // submission will be delete if submission failed
     public function createSubmission(Submissions $submission)
     {
@@ -48,7 +47,7 @@ class SubmissionControllers
             $this->conn,
             "SELECT s.submission_id, s.user_id, s.challenge_id, s.photo_path,
                     s.status, s.rejection_reason, s.verified_by, s.submitted_at, s.verified_at,
-                    c.title, c.description, c.category, c.points_reward, c.xp_reward, c.deadline, c.location,
+                    c.title, c.description, c.category, c.points_reward, c.xp_reward, c.location,
                     u.username
              FROM submissions s
              JOIN challenges c ON c.challenge_id = s.challenge_id
@@ -103,18 +102,16 @@ class SubmissionControllers
     {
         $stmt = mysqli_prepare(
             $this->conn,
-            "UPDATE submissions s
-           JOIN challenges c ON c.challenge_id = s.challenge_id
-            SET s.photo_path = ?, s.submitted_at = NOW(), s.status = 'pending'
-          WHERE s.submission_id = ? AND s.user_id = ?
-            AND s.status = 'pending' AND c.deadline > NOW()"
+            "UPDATE submissions
+                SET photo_path = ?, submitted_at = NOW(), status = 'pending'
+                WHERE submission_id = ? AND user_id = ?"
         );
         mysqli_stmt_bind_param($stmt, "sii", $photo_path, $submission_id, $user_id);
 
         if (!mysqli_stmt_execute($stmt)) {
             return false;
         }
-        return mysqli_stmt_affected_rows($stmt);      // 0 = not yours, already submitted, or past the deadline
+        return mysqli_stmt_affected_rows($stmt);      // 0 = not yours, already submitted
     }
 
     public function reviewSubmission(int $submission_id, int $verified_by, string $status, string $reason)

@@ -7,33 +7,30 @@
 =================================
 */
 
-/* ---------- 1. PAGE DATA ---------- */
-let challenges = [];                    // from getChallenges() in api.js
+let challenges = [];
+let myChallenges = [];
+let mySubmission = [];
+
 let levelFilter = "all";                // all, beginner, intermediate or advanced
 let uploadChallenge = null;             // the challenge the photo is for (upload box)
 let chosenFile = null;                  // the photo the user picked (upload box)
 
-/* ---------- 2. LOAD THE DATA, THEN DRAW THE PAGE ---------- */
-async function loadAndRender() {
-    challenges = await getChallenges();
-    renderStats();
-    renderFilters();
-    renderChallenges();
-}
+const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-/* ---------- 3. THREE NUMBER CARDS (points and rank are in the banner at the top) ---------- */
-function renderStats() {
-    const items = [
-        { label: "Challenges completed", value: profile.stats.approved, sub: "approved by an admin" },
-        { label: "Waiting for review", value: profile.stats.pending, sub: "photos you uploaded" },
-        { label: "Challenges to try", value: challenges.length, sub: "pick one and upload a photo" }
-    ];
-    $("stats").innerHTML = items.map(item => `
-        <div class="card stat fade">
-          <span class="stat__label">${item.label}</span>
-          <b class="stat__value" data-count="${item.value}">0</b>
-          <span class="stat__sub">${item.sub}</span>
-        </div>`).join("");
+const params = new URLSearchParams(window.location.search);
+if (params.get("success") === "joined") showToast("Challenge joined");
+if (params.get("error") === "join_failed") showToast("Join failed");
+
+const esc = text => String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+
+async function loadChallenges(){
+    challenges = await getChallenges();
+    console.table(challenges);
+
+    myChallenges = await getMyChallenges() ?? [];
+    console.table(myChallenges);
 }
 
 /* ---------- 4. CHALLENGES ---------- */
@@ -43,33 +40,58 @@ function renderFilters() {
         `<button class="filter" data-level="${level}" aria-pressed="${level === levelFilter}">${level}</button>`).join("");
 }
 
+// ===========================
+// challenge cards
+// ===========================
 function renderChallenges() {
-    const shown = challenges.filter(c => levelFilter === "all" || c.difficulty === levelFilter);
+    const shown = challenges.filter(c =>
+        (levelFilter === "all" || c.category === levelFilter) &&
+        matches(c.title, c.description)
+    );
 
-    $("challenges").innerHTML = shown.map(c => `
+    $("challenges").innerHTML = shown.map(c => {
+        const mine = myChallenges.find(s => Number(s.challenge_id) === Number(c.challenge_id));
+
+        let action = "";
+
+        if (!mine) {
+            action = `
+                <form action="../../backend/api/challenge.php" method="POST">
+                  <input type="hidden" name="action" value="join">
+                  <input type="hidden" name="id" value="${c.challenge_id}">
+                  <button class="btn btn--full" type="submit">Join</button>
+                </form>`;
+        } else if (mine.status === "approved") {
+            action = '<span class="tag">Completed</span>';
+        } else if (mine.status === "pending" && mine.photo_path) {
+            action = '<span class="tag tag--wait">Pending review</span>';
+        } else {
+            // joined and no photo yet, or rejected
+            action = `
+                ${mine.status === "rejected" ? `<span class="tag tag--bad">Rejected${mine.rejection_reason ? ": " + mine.rejection_reason : ""}</span>` : ""}
+                <button class="btn btn--full" data-submission="${mine.submission_id}">Upload photo</button>`;
+        }
+
+        return `
         <article class="card challenge-card item fade lift">
-          <div class="photo">${photo(c.image, c.title)}</div>
-          <h3 class="card-title">${escapeHtml(c.title)}</h3>
-          <p class="card-text">${escapeHtml(c.description)}</p>
+          <div class="photo">${c.image ? `<img src="../${c.image}" alt="" onerror="this.remove()">` : ""}</div>
+          <h3 class="card-title">${c.title}</h3>
+          <p class="card-text">${c.description}</p>
           <div class="card-meta">
-            <span class="chip">${ICON.level} ${escapeHtml(c.difficulty)}</span>
-            <span class="chip chip--amber">${ICON.star} ${c.points} points</span>
+            <span class="chip">${esc(c.location)}</span>
+            <span class="chip">${c.category}</span>
+            <span class="chip chip--amber">${c.points_reward} points · ${c.xp_reward} XP</span>
           </div>
-          ${c.pending || c.latest_status === "rejected" ? `<div class="card-status">
-            ${c.pending ? '<span class="tag tag--wait">Pending review</span>' : ""}
-            ${c.latest_status === "rejected" ? '<span class="tag tag--bad">Rejected' + (c.latest_note ? ": " + escapeHtml(c.latest_note) : "") + "</span>" : ""}
-          </div>` : ""}
-          <div class="card-action">
-            <button class="btn btn--full" data-challenge="${c.id}" ${c.pending ? "disabled" : ""}>${c.pending ? "Waiting for review" : "Upload photo"}</button>
-          </div>
-        </article>`).join("") || '<p class="muted">No challenges here yet.</p>';
-
-    applySearch();
+          <div class="card-action">${action}</div>
+        </article>`;
+    }).join("") || '<p class="muted">No challenges here yet.</p>';
 }
 
-/* ---------- 5. UPLOAD PHOTO BOX ----------
-   Opens when the user presses "Upload photo". The user picks (or drops) a photo,
-   sees a preview, then presses Submit. */
+// ===========================
+// upload box
+// ===========================
+//    Opens when the user presses "Upload photo". The user picks (or drops) a photo,
+//    sees a preview, then presses Submit. */
 function showUploadError(message) {
     $("uploadError").textContent = message;
     $("uploadError").hidden = message === "";
@@ -122,7 +144,7 @@ async function submitProof() {          // send the photo with submitChallengePh
     $("submitUpload").disabled = true;
     $("submitUpload").textContent = "Uploading...";
     try {
-        const result = await submitChallengePhoto(uploadChallenge.id, chosenFile);
+        const result = await submitChallengePhoto(uploadChallenge.submission_id, chosenFile);
         closeUploadBox();
         showToast(result.message);
         startPage(loadAndRender, true);                  // refresh so the card shows "Pending review"
@@ -134,10 +156,25 @@ async function submitProof() {          // send the photo with submitChallengePh
 }
 
 /* ---------- 6. EVENTS ---------- */
-$("challenges").addEventListener("click", event => {         // "Upload photo" button opens the box
-    const button = event.target.closest("[data-challenge]");
+$("challenges").addEventListener("click", event => {
+    const button = event.target.closest("[data-submission]");
     if (!button || button.disabled) return;
-    openUploadBox(challenges.find(c => c.id == button.dataset.challenge));
+
+    uploadChallenge = myChallenges.find(
+        s => Number(s.submission_id) === Number(button.dataset.submission)
+    );
+
+    const challenge = challenges.find(
+        c => Number(c.challenge_id) === Number(uploadChallenge?.challenge_id)
+    );
+
+    if (uploadChallenge && challenge) {
+        openUploadBox({
+            ...uploadChallenge,
+            title: challenge.title,
+            points: challenge.points_reward
+        });
+    }
 });
 
 $("levelFilters").addEventListener("click", event => {       // filter buttons
@@ -158,4 +195,19 @@ $("dropzone").addEventListener("dragover", event => event.preventDefault());    
 $("dropzone").addEventListener("drop", event => { event.preventDefault(); chooseFile(event.dataTransfer.files[0]); });
 
 /* ---------- 7. START ---------- */
-startPage(loadAndRender);
+async function refreshChallenges(){
+    await loadChallenges();
+    renderChallenges();
+}
+
+async function initalizeChallengePage(){
+    try {
+        renderFilters();
+        await refreshChallenges();
+    } catch (error) {
+        console.error(error);
+        showToast(error.message);
+    }
+}
+
+initalizeChallengePage();

@@ -3,6 +3,14 @@ require_once "../../backend/security/admin_check.php";
 ?>
 
 <!doctype html>
+<!--
+=================================
+* Filename : index.html
+* Date : 18/10/2026
+* Author : ivan yong
+* Description : The Challenge page: your numbers and the challenges
+=================================
+-->
 <html lang="en">
 
 <head>
@@ -18,7 +26,7 @@ require_once "../../backend/security/admin_check.php";
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <title>Admin</title>
+  <title>Fun Collectors | Review Submission</title>
 </head>
 
 <body class="splash-on">
@@ -32,23 +40,22 @@ require_once "../../backend/security/admin_check.php";
     </a>
 
     <div class="top-right">
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.png" alt="Notifications" />
-      </button>
-    </div>
+      <span class="points-pill" title="Points to spend">
+        <p>Points to Spend</p>
+        <span id="ptsText">0</span>
+      </span>
 
-    <div class="user-wrap">
-      <button
-        class="user"
-        id="userBtn"
-        aria-haspopup="true"
-        aria-expanded="false">
-        <img src="../images/lee.jpeg" alt="Profile picture" />
-      </button>
-
-      <div class="menu" id="userMenu" hidden>
-        <div class="menu-info"><b id="menuRank"></b></div>
-        <a href="../auth/index.htnl">Log Out</a>
+      <div class="user-wrap">
+        <button class="user" id="userBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar"><span id="userInitial"></span><img id="userPic" alt="Profile picture" onerror="this.remove()" /></span>
+          <span class="user-name" id="userName">Loading...</span>
+          <img src="../images/dropdown.png" alt="Drop Down Menu">
+        </button>
+        <div class="menu" id="userMenu" hidden>
+          <div class="menu-info"><b id="menuRank"></b><span class="muted" id="menuPts"></span></div>
+          <!-- BACKEND: the logout should also end the session -->
+          <a href="../auth/index.html">Log out</a>
+        </div>
       </div>
     </div>
   </header>
@@ -86,7 +93,7 @@ require_once "../../backend/security/admin_check.php";
   <!-- ============ PAGE CONTENT: Review Submission ============ -->
   <main class="main">
     <h1>Reviews Submission Page</h1>
-    <p>This page is use to review the studnet submission</p>
+    <p class="muted">This page is use to review the studnet submission</p>
     <hr />
     <div class="stats" id="stats"></div>
     <div class="chart-row">
@@ -109,6 +116,7 @@ require_once "../../backend/security/admin_check.php";
       </button>
 
       <label class="search">
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <img src="../images/search.png" alt="Search" />
         <input
           type="search"

@@ -162,4 +162,71 @@ function applyRoles(role){
     }
 }
 
+function showToast(message) {
+    const toast = $("toast");
+    if (!toast) {
+        return;
+    }
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function matches(...input){
+    return input.join("").toLowerCase().includes(query);
+}
+
 const esc = text => String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let profile = null;
+
+function renderTopBar() {
+    console.log("Profile:", profile);
+    console.log("Points:", profile?.points_balance);
+    console.log("menuPts element:", $("menuPts"));
+    const points = Number(profile.points_balance ?? 0).toLocaleString();
+    if ($("userPic")) {
+        if (profile.profile_picture) {
+            $("userPic").src = profile.profile_picture;
+            $("userPic").style.display = "block";
+            $("userInitial").style.display = "none";
+        } else {
+            $("userPic").style.display = "none";
+            $("userInitial").textContent =
+                profile.username?.charAt(0).toUpperCase() || "";
+            $("userInitial").style.display = "block";
+        }
+    }
+
+    console.log("Rank returned by API:", profile.rank_name);
+console.log("Full profile:", profile);
+
+    if ($("userName")) $("userName").textContent = profile.username;
+    if ($("menuRank")) $("menuRank").textContent = (profile.rank_name ?? "") + " member";
+    if ($("menuPts")) $("menuPts").textContent = points + " points";
+    if ($("ptsText")) $("ptsText").textContent = points.toLocaleString();
+    if ($("balancePoints")) $("balancePoints").textContent = points.toLocaleString();
+}
+
+async function loadProfile(){
+    profile = await getProfile();
+    renderTopBar();
+}
+
+if ($("userBtn")) {
+    $("userBtn").onclick = () => {
+        const menu = $("userMenu");
+        menu.hidden = !menu.hidden;
+        $("userBtn").setAttribute("aria-expanded", !menu.hidden);
+    };
+
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".user-wrap")) {
+            $("userMenu").hidden = true;
+            $("userBtn").setAttribute("aria-expanded", "false");
+        }
+    });
+}
+
+loadProfile();

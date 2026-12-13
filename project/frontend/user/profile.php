@@ -166,7 +166,7 @@ require_once "../../backend/security/user_check.php";
                     <div class="card">
                         <h2>About</h2>
                         <dl class="about" id="aboutList"></dl>
-                        <button type="button" id="btnEdit">Edit Profile</button>
+                        <button type="button" id="btnEdit" class="btn">Edit Profile</button>
                     </div>
                 </div>
             </section>
@@ -178,10 +178,19 @@ require_once "../../backend/security/user_check.php";
         <form action="../../backend/api/profile.php" method="POST">
             <input type="hidden" name="_method" value="PUT">
 
+            <label for="username">Username</label>
             <input type="text" id="username" name="username" placeholder="Username" required>
+
+            <label for="email">Email</label>
             <input type="email" id="email" name="email" placeholder="Email" required>
+
+            <label for="age">Age</label>
             <input type="number" id="age" name="age" placeholder="Age" min="18" max="40" required>
-            <input type=" text" name="tp_number" pattern="TP[0-9]{6}" title="TP followed by 6 digits, for example TP012345" required>
+
+            <label for="tP_number">TP Number</label>
+            <input type="text" name="tp_number" id="tp_number" pattern="TP[0-9]{6}" placeholder="TP followed by 6 digits, for example TP012345" required>
+
+            <label for="course">Course</label>
             <input type="text" id="course" name="course" placeholder="Course" required>
 
             <button type="submit">Save</button>

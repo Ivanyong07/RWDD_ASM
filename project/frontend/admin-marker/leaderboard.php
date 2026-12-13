@@ -32,23 +32,27 @@ require_once "../../backend/security/admin_check.php";
     </a>
 
     <div class="top-right">
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.jpeg" alt="Notifications" />
-      </button>
-    </div>
+      <span class="points-pill" title="Points to spend">
+        <p>Points to Spend</p>
+        <span id="ptsText">0</span>
+      </span>
 
-    <div class="user-wrap">
-      <button
-        class="user"
-        id="userBtn"
-        aria-haspopup="true"
-        aria-expanded="false">
-        <img src="../images/lee.jpeg" alt="Profile picture" />
-      </button>
-
-      <div class="menu" id="userMenu" hidden>
-        <div class="menu-info"><b id="menuRank"></b></div>
-        <a href="../auth/index.html">Log Out</a>
+      <div class="user-wrap">
+        <button
+          class="user"
+          id="userBtn"
+          aria-haspopup="true"
+          aria-expanded="false">
+          <span class="avatar"><span id="userInitial"></span><img id="userPic" alt="Profile picture" onerror="this.remove()" /></span>
+          <span class="user-name" id="userName">Loading...</span>
+          <img src="../images/dropdown.png" alt="Drop Down Menu">
+        </button>
+        <div class="menu" id="userMenu" hidden>
+          <div class="menu-info">
+            <b id="menuRank"></b><span class="muted" id="menuPts"></span>
+          </div>
+          <a href="../auth/index.html">Log out</a>
+        </div>
       </div>
     </div>
   </header>
@@ -89,11 +93,13 @@ require_once "../../backend/security/admin_check.php";
     <p>This page is use to show the rank and leaderboard</p>
     <hr />
     <div class="rank">
+      <p class="muted">Rank Info</p>
       <div class="rank-body">
         <button id="prev" aria-label="Previous">&lt;</button>
 
         <div class="track" id="track">
-          <div class="item">
+
+          <div class="item active">
             <img src="../images/lee.jpeg" alt="Seed" />
             <p>Seed</p>
             <p>0-99</p>
@@ -119,8 +125,24 @@ require_once "../../backend/security/admin_check.php";
             <p>1500+</p>
           </div>
         </div>
-
         <button id="next" aria-label="Next">&gt;</button>
+      </div>
+      <div class="rank-info">
+        <div class="seed">
+          SEED (0-99)
+        </div>
+        <div class="seed">
+          SEED (0-99)
+        </div>
+        <div class="seed">
+          SEED (0-99)
+        </div>
+        <div class="seed">
+          SEED (0-99)
+        </div>
+        <div class="seed">
+          SEED (0-99)
+        </div>
       </div>
     </div>
     <br />
@@ -133,6 +155,9 @@ require_once "../../backend/security/admin_check.php";
         aria-label="Search the user" />
     </label>
     <div class="table">
+      <div class="section-head">
+        <h2>Top 20</h2>
+      </div>
       <section class="table-body">
         <table>
           <thead>
@@ -147,15 +172,6 @@ require_once "../../backend/security/admin_check.php";
       </section>
     </div>
     <div class="container">
-      <!-- The top 20 users -->
-      <div class="section-head">
-        <h2>Top 20</h2>
-      </div>
-      <div class="card lb-table">
-        <div class="lb-head"><span>#</span><span>Name</span><span>Rank</span><span>Points</span></div>
-        <div id="lbList"></div>
-      </div>
-    </div>
   </main>
 
   <script src="js/admin.js"></script>

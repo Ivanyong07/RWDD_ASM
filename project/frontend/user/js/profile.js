@@ -6,20 +6,27 @@
 * Description : Script of the Profile page (profile.html): cover, numbers, overview and badges
 =================================
 */
-
 const params = new URLSearchParams(window.location.search);
 
-if (params.get("success") === "updated"){
-    showToast("Profile updated successfully")
+if (params.get("success") === "updated") {
+    showToast("Profile updated successfully");
 }
 
-if (params.get("error") === "updated_failed") {
-    showToast("Profile update failed")
+const errors = {
+    update_failed: "Profile update failed",
+    already_used: "Email or TP number already used",
+    invalid_email: "Invalid email",
+    invalid_age: "Age must be between 18 and 40",
+    invalid_tp: "TP number must be TP followed by 6 digits, for example TP012345"
+};
+
+const error = params.get("error");
+
+if (error && errors[error]) {
+    showToast(errors[error]);
 }
 
-if (params.get("error") === "already_used") {
-    showToast("Email or TP number already use");
-}
+
 
 // update profile
 async function loadMyProfile() {

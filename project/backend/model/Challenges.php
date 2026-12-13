@@ -9,7 +9,6 @@ class Challenges
     private string $category;
     private int $points_reward;
     private int $xp_reward;
-    private string $deadline;
     private ?string $image;
     private string $location;
     private int $created_by;
@@ -23,7 +22,6 @@ class Challenges
         string $category,
         int $points_reward,
         int $xp_reward,
-        string $deadline,
         string $location,
         int $created_by,
         ?string $image,
@@ -36,7 +34,6 @@ class Challenges
         $this->category = $category;
         $this->points_reward = $points_reward;
         $this->xp_reward = $xp_reward;
-        $this->deadline = $deadline;
         $this->location = $location;
         $this->created_by = $created_by;
         $this->image = $image;
@@ -92,16 +89,6 @@ class Challenges
     public function setXpReward(int $xp_reward): void
     {
         $this->xp_reward = $xp_reward;
-    }
-
-    public function getDeadline(): string
-    {
-        return $this->deadline;
-    }
-
-    public function setDeadline(string $deadline): void
-    {
-        $this->deadline = $deadline;
     }
 
     public function getCreatedBy(): int
