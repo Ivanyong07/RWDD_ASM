@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
 
         $controller = new UserControllers($conn);
-        $existingUser = $controller->checkExistingUser($email, $tp_number, $_SESSION["user_id"]);
+        $existingUser = $controller->checkExistingUser($email, $tp_number, $_SESSION["user_id"] ?? 0);
 
         if ($existingUser) {
             if ($existingUser["email"] === $email) {
@@ -64,7 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             // create leaderbaord for the user wiht 0 xp
             $stmt = mysqli_prepare($conn, "INSERT INTO leaderboard(user_id, rank_id, xp_point) VALUES (?,?, 0)");
-            mysqli_stmt_bind_param($stmt, "iii", $newId, $lowest['rank_id']);
+            mysqli_stmt_bind_param($stmt, "ii", $newId, $lowest['rank_id']);
             mysqli_stmt_execute($stmt);
 
             session_regenerate_id(true);

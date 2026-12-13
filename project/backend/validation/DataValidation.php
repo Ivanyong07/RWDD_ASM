@@ -27,10 +27,22 @@ function validatePassword($password)
 
 function validateAge($age)
 {
+    if ($age === "" || !ctype_digit((string)$age)) {
+        return "Age must be a number";
+    }
+
+    if ((int)$age < 18 || (int)$age > 40) {
+        return "Age must be between 10 and 100";
+    }
+
     return null;
 }
 
 function validateTpNumber($tp_number)
 {
+    if (!preg_match('/^TP[0-9]{6}$/', $tp_number)) {
+        return "TP number must start with TP followed by 6 digits (example: TP012345)";
+    }
+
     return null;
 }

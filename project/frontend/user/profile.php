@@ -129,18 +129,15 @@ require_once "../../backend/security/user_check.php";
                     <h1>Profile</h1>
                     <p class="muted">Your details, activity and badges.</p>
                 </div>
+                <div class="toast" id="toast" role="status" aria-live="polite"></div>
                 <label class="search">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="M20 20l-4-4" />
-                    </svg>
+                    <img src="../images/search.png" alt="Search">
                     <input id="search" type="search" placeholder="Search this page" aria-label="Search this page" />
                 </label>
             </div>
 
             <!-- ============ PAGE CONTENT: PROFILE ============ -->
 
-            <!-- Profile card: cover, picture, numbers and tabs (filled by js/profile.js) -->
             <section class="card profile-card fade">
                 <div class="cover" id="cover"></div>
 
@@ -158,48 +155,39 @@ require_once "../../backend/security/user_check.php";
 
                 <div class="profile-tabs" role="tablist" aria-label="Profile sections">
                     <button class="ptab" role="tab" data-tab="overview" aria-selected="true">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 21c0-4 4-7 8-7s8 3 8 7" />
-                        </svg>
+                        <img src="../images/profile.png" alt="">
                         Overview
-                    </button>
-                    <button class="ptab" role="tab" data-tab="badges" aria-selected="false">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="12" cy="9" r="6" />
-                            <path d="M8.5 14L7 22l5-3 5 3-1.5-8" />
-                        </svg>
-                        Badges
                     </button>
                 </div>
             </section>
 
-            <!-- TAB 1: OVERVIEW -->
             <section id="tab-overview">
                 <div class="two-col">
                     <div class="card">
                         <h2>About</h2>
                         <dl class="about" id="aboutList"></dl>
-                    </div>
-                    <div class="card">
-                        <h2>Recent activity</h2>
-                        <div id="activityList"></div>
+                        <button type="button" id="btnEdit">Edit Profile</button>
                     </div>
                 </div>
-            </section>
-
-            <!-- TAB 2: BADGES -->
-            <section id="tab-badges" hidden>
-                <div class="section-head">
-                    <h2>Badges <span class="count-chip" id="badgeCount"></span></h2>
-                </div>
-                <div class="badge-grid" id="badgeGrid"></div>
             </section>
         </div>
     </main>
+    <dialog id="editDialog">
+        <button type="button" id="dialogEditClose">✕</button>
 
-    <!-- 6. TOAST (small message at the bottom) -->
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <form action="../../backend/api/profile.php" method="POST">
+            <input type="hidden" name="_method" value="PUT">
+
+            <input type="text" id="username" name="username" placeholder="Username" required>
+            <input type="email" id="email" name="email" placeholder="Email" required>
+            <input type="number" id="age" name="age" placeholder="Age" min="18" max="40" required>
+            <input type=" text" name="tp_number" pattern="TP[0-9]{6}" title="TP followed by 6 digits, for example TP012345" required>
+            <input type="text" id="course" name="course" placeholder="Course" required>
+
+            <button type="submit">Save</button>
+        </form>
+    </dialog>
+
 
     <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
     <script src="js/user.js"></script>
