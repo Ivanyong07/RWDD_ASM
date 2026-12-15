@@ -41,11 +41,11 @@ class UserAchievementControllers
         }
 
         // 3. user's xp from the leaderboard
-        $stmt = mysqli_prepare($this->conn, "SELECT xp_point FROM leaderboard WHERE user_id = ?");
+        $stmt = mysqli_prepare($this->conn, "SELECT xp_points FROM leaderboard WHERE user_id = ?");
         mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
         $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-        $xp = (int)($row["xp_point"] ?? 0);
+        $xp = (int)($row["xp_points"] ?? 0);
 
         if ($xp < (int)$achievement["requirement_value"]) {
             return ["success" => false, "message" => "Not enough XP. You have {$xp}, need {$achievement["requirement_value"]}."];
@@ -54,7 +54,9 @@ class UserAchievementControllers
         // 4. unlock
         $stmt = mysqli_prepare($this->conn, "INSERT INTO user_achievement (user_id, achievement_id, unlocked_at) VALUES (?, ?, NOW())");
         mysqli_stmt_bind_param($stmt, "ii", $user_id, $achievement_id);
-        mysqli_stmt_execute($stmt);
+        if (!mysqli_stmt_execute($stmt)) {
+            return ["success" => false, "message" => "Failed to unlock achievement."];
+        }
 
         return ["success" => true, "message" => "Achievement unlocked!"];
     }

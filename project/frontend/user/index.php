@@ -131,7 +131,6 @@ require_once "../../backend/security/user_check.php";
           </p>
         </div>
         <label class="search">
-          <div class="toast" id="toast" role="status" aria-live="polite"></div>
           <img src="../images/search.png" alt="Search">
 
           <input
@@ -158,7 +157,7 @@ require_once "../../backend/security/user_check.php";
       <br>
       <br>
       <h2>My Challenges</h2>
-      <div class="grid" id="myChallenge"></div>
+      <div class="grid" id="myChallenges"></div>
 
       <!-- Join Challenge Section -->
       <!-- ============ JOIN BOX (asks the user to confirm, because the time limit starts) ============ -->
@@ -196,10 +195,7 @@ require_once "../../backend/security/user_check.php";
       </div>
     </div>
   </main>
-
-  <!-- 6. TOAST (small message at the bottom) -->
-
-
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
   <script src="js/user.js"></script>
   <script src="js/challenge.js"></script>

@@ -265,8 +265,11 @@ require_once "../../backend/security/admin_check.php";
             <dt>Location</dt>
             <dd>
               <select name="location" id="createLocation" required>
-                <option value="block c">block C</option>
-                <option value="block a">block A</option>
+                <option value="block_a">block_a</option>
+                <option value="block_b">block_b</option>
+                <option value="block_c">block_c</option>
+                <option value="block_d">block_d</option>
+
               </select>
             </dd>
 
@@ -434,9 +437,9 @@ require_once "../../backend/security/admin_check.php";
             <dt>Location</dt>
             <dd>
               <select id="updateLocation" name="location" required>
-                <option value="block a">block a</option>
-                <option value="block b">block b</option>
-                <option value="block c">block c</option>
+                <option value="block_a">block_a</option>
+                <option value="block_b">block_b</option>
+                <option value="block_c">block_c</option>
               </select>
             </dd>
 
@@ -453,7 +456,7 @@ require_once "../../backend/security/admin_check.php";
     <input type="hidden" name="_method" value="DELETE">
     <input type="hidden" name="id" id="deleteChallengeId">
   </form>
-
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <!-- JavaScript -->
   <script src="js/admin.js"></script>
   <script src="js/challenges.js"></script>

@@ -52,9 +52,14 @@ switch ($method) {
 
         requireUser();
 
-        $result = $controllers->checkAndUnlockedAchievement($_SESSION["user_id"], $id);
+        $id = (int)($_POST["id"] ?? 0);
 
-        echo json_encode(["success" => true, "data" => $result]);
+        $result = $controllers->checkAndUnlockedAchievement(
+            (int)$_SESSION["user_id"],
+            $id
+        );
+
+        echo json_encode($result);
 
         exit;
 }

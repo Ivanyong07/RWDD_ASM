@@ -65,7 +65,7 @@ async function request(file, options = {}) {
         throw new Error(`Not JSON (HTTP ${response.status}): ${text.slice(0, 200)}`);
     }
 
-    console.log(data ? data : "Data Wrong");
+    console.table(data ? data : "Data Wrong");
 
     if (response.status === 401) window.location.href = LOGIN_PAGE;
     if (!response.ok) throw new Error(data.error || "Something went wrong");
@@ -76,9 +76,9 @@ async function request(file, options = {}) {
 // Get Data
 // ========================
 async function getSubmissions(){
-
     return (await request(ENDPOINTS.submission)).data;
 }
+
 // Leaderboard page: the top users by points, and the logged-in user's own position
 async function getLeaderboard() {
     return (await request(ENDPOINTS.leaderboard + "?action=all")).data;
@@ -173,6 +173,17 @@ function showToast(message) {
     showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
 }
 
+function showToast(message) {
+    const toast = $("toast");
+    if (!toast) {
+        return;
+    }
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
 function matches(...input){
     return input.join("").toLowerCase().includes(query);
 }
@@ -182,7 +193,7 @@ const esc = text => String(text ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;",
 let profile = null;
 
 function renderTopBar() {
-    console.log("Profile:", profile);
+    console.table("Profile:", profile);
     console.log("Points:", profile?.points_balance);
     console.log("menuPts element:", $("menuPts"));
     const points = Number(profile.points_balance ?? 0).toLocaleString();
@@ -198,9 +209,6 @@ function renderTopBar() {
             $("userInitial").style.display = "block";
         }
     }
-
-    console.log("Rank returned by API:", profile.rank_name);
-console.log("Full profile:", profile);
 
     if ($("userName")) $("userName").textContent = profile.username;
     if ($("menuRank")) $("menuRank").textContent = (profile.rank_name ?? "") + " member";

@@ -9,7 +9,6 @@
 
 let challenges = [];
 let myChallenges = [];
-let mySubmission = [];
 
 let levelFilter = "all";                // all, beginner, intermediate or advanced
 let uploadChallenge = null;             // the challenge the photo is for (upload box)
@@ -78,6 +77,7 @@ function renderChallenges() {
           <h3 class="card-title">${c.title}</h3>
           <p class="card-text">${c.description}</p>
           <div class="card-meta">
+          <span class="chip">Requirement Value ${c.quantity}</span>
             <span class="chip">${esc(c.location)}</span>
             <span class="chip">${c.category}</span>
             <span class="chip chip--amber">${c.points_reward} points · ${c.xp_reward} XP</span>
@@ -85,6 +85,62 @@ function renderChallenges() {
           <div class="card-action">${action}</div>
         </article>`;
     }).join("") || '<p class="muted">No challenges here yet.</p>';
+}
+
+// Render challenges that the current user has joined
+function renderMyChallenges() {
+
+    const joinedChallenges = challenges.filter(c =>
+        myChallenges.some(m =>
+            Number(m.challenge_id) === Number(c.challenge_id)
+        )
+    );
+
+    $("myChallenges").innerHTML = joinedChallenges.map(c => {
+
+        const mine = myChallenges.find(m =>
+            Number(m.challenge_id) === Number(c.challenge_id)
+        );
+
+        let status = "";
+
+        if (mine.status === "approved") {
+            status = '<span class="tag">Completed</span>';
+        } 
+        else if (mine.status === "pending") {
+            status = '<span class="tag tag--wait">Pending review</span>';
+        } 
+        else if (mine.status === "rejected") {
+            status = '<span class="tag tag--bad">Rejected</span>';
+        } 
+        else {
+            status = '<span class="tag">In progress</span>';
+        }
+
+        return `
+            <article class="card challenge-card item">
+                <div class="photo">
+                    ${c.image ? `<img src="../${esc(c.image)}" alt="">` : ""}
+                </div>
+
+                <h3 class="card-title">${esc(c.title)}</h3>
+
+                <p class="card-text">${esc(c.description)}</p>
+
+                <div class="card-meta">
+                    <span class="chip">${esc(c.category)}</span>
+                    <span class="chip chip--amber">
+                        ${c.points_reward} points · ${c.xp_reward} XP
+                    </span>
+                </div>
+
+                <div class="card-action">
+                    ${status}
+                </div>
+            </article>
+        `;
+
+    }).join("") || '<p class="muted">You have not joined any challenges yet.</p>';
 }
 
 // ===========================
@@ -146,8 +202,8 @@ async function submitProof() {          // send the photo with submitChallengePh
     try {
         const result = await submitChallengePhoto(uploadChallenge.submission_id, chosenFile);
         closeUploadBox();
-        showToast(result.message);
-        startPage(loadAndRender, true);                  // refresh so the card shows "Pending review"
+        showToast("Uploaded Photo");
+        loadAndRender();                // refresh so the card shows "Pending review"
     } catch (error) {
         showUploadError(error.message);                  // keep the box open so the user can try again
         $("submitUpload").disabled = false;
@@ -198,6 +254,7 @@ $("dropzone").addEventListener("drop", event => { event.preventDefault(); choose
 async function refreshChallenges(){
     await loadChallenges();
     renderChallenges();
+    renderMyChallenges();
 }
 
 async function initalizeChallengePage(){

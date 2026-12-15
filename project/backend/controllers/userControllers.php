@@ -6,8 +6,6 @@
 // * Description : For delete, login, get all list of users, and upate user
 // =================================
 require_once __DIR__  . "/../model/Users.php";
-require_once __DIR__ . "/../helpers/SMTPHelper.php";
-
 class UserControllers
 {
     private $conn;
@@ -46,11 +44,22 @@ class UserControllers
     //Read one
     public function getUserById(int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT user_id, username, password, email, age, tp_number, course, created_at FROM users WHERE user_id = ?");
+        $stmt = mysqli_prepare(
+            $this->conn,
+            "SELECT u.user_id,u.username, u.email, u.age, u.tp_number, u.course, u.created_at,
+            u.role, u.points_balance, u.rank_id, r.rank_name, r.xp_required, l.xp_points,
+            next_rank.rank_id AS next_rank_id,
+            next_rank.rank_name AS next_rank_name,
+            next_rank.xp_required AS next_xp_required FROM users u
+            LEFT JOIN leaderboard l on l.user_id = u.user_id
+            LEFT JOIN `rank` r  ON u.rank_id = r.rank_id
+            LEFT JOIN `rank` next_rank ON next_rank.rank_id = u.rank_id + 1 WHERE u.user_id = ?"
+        );
+
         mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_assoc($result);
+
+        return mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
     }
 
     // Update
@@ -115,8 +124,6 @@ class UserControllers
         return mysqli_fetch_assoc($result);
     }
 
-    // LOGIN with lockout + warning email
-    // every 3 wrong passwords -> warning email + banned 3 minutes
     public function login(string $email, string $password): array
     {
         $user = $this->getByEmail($email);

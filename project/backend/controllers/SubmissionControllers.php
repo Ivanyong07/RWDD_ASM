@@ -47,7 +47,7 @@ class SubmissionControllers
             $this->conn,
             "SELECT s.submission_id, s.user_id, s.challenge_id, s.photo_path,
                     s.status, s.rejection_reason, s.verified_by, s.submitted_at, s.verified_at,
-                    c.title, c.description, c.category, c.points_reward, c.xp_reward, c.location,
+                    c.title, c.quantity, c.description, c.category, c.points_reward, c.xp_reward, c.location,
                     u.username
              FROM submissions s
              JOIN challenges c ON c.challenge_id = s.challenge_id
@@ -57,23 +57,13 @@ class SubmissionControllers
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
-    // get specific id
-    public function getSubmissionId(int $submission_id)
-    {
-        $stmt = mysqli_prepare($this->conn, "SELECT submission_id, user_id, challenge_id, photo_path, status, rejection_reason, verified_by, submitted_at, verified_at FROM submissions WHERE submission_id = ?");
-        mysqli_stmt_bind_param($stmt, "i", $submission_id);
-        mysqli_stmt_execute($stmt);
-        $result = mysqli_stmt_get_result($stmt);
-        return mysqli_fetch_assoc($result);
-    }
-
     public function getSubmissionsByUserId(int $user_id)
     {
         $stmt = mysqli_prepare(
             $this->conn,
             "SELECT s.submission_id, s.user_id, s.challenge_id, s.photo_path, s.status,
                 s.rejection_reason, s.verified_by, s.submitted_at, s.verified_at,
-                c.title
+                c.title, c.quantity
          FROM submissions s
          JOIN challenges c ON c.challenge_id = s.challenge_id
          WHERE s.user_id = ?

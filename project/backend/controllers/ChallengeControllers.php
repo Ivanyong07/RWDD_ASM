@@ -96,7 +96,7 @@ class ChallengeController
     public function getUserChallenge(int $user_id)
     {
         $stmt = mysqli_prepare($this->conn, "SELECT s.submission_id, s.user_id, s.challenge_id, s.status, s.photo_path,
-        s.rejection_reason, c.title, c.description, c.xp_reward FROM submissions s JOIN challenges c ON c.challenge_id = s.challenge_id WHERE s.user_id = ?");
+        s.rejection_reason, c.title, c.quantity, c.description, c.xp_reward FROM submissions s JOIN challenges c ON c.challenge_id = s.challenge_id WHERE s.user_id = ?");
 
         mysqli_stmt_bind_param($stmt, "i", $user_id);
 

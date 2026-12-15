@@ -170,7 +170,7 @@ function openDialog(id) {
   $("dDate").textContent = current.submitted_at ?? "-";
   $("dStatus").textContent = current.status;
   $("dNote").value = current.rejection_reason ?? "";
-   $("dNote").value = current.rejection_reason ?? "";
+  $("dNote").value = current.rejection_reason ?? "";
   $("dCategory").textContent = current.category ?? "-";
   $("dDescription").textContent = current.description ?? "-";
   $("dLocation").textContent = current.location ?? "-";

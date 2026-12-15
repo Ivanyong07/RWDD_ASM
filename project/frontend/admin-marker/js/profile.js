@@ -5,7 +5,7 @@
 =================================
 */
 
-let profile = null;
+let user_profile = null;
 
 const params = new URLSearchParams(window.location.search);
 const success = params.get("success");
@@ -31,23 +31,23 @@ if (params.toString()) {
 }
 
 function renderProfile() {
-    $("profileName").textContent = profile.username;
-    $("profileRole").textContent = profile.role;
+    $("profileName").textContent = user_profile.username;
+    $("profileRole").textContent = user_profile.role;
 }
 
 function renderAbout() {
     $("aboutList").innerHTML = `
-        <dt>Username</dt><dd>${esc(profile.username)}</dd>
-        <dt>Email</dt><dd>${esc(profile.email)}</dd>
-        <dt>Age</dt><dd>${esc(profile.age)}</dd>
-        <dt>TP Number</dt><dd>${esc(profile.tp_number)}</dd>
-        <dt>Course</dt><dd>${esc(profile.course)}</dd>
+        <dt>Username</dt><dd>${esc(user_profile.username)}</dd>
+        <dt>Email</dt><dd>${esc(user_profile.email)}</dd>
+        <dt>Age</dt><dd>${esc(user_profile.age)}</dd>
+        <dt>TP Number</dt><dd>${esc(user_profile.tp_number)}</dd>
+        <dt>Course</dt><dd>${esc(user_profile.course)}</dd>
     `;
 }
 
 async function initializeProfilePage() {
     try {
-        profile = await getProfile();
+        user_profile = await getProfile();
         renderProfile();
         renderAbout();
     } catch (err) {

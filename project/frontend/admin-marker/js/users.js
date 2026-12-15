@@ -65,9 +65,9 @@ function renderUsersTable(){
             <td>${esc(person.tp_number)}</td>
             <td>${esc(person.role)}</td>
             <td class="action">
-                <button class="btn-view" data-view="${person.user_id}"><img src="images/view.png" alt="View"/></button>
-                <button class="btn-update" data-update="${person.user_id}""><img src="images/update.png" alt="Update"/></button>
-                <button class="btn-delete" data-delete="${person.user_id}""><img src="images/delete.png" alt="Delete"/></button>
+                <button class="btn-view" data-view="${person.user_id}"><img src="../images/view.png" alt="View"/></button>
+                <button class="btn-update" data-update="${person.user_id}""><img src="../images/update.png" alt="Update"/></button>
+                <button class="btn-delete" data-delete="${person.user_id}""><img src="../images/delete.png" alt="Delete"/></button>
             </td>
         </tr>`);
 
