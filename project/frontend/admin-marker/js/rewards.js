@@ -22,22 +22,22 @@ const hue = name => (String(name).charCodeAt(0) * 37) % 360;
 
 if (success){
     const success_message = {
-        created: "Achievement created successfully",
-        updated: "Achievement updated succesfully",
-        deleted: "Achievement deleted successfully"
+        created: "Rewards created successfully",
+        updated: "Rewards updated succesfully",
+        deleted: "Rewards deleted successfully"
     };
 
     if (success_message[success]){
-        alert(success_message[success]);
+        showToast(success_message[success]);
     }
 }
 
 if (error){
 
     const error_message = {
-        create_failed: "Achievement created failed",
-        update_failed: "Achievement updated failed",
-        delete_failed: "Achievement deleted failed",
+        create_failed: "Rewards created failed",
+        update_failed: "Rewards updated failed",
+        delete_failed: "Rewards deleted failed",
         reward_not_found: "Challenge not found",
         image_failed: "Image Failed",
         no_chages: "Database not changes",
@@ -45,7 +45,7 @@ if (error){
     };
 
     if(error_message[error]){
-        alert(error_message[error]);
+        showToast(error_message[error]);
     }
 }
 
@@ -56,7 +56,7 @@ if (auth){
     };
 
     if(error_message[auth]){
-        alert(error_message[auth]);
+        showToast(error_message[auth]);
     }
 }
 
@@ -67,7 +67,7 @@ if (id_failed){
     };
 
     if(error_message[id_failed]){
-        alert(error_message[id_failed]);
+        showToast(error_message[id_failed]);
     }
 }
 
@@ -115,11 +115,19 @@ function openDeleteRewardDialog(id){
         return;
     }
 
-    if (!confirm(`Delete reward "${reward.reward_item}" ?`)) return;
+    $("deleteMessage").textContent =
+        `Are you sure you want to delete "${reward.item_name}"?`;
 
     $("deleteRewardId").value = reward.reward_id;
-    $("deleteForm").submit();
+
+    deleteDialog.showModal();
 }
+
+$("cancelDelete").onclick = () =>deleteDialog.close();
+
+$("confirmDelete").onclick = () => {
+    $("deleteForm").submit();
+};
 
 // ===========================
 // delete
@@ -131,31 +139,24 @@ function renderReward(){
     const cards = rewards
         .filter(item => matches(item.reward_item, item.description))
         .map(item => `
-            <article class="reward-card">
+            <article class="card badge-card item fade">
 
-                <div class="reward-media">
-                    <div class="reward-thumb" style="--h:${hue(item.reward_item)}">
-                        ${esc(String(item.reward_item)[0] ?? "?")}
-                        ${item.image ? `<img src="../${esc(item.image)}" alt="" onerror="this.remove()">` : ""}
-                    </div>
+                <div class="photo">
+                    ${item.image
+                    ? `<img src="../${esc(item.image)}" alt="" onerror="this.remove()">`
+                    : ""}
                 </div>
 
-                <div class="reward-head">
-                    <div class="reward-title">
-                        <h3>${esc(item.reward_item)}</h3>
-                        <p>${esc(item.description)}</p>
-                    </div>
-                </div>
-
-                <dl class="reward-facts">
-                    <div><dt>Cost</dt><dd>${esc(item.points_cost)} pts</dd></div>
-                </dl>
+                <h3>${esc(item.reward_item)}</h3>
+                <p class="muted">ID: ${esc(item.reward_id)}</p>
+                <p>${esc(item.description)}</p>
+                <p class="muted">Requirement: ${esc(item.points_cost)} XP</p>
 
                 ${isAdmin ? `
-                <div class="reward-foot">
-                    <button onclick="openUpdateRewardDialog(${Number(item.reward_id)})">Edit</button>
-                    <button class="del" onclick="openDeleteRewardDialog(${Number(item.reward_id)})">Delete</button>
-                </div>
+                <br>
+                    <button class="btn btn-update" onclick="openUpdateRewardDialog(${Number(item.reward_id)})">Edit</button>
+                    <br>
+                    <button class="btn btn-delete" onclick="openDeleteRewardDialog(${Number(item.reward_id)})">Delete</button>
                 `: ""}
 
             </article>`);

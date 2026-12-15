@@ -32,23 +32,23 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
     </a>
 
     <div class="top-right">
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.jpeg" alt="Notifications" />
-      </button>
-    </div>
+      <span class="points-pill" title="Points to spend">
+        <img src="../images/points.png" alt="Points">
+        <p>Points to Spend</p>
+        <span id="ptsText">0</span>
+      </span>
 
-    <div class="user-wrap">
-      <button
-        class="user"
-        id="userBtn"
-        aria-haspopup="true"
-        aria-expanded="false">
-        <img src="../images/lee.jpeg" alt="Profile picture" />
-      </button>
-
-      <div class="menu" id="userMenu" hidden>
-        <div class="menu-info"><b id="menuRank"></b></div>
-        <a href="../auth/index.php">Log Out</a>
+      <div class="user-wrap">
+        <button class="user" id="userBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar"><span id="userInitial"></span><img id="userPic" alt="Profile picture" onerror="this.remove()" /></span>
+          <span class="user-name" id="userName">Loading...</span>
+          <img src="../images/dropdown.png" alt="Drop Down Menu">
+        </button>
+        <div class="menu" id="userMenu" hidden>
+          <div class="menu-info"><b id="menuRank"></b><span class="muted" id="menuPts"></span></div>
+          <!-- BACKEND: the logout should also end the session -->
+          <a href="../auth/index.html">Log out</a>
+        </div>
       </div>
     </div>
   </header>
@@ -85,7 +85,7 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
   <!-- ============ PAGE CONTENT: leaderboard Submission ============ -->
 
   <main class="main">
-    <h1>Badges Management</h1>
+    <h1>Achievement Management</h1>
     <p>
       This page is used to create, update, delete, and view all the badges
     </p>
@@ -102,53 +102,66 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
           placeholder="Search the user"
           aria-label="Search the user" />
       </label>
-      <button class="btn-create" id="btnCreate">Create</button>
+      <br>
+      <button class="btn" id="btnCreate">+ Create Achievement</button>
     </div>
-
-    <div id="achievement"></div>
+    <br>
+    <div id="achievement" class="grid"></div>
 
     <!-- Create -->
-    <dialog id="createDialog">
+    <dialog id="createDialog" class="dialog">
       <div class="dialog-head">
         <h2>Create Achievement</h2>
         <button
           class="btn-close"
           id="dialogCreateClose"
+          type="button"
           aria-label="Close">
           ✕
         </button>
       </div>
 
-      <div class="dialog-body">
-        <form action="../../backend/api/achievement.php" method="POST" enctype="multipart/form-data">
-          <dl class="dialog-info">
+      <form action="../../backend/api/achievement.php" method="POST" enctype="multipart/form-data">
+        <div class="dialog-body">
+          <div class="form-grid">
 
-
-            <dt>Achievement Name</dt>
-            <dd><input
+            <div class="field">
+              <label for="createName">Achievement Name</label>
+              <input
                 type="text"
                 id="createName"
                 name="achievement_name"
                 required
-                placeholder="Beginner Tin" /></dd>
+                placeholder="Beginner Tin" />
+            </div>
 
-            <dt>Achievement Description</dt>
-            <dd><textarea name="achievement_description" id="createDescription"></textarea></dd>
+            <div class="field">
+              <label for="createAge">Requirement Value</label>
+              <input type="number" id="createAge" required placeholder="1" min="1" name="requirement_value" />
+            </div>
 
-            <dt>Achievement Image</dt>
-            <dd><input type="file" id="createImage" name="achievement_image"
-                accept="image/png,image/jpeg,image/webp" /> </dd>
+            <div class="field full">
+              <label for="createDescription">Achievement Description</label>
+              <textarea name="achievement_description" id="createDescription" placeholder="Describe this achievement..."></textarea>
+            </div>
 
-            <dt>Requirement Value</dt>
-            <dd><input type="number" id="createAge" required placeholder="1" min="1" name="requirement_value" /></dd>
-            <button class="btn-done" type="submit">Create</button>
-          </dl>
-        </form>
-      </div>
+            <div class="field full">
+              <label for="createImage">Achievement Image</label>
+              <input type="file" id="createImage" name="achievement_image"
+                accept="image/png,image/jpeg,image/webp" />
+            </div>
+
+          </div>
+        </div>
+
+        <div class="dialog-footer">
+          <button class="btn-done" type="submit">Create</button>
+        </div>
+      </form>
     </dialog>
 
     <!-- Update -->
-    <dialog id="updateDialog">
+    <dialog id="updateDialog" class="dialog">
       <div class="dialog-head">
         <h2>Update Achievement</h2>
         <button class="btn-close" id="dialogUpdateClose" type="button" aria-label="Close">✕</button>
@@ -159,23 +172,52 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
         <input type="hidden" name="id" id="updateAchievementId" />
 
         <div class="dialog-body">
-          <dl class="dialog-info">
+          <div class="form-grid">
 
-            <dt><label for="updateAchievementName">Achievement Name</label></dt>
-            <dd><input type="text" id="updateAchievementName" name="achievement_name" require /></dd>
+            <div class="field">
+              <label for="updateAchievementName">Achievement Name</label>
+              <input type="text" id="updateAchievementName" name="achievement_name" require />
+            </div>
 
-            <dt><label for="updateAchievementDescription">Achievement Description</label></dt>
-            <dd><input type="text" id="updateAchievementDescription" name="achievement_description" require /></dd>
+            <div class="field">
+              <label for="updateRequirementValue">Requirement Value</label>
+              <input type="number" id="updateRequirementValue" name="requirement_value" min="1" require />
+            </div>
 
-            <dt><label for="updateAchievementImage">Achievement Image</label></dt>
-            <dd><input type="file" id="updateAchievementImage" name="achievement_image" accept="image/png, image/jpeg, image/webp" /></dd>
+            <div class="field full">
+              <label for="updateAchievementDescription">Achievement Description</label>
+              <input type="text" id="updateAchievementDescription" name="achievement_description" require />
+            </div>
 
-            <dt><label for="updateRequirementValue">Requirement Value</label></dt>
-            <dd><input type="number" id="updateRequirementValue" name="requirement_value" min="1" require /></dd>
-          </dl>
+            <div class="field full">
+              <label for="updateAchievementImage">Achievement Image</label>
+              <input type="file" id="updateAchievementImage" name="achievement_image" accept="image/png, image/jpeg, image/webp" />
+            </div>
+
+          </div>
         </div>
-        <button class="btn-done" type="submit">Save</button>
+
+        <div class="dialog-footer">
+          <button class="btn-done" type="submit">Save</button>
+        </div>
       </form>
+    </dialog>
+
+    <dialog id="deleteDialog">
+      <div class="dialog-content">
+        <h2>Delete User?</h2>
+        <p id="deleteMessage">Are you sure you want to delete this achievement?</p>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="cancelDelete">
+            Cancel
+          </button>
+
+          <button type="button" class="btn btn-danger" id="confirmDelete">
+            Yes, Delete
+          </button>
+        </div>
+      </div>
     </dialog>
 
     <!-- hidden form for delete -->

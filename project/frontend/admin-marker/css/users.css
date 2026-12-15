@@ -1,0 +1,231 @@
+/*
+=================================
+* Filename : users.css
+* Description : Dialogs for create, view and update user
+=================================
+*/
+
+/* ===============================
+Dialog
+=============================== */
+.dialog {
+    border: none;
+    border-radius: 18px;
+    padding: 0;
+    width: min(680px, 94vw);
+    max-height: 90vh;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+    font-family: "Figtree", sans-serif;
+}
+
+.dialog[open] {
+    animation: dialogIn 0.25s ease;
+}
+
+.dialog::backdrop {
+    background: rgba(25, 31, 29, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes dialogIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* header */
+.dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    background: #191f1d;
+    color: #fff;
+    border-bottom: 3px solid #5fae1f;
+}
+.dialog-head h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.btn-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* body */
+.dialog-body {
+    padding: 22px;
+    overflow-y: auto;
+    max-height: calc(90vh - 140px);
+}
+
+/* ---------- form (create / update) ---------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 18px;
+}
+.field.full {
+    grid-column: 1 / -1;
+}
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #7a7a72;
+}
+.field input,
+.field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d8d6c8;
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    color: #191f1d;
+}
+.field input::placeholder {
+    color: #b3b1a3;
+}
+.field input:focus,
+.field select:focus {
+    outline: 2px solid #5fae1f;
+    border-color: transparent;
+}
+.field input[readonly] {
+    background: #f5f3e9;
+    color: #7a7a72;
+    cursor: not-allowed;
+}
+
+/* ---------- view ---------- */
+.user-card {
+    background: #f5f3e9;
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+.user-card h3 {
+    margin: 8px 0 4px;
+    font-size: 1.2rem;
+    color: #191f1d;
+}
+.user-card p {
+    margin: 0;
+    color: #55554e;
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+}
+
+.chip {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: #5fae1f;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.reward-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+.reward-box {
+    background: #f5f3e9;
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+}
+.reward-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7a7a72;
+}
+.reward-box b {
+    font-size: 1.4rem;
+    color: #3f7d0f;
+    text-transform: capitalize;
+}
+
+.dialog-section {
+    margin: 20px 0 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ecebe0;
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7a7a72;
+}
+
+.dialog-info {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 9px 14px;
+    margin: 12px 0 0;
+}
+.dialog-info dt {
+    color: #7a7a72;
+    font-size: 0.9rem;
+}
+.dialog-info dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+#viewPassword {
+    font-family: Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #55554e;
+}
+
+/* footer */
+.dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 22px;
+    background: #f5f3e9;
+    border-top: 1px solid #e4e2d3;
+}
+
+.btn-done {
+    padding: 10px 26px;
+    border: none;
+    border-radius: 10px;
+    background: #5fae1f;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.2s;
+}
+.btn-done:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+/* phone / small screen */
+@media (max-width: 640px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .dialog-info { grid-template-columns: 105px 1fr; }
+}

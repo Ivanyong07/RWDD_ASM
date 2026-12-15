@@ -26,22 +26,22 @@ const hue = name => (String(name).charCodeAt(0) * 37) % 360;
 
 if (success){
     const success_message = {
-        created: "Achievement created successfully",
-        updated: "Achievement updated succesfully",
-        deleted: "Achievement deleted successfully"
+        created: "Challenge created successfully",
+        updated: "Challenge updated succesfully",
+        deleted: "Challenge deleted successfully"
     };
 
     if (success_message[success]){
-        alert(success_message[success]);
+        showToast(success_message[success]);
     }
 }
 
 if (error){
 
     const error_message = {
-        create_failed: "Achievement created failed",
-        update_failed: "Achievement updated failed",
-        delete_failed: "Achievement deleted failed",
+        create_failed: "Challenge created failed",
+        update_failed: "Challenge updated failed",
+        delete_failed: "Challenge deleted failed",
         challenge_not_found: "Challenge not found",
         image_failed: "Image Failed",
         no_chages: "Database not changes",
@@ -49,7 +49,7 @@ if (error){
     };
 
     if(error_message[error]){
-        alert(error_message[error]);
+        showToast(error_message[error]);
     }
 }
 
@@ -60,7 +60,7 @@ if (auth){
     };
 
     if(error_message[auth]){
-        alert(error_message[auth]);
+        showToast(error_message[auth]);
     }
 }
 
@@ -71,7 +71,7 @@ if (id_failed){
     };
 
     if(error_message[id_failed]){
-        alert(error_message[id_failed]);
+        showToast(error_message[id_failed]);
     }
 }
 
@@ -101,7 +101,6 @@ function openViewChallengeDialog(id){
     $("category").textContent = challenge.category;
     $("pointsReward").textContent = challenge.points_reward;
     $("xpReward").textContent = challenge.xp_reward;
-    $("deadline").textContent = challenge.deadline;
     $("location").textContent = challenge.location;
     $("image").textContent = challenge.image;
 
@@ -132,8 +131,16 @@ function openUpdateChallengeDialog(id){
     $("updateCategory").value = challenge.category;
     $("updatePointsReward").value = challenge.points_reward;
     $("updateXpReward").value = challenge.xp_reward;
-    $("updateDeadline").value = String(challenge.deadline).replace(" ", "T").slice(0, 16);
+
     $("updateLocation").value = challenge.location;
+
+    $("challengeImage").value = "";
+
+    $("currentImage").src = challenge.image
+        ? "../" + challenge.image
+        : "";
+
+    $("currentImage").style.display = challenge.image ? "" : "none";
 
     updateDialog.showModal();
 }
@@ -161,14 +168,15 @@ function renderChallengeTable(){
                 <td>${item.challenge_id}</td>
                 <td>${item.title}</td>
                 <td>${item.category}</td>
-                <td>${item.deadline}</td>
-                <td>${item.created_by}</td>
+                <td>${item.quantity}</td>
                 <td>
                 
-                <button data-view="${item.challenge_id}">View</button>
-                ${isAdmin ? `
-                <button data-update="${item.challenge_id}">Update</button>
-                <button data-delete="${item.challenge_id}">Delete</button>
+                <div class="action">
+                    <button class="btn btn-view" data-view="${item.challenge_id}"><img src="../images/view.png" alt="View" /></button>
+                    ${isAdmin ? `
+                    <button class="btn btn-update" data-update="${item.challenge_id}"><img src="../images/update.png" alt="Update" /></button>
+                    <button class="btn btn-delete" data-delete="${item.challenge_id}"><img src="../images/delete.png" alt="Delete"/></button>
+                </div>
                 `: ""}
                 </td>
             </tr>
@@ -179,6 +187,7 @@ function renderChallengeTable(){
 // ================================
 // delete
 // =================================
+const deleteDialog = $("deleteDialog");
 
 async function deleteChallenge(id){
 
@@ -188,12 +197,20 @@ async function deleteChallenge(id){
         return;
     }
 
-    if (!confirm(`Delete challenge "${challenge.title}"?`)) return;
+    $("deleteMessage").textContent =
+        `Are you sure you want to delete "${challenge.title}"?`;
 
     $("deleteChallengeId").value = challenge.challenge_id;
-    $("deleteForm").submit();
+
+    deleteDialog.showModal();
 
 }
+
+$("cancelDelete").onclick = () =>deleteDialog.close();
+
+$("confirmDelete").onclick = () => {
+    $("deleteForm").submit();
+};
 
 // ================================
 // // all button function

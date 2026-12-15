@@ -31,23 +31,23 @@ require_once "../../backend/security/admin_check.php";
     </a>
 
     <div class="top-right">
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.jpeg" alt="Notifications" />
-      </button>
-    </div>
+      <span class="points-pill" title="Points to spend">
+        <img src="../images/points.png" alt="Points">
+        <p>Points to Spend</p>
+        <span id="ptsText">0</span>
+      </span>
 
-    <div class="user-wrap">
-      <button
-        class="user"
-        id="userBtn"
-        aria-haspopup="true"
-        aria-expanded="false">
-        <img src="../images/lee.jpeg" alt="Profile picture" />
-      </button>
-
-      <div class="menu" id="userMenu" hidden>
-        <div class="menu-info"><b id="menuRank"></b></div>
-        <a href="../auth/index.php">Log Out</a>
+      <div class="user-wrap">
+        <button class="user" id="userBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar"><span id="userInitial"></span><img id="userPic" alt="Profile picture" onerror="this.remove()" /></span>
+          <span class="user-name" id="userName">Loading...</span>
+          <img src="../images/dropdown.png" alt="Drop Down Menu">
+        </button>
+        <div class="menu" id="userMenu" hidden>
+          <div class="menu-info"><b id="menuRank"></b><span class="muted" id="menuPts"></span></div>
+          <!-- BACKEND: the logout should also end the session -->
+          <a href="../auth/index.html">Log out</a>
+        </div>
       </div>
     </div>
   </header>
@@ -99,7 +99,8 @@ require_once "../../backend/security/admin_check.php";
           placeholder="Search the user"
           aria-label="Search the user" />
       </label>
-      <button class="btn-create" id="btnCreate">Create</button>
+      <br>
+      <button class="btn" id="btnCreate">+ Create</button>
     </div>
 
     <!-- Table -->
@@ -123,7 +124,7 @@ require_once "../../backend/security/admin_check.php";
     </div>
 
     <!-- Create -->
-    <dialog id="createDialog">
+    <dialog id="createDialog" class="dialog">
       <div class="dialog-head">
         <h2>Create User</h2>
         <button class="btn-close" id="dialogCreateClose" type="button" aria-label="Close">
@@ -133,61 +134,75 @@ require_once "../../backend/security/admin_check.php";
 
       <form action="../../backend/api/admin/users.php" method="POST">
         <div class="dialog-body">
-          <dl class="dialog-info">
+          <div class="form-grid">
 
-            <dt>Username</dt>
-            <input
-              type="text"
-              id="createUsername"
-              required
-              name="username"
-              placeholder="Ivan" />
+            <div class="field">
+              <label for="createUsername">Username</label>
+              <input
+                type="text"
+                id="createUsername"
+                required
+                name="username"
+                placeholder="Ivan" />
+            </div>
 
-            <dt>Password</dt>
-            <input
-              type="password"
-              id="createPassword"
-              required
-              name="password"
-              placeholder="********" />
+            <div class="field">
+              <label for="createPassword">Password</label>
+              <input
+                type="password"
+                id="createPassword"
+                required
+                name="password"
+                placeholder="********" />
+            </div>
 
-            <dt>Email</dt>
-            <input
-              type="email"
-              id="createEmail"
-              required
-              name="email"
-              placeholder="ivanyong@gmail.com" />
+            <div class="field full">
+              <label for="createEmail">Email</label>
+              <input
+                type="email"
+                id="createEmail"
+                required
+                name="email"
+                placeholder="ivanyong@gmail.com" />
+            </div>
 
-            <dt>Age</dt>
-            <input type="number" name="age" id="createAge" required placeholder="18" />
+            <div class="field">
+              <label for="createAge">Age</label>
+              <input type="number" name="age" id="createAge" required placeholder="18" />
+            </div>
 
-            <dt>TP Number</dt>
-            <input
-              type="text"
-              id="createTpNumber"
-              required
-              name="tp_number"
-              placeholder="TP090955" />
+            <div class="field">
+              <label for="createTpNumber">TP Number</label>
+              <input
+                type="text"
+                id="createTpNumber"
+                required
+                name="tp_number"
+                placeholder="TP090955" />
+            </div>
 
-            <dt>Course</dt>
-            <input
-              type="text"
-              id="createCourse"
-              name="course"
-              required
-              placeholder="Diploma in Business" />
+            <div class="field full">
+              <label for="createCourse">Course</label>
+              <input
+                type="text"
+                id="createCourse"
+                name="course"
+                required
+                placeholder="Diploma in Business" />
+            </div>
 
-            <button type="submit">Create</button>
+          </div>
+        </div>
 
-          </dl>
+        <div class="dialog-footer">
+          <button type="submit" class="btn-done">Create</button>
         </div>
       </form>
     </dialog>
 
 
     <!-- View -->
-    <dialog id="viewDialog">
+    <dialog id="viewDialog" class="dialog">
       <div class="dialog-head">
         <h2>User Details</h2>
         <button class="btn-close" id="dialogViewClose" aria-label="Close" type="button">
@@ -196,19 +211,38 @@ require_once "../../backend/security/admin_check.php";
       </div>
 
       <div class="dialog-body">
+
+        <div class="user-card">
+          <span class="chip" id="viewRole"></span>
+          <h3 id="viewUsername"></h3>
+          <p id="viewEmail"></p>
+        </div>
+
+        <div class="reward-row">
+          <div class="reward-box">
+            <span class="reward-label">Rank</span>
+            <b id="viewRank"></b>
+          </div>
+          <div class="reward-box">
+            <span class="reward-label">Points balance</span>
+            <b id="viewPointsBalance"></b>
+          </div>
+        </div>
+
+        <h4 class="dialog-section">Account info</h4>
         <dl class="dialog-info">
           <dt>User ID</dt>
           <dd id="viewUserId"></dd>
 
-          <dt>Username</dt>
-          <dd id="viewUsername"></dd>
-
           <dt>Password</dt>
           <dd id="viewPassword"></dd>
 
-          <dt>Email</dt>
-          <dd id="viewEmail"></dd>
+          <dt>Created At</dt>
+          <dd id="viewCreatedAt"></dd>
+        </dl>
 
+        <h4 class="dialog-section">Personal info</h4>
+        <dl class="dialog-info">
           <dt>Age</dt>
           <dd id="viewAge"></dd>
 
@@ -217,26 +251,18 @@ require_once "../../backend/security/admin_check.php";
 
           <dt>Course</dt>
           <dd id="viewCourse"></dd>
-
-          <dt>Role</dt>
-          <dd id="viewRole"></dd>
-
-          <dt>Rank</dt>
-          <dd id="viewRank"></dd>
-
-          <dt>Points Balance</dt>
-          <dd id="viewPointsBalance"></dd>
-
-          <dt>Created At</dt>
-          <dd id="viewCreatedAt"></dd>
         </dl>
+
       </div>
-      <button class="btn-done" id="btn-done">Done</button>
+
+      <div class="dialog-footer">
+        <button class="btn-done" id="btn-done">Done</button>
+      </div>
     </dialog>
 
 
     <!-- Update -->
-    <dialog id="updateDialog">
+    <dialog id="updateDialog" class="dialog">
       <div class="dialog-head">
         <h2>Update user</h2>
         <button class="btn-close" id="dialogUpdateClose" type="button" aria-label="Close">✕</button>
@@ -247,44 +273,81 @@ require_once "../../backend/security/admin_check.php";
         <input type="hidden" name="id" id="updateUserId" />
 
         <div class="dialog-body">
-          <dl class="dialog-info">
+          <div class="form-grid">
 
-            <dt><label for="updateUsername">Username</label></dt>
-            <dd><input type="text" id="updateUsername" name="username" /></dd>
+            <div class="field">
+              <label for="updateUsername">Username</label>
+              <input type="text" id="updateUsername" name="username" />
+            </div>
 
-            <dt><label for="updateEmail">Email</label></dt>
-            <dd><input type="email" id="updateEmail" name="email" /></dd>
+            <div class="field">
+              <label for="updateEmail">Email</label>
+              <input type="email" id="updateEmail" name="email" />
+            </div>
 
-            <dt><label for="updateAge">Age</label></dt>
-            <dd><input type="number" id="updateAge" name="age" /></dd>
+            <div class="field">
+              <label for="updateAge">Age</label>
+              <input type="number" id="updateAge" name="age" />
+            </div>
 
-            <dt><label for="updateTpNumber">TP Number</label></dt>
-            <dd><input type="text" id="updateTpNumber" name="tp_number" /></dd>
+            <div class="field">
+              <label for="updateTpNumber">TP Number</label>
+              <input type="text" id="updateTpNumber" name="tp_number" />
+            </div>
 
-            <dt><label for="updateCourse">Course</label></dt>
-            <dd><input type="text" id="updateCourse" name="course" /></dd>
+            <div class="field full">
+              <label for="updateCourse">Course</label>
+              <input type="text" id="updateCourse" name="course" />
+            </div>
 
-            <dt><label for="updateRole">Role</label></dt>
-            <dd>
+            <div class="field">
+              <label for="updateRole">Role</label>
               <select id="updateRole" name="role">
                 <option value="user">User</option>
                 <option value="marker">Marker</option>
                 <option value="admin">Admin</option>
               </select>
-            </dd>
+            </div>
 
-            <dt><label for="updateRank">Rank</label></dt>
-            <dd><input type="text" id="updateRank" name="rank" /></dd>
+            <div class="field">
+              <label for="updateRank">Rank</label>
+              <input type="text" id="updateRank" name="rank" />
+            </div>
 
-            <dt><label for="updatePointsBalance">Points Balance</label></dt>
-            <dd><input type="number" id="updatePointsBalance" name="points_balance" /></dd>
+            <div class="field">
+              <label for="updatePointsBalance">Points Balance</label>
+              <input type="number" id="updatePointsBalance" name="points_balance" />
+            </div>
 
-            <dt>Created At</dt>
-            <dd><input type="text" id="updateCreatedAt" readonly /></dd>
-          </dl>
+            <div class="field">
+              <label for="updateCreatedAt">Created At</label>
+              <input type="text" id="updateCreatedAt" readonly />
+            </div>
+
+          </div>
         </div>
-        <button class="btn-done" type="submit">Save</button>
+
+        <div class="dialog-footer">
+          <button class="btn-done" type="submit">Save</button>
+        </div>
       </form>
+    </dialog>
+
+    <dialog id="deleteDialog">
+      <div class="dialog-content">
+        <h2>Delete User?</h2>
+        <p id="deleteMessage">Are you sure you want to delete this user?</p>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="cancelDelete">
+            Cancel
+          </button>
+
+          <button type="button" class="btn btn-danger" id="confirmDelete">
+            Yes, Delete
+          </button>
+        </div>
+      </div>
     </dialog>
 
 
@@ -294,6 +357,7 @@ require_once "../../backend/security/admin_check.php";
       <input type="hidden" name="id" id="deleteUserId">
     </form>
   </main>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/admin.js"></script>
   <script src="js/users.js"></script>

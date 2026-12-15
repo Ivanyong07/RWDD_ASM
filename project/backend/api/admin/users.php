@@ -43,9 +43,9 @@ switch ($method) {
         $result = $controllers->createUser($user);
 
         if ($result > 0) {
-            header("Location: ../../../frontend/admin/users.php?success=created");
+            header("Location: ../../../frontend/admin-marker/users.php?success=created");
         } else {
-            header("Loction: ../../../frontend/admin/users.php?error=create_failed");
+            header("Loction: ../../../frontend/admin-marker/users.php?error=create_failed");
         }
 
         exit;
@@ -53,12 +53,12 @@ switch ($method) {
     case "PUT":
 
         if (($_SESSION["role"] ?? "") !== "admin") {
-            header("Location: ../../../frontend/admin/users.php?auth=not_allowed");
+            header("Location: ../../../frontend/admin-marker/users.php?auth=not_allowed");
             exit;
         }
 
         if (!$id) {
-            header("Location: ../../../frontend/admin/users.php?id_failed=invalid_id");
+            header("Location: ../../../frontend/admin-marker/users.php?id_failed=invalid_id");
             exit;
         }
 
@@ -69,16 +69,16 @@ switch ($method) {
             (int)$_POST["age"],
             $_POST["tp_number"],
             $_POST["course"],
-            $_POST["rank_id"],
-            (int)$_POST["points_balance"],
-            $_POST["role"]
         );
 
         $result = $controllers->updateUser($id, $user);
-        if ($result === false || $result === 0) {
-            header("Location: ../../../frontend/admin/users.php?error=update_failed");
+
+        if ($result === "duplicate") {
+            header("Location: ../../../frontend/admin-marker/users.php?error=duplicate");
+        } else if ($result === false || $result === 0) {
+            header("Location: ../../../frontend/admin-marker/users.php?error=update_failed");
         } else {
-            header("Location: ../../../frontend/admin/users.php?success=updated");
+            header("Location: ../../../frontend/admin-marker/users.php?success=updated");
         }
 
         exit;
@@ -87,21 +87,21 @@ switch ($method) {
     case "DELETE":
 
         if (($_SESSION["role"] ?? "") !== "admin") {
-            header("Location: ../../../frontend/admin/users.php?auth=not_allowed");
+            header("Location: ../../../frontend/admin-marker/users.php?auth=not_allowed");
             exit;
         }
 
         if (!$id) {
-            header("Location: ../../../frontend/users.php?id_failed=id_not_found");
+            header("Location: ../../../frontend/admin-marker/users.php?id_failed=id_not_found");
             exit;
         }
 
         $result = $controllers->deleteUser($id);
 
         if ($result === false || $result === 0) {
-            header("Location: ../../../frontend/admin/users.php?error=delete_failed");
+            header("Location: ../../../frontend/admin-marker/users.php?error=delete_failed");
         } else {
-            header("Location: ../../../frontend/admin/users.php?success=deleted");
+            header("Location: ../../../frontend/admin-marker/users.php?success=deleted");
         }
 
         exit;

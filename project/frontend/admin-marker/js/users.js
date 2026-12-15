@@ -28,7 +28,7 @@ if(success){
     };
 
     if (success_message[success]){
-        alert(success_message[success]);
+        showToast(success_message[success]);
     }
 }
 
@@ -37,11 +37,12 @@ if (error){
     const error_message ={
         create_failed: "User created failed",
         update_failed: "User updated failed",
-        delete_failed: "User deleted failed"
+        delete_failed: "User deleted failed",
+        duplicate: "This email or TP number already belongs to another user."
     };
 
     if(error_message[error]){
-        alert(error_message[error]);
+        showToast(error_message[error]);
     }
 }
 
@@ -55,6 +56,8 @@ if (params.toString()) {
 // ===========================
 
 function renderUsersTable(){
+
+    const isAdmin = currentRole === "admin";
     const rows = users
         .filter(person => matches(person.username, person.email, person.tp_number))
         .map(person =>`
@@ -64,11 +67,12 @@ function renderUsersTable(){
             <td>${esc(person.email)}</td>
             <td>${esc(person.tp_number)}</td>
             <td>${esc(person.role)}</td>
+            ${isAdmin ? `
             <td class="action">
-                <button class="btn-view" data-view="${person.user_id}"><img src="../images/view.png" alt="View"/></button>
-                <button class="btn-update" data-update="${person.user_id}""><img src="../images/update.png" alt="Update"/></button>
-                <button class="btn-delete" data-delete="${person.user_id}""><img src="../images/delete.png" alt="Delete"/></button>
-            </td>
+                <button class="btn btn-view" data-view="${person.user_id}"><img src="../images/view.png" alt="View"/></button>
+                <button class="btn btn-update" data-update="${person.user_id}"><img src="../images/update.png" alt="Update"/></button>
+                <button class="btn btn-delete" data-delete="${person.user_id}"><img src="../images/delete.png" alt="Delete"/></button>
+            </td>`: "<td class='action'>-</td>"}
         </tr>`);
 
     tbody.innerHTML = rows.length ? rows.join("") : '<tr><td colSpan="6">No users found</td></tr>';
@@ -98,7 +102,7 @@ function openViewDialog(id){
     $("viewTpNumber").textContent = user.tp_number;
     $("viewCourse").textContent = user.course;
     $("viewRole").textContent = user.role;
-    $("viewRank").textContent = user.rank;
+    $("viewRank").textContent = user.rank_name;
     $("viewPointsBalance").textContent = user.points_balance;
     $("viewCreatedAt").textContent = user.created_at;
 
@@ -127,7 +131,7 @@ function openUpdateDialog(id){
     $("updateTpNumber").value = user.tp_number;
     $("updateCourse").value = user.course;
     $("updateRole").value = user.role;
-    $("updateRank").value = user.rank;
+    $("updateRank").value = user.rank_name;
     $("updatePointsBalance").value = user.points_balance;
     $("updateCreatedAt").value = user.created_at;
  
@@ -138,16 +142,26 @@ function openUpdateDialog(id){
 // Delete user
 // ===================
 
-function deleteUser(id){
+const deleteDialog = $("deleteDialog");
+
+function deleteUser(id) {
     const user = findUser(id);
 
     if (!user) return;
 
-    if (!confirm(`Delete user "${user.username}"?`)) return;
+    $("deleteMessage").textContent =
+        `Are you sure you want to delete "${user.username}"?`;
 
     $("deleteUserId").value = user.user_id;
-    $("deleteForm").submit();
+
+    deleteDialog.showModal();
 }
+
+$("cancelDelete").onclick = () =>deleteDialog.close();
+
+$("confirmDelete").onclick = () => {
+    $("deleteForm").submit();
+};
 
 // ================================
 // // all button function
@@ -179,6 +193,12 @@ applySearch(refreshUsersTable);
 async function initializeUsersPage(){
 
     try {
+
+        currentRole = await getRole();
+
+        if (currentRole != "admin") {
+            $("btnCreate").style.display = "none";
+        }
         users = await getUsers();
         refreshUsersTable();
     } catch (error) {

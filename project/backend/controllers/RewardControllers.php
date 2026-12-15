@@ -60,7 +60,7 @@ class RewardControllers
             $this->conn,
             "UPDATE rewards SET reward_item = ?, description = ?, points_cost = ?, image = ? WHERE reward_id = ?"
         );
-        mysqli_stmt_bind_param($stmt, "ssiisi", $reward_item, $description, $points_cost, $image, $reward_id);
+        mysqli_stmt_bind_param($stmt, "ssisi", $reward_item, $description, $points_cost, $image, $reward_id);
 
         return mysqli_stmt_execute($stmt);
     }

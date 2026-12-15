@@ -37,7 +37,9 @@ class UserControllers
     // Read all
     public function getAllUser()
     {
-        $result = mysqli_query($this->conn, "SELECT user_id, username, password, email, age, tp_number, course, role, rank_id, points_balance, created_at FROM users");
+        $result = mysqli_query($this->conn, "SELECT user_id, u.username, u.password, u.email, u.age, 
+        u.tp_number, u.course, u.role, u.rank_id, u.points_balance, u.created_at, r.rank_name
+        FROM users u LEFT JOIN `rank` r on u.rank_id = r.rank_id");
         return mysqli_fetch_all($result, MYSQLI_ASSOC);
     }
 
@@ -94,7 +96,14 @@ class UserControllers
             $user_id
         );
 
-        if (!mysqli_stmt_execute($stmt)) {
+        try {
+            mysqli_stmt_execute($stmt);
+        } catch (mysqli_sql_exception $e) {
+
+            if ($e->getCode() === 1062) {
+                return "duplicate";
+            }
+
             return false;
         }
 

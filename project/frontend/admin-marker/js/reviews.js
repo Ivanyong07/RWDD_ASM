@@ -138,19 +138,42 @@ function renderReivewLineChart() {
 
 const dialog = $("submissionDialog");
 const tbody  = $("submissionBody");
-let current = null;                       // the submission being viewed
+let current = null;                 // the submission being viewed
 
-// 1. draw the table rows
+
+let levelFilter = "all";
 function renderReviewTable() {
-  tbody.innerHTML = submission.map(s => `
+
+  const shown = submission.filter(c => (levelFilter === "all" || c.status === levelFilter) &&
+  matches(c.challenge_title, c.username)
+  );
+
+  tbody.innerHTML = shown.length ? shown.map(s => `
     <tr>
       <td>${s.submission_id}</td>
       <td>${esc(s.title)}</td>
       <td>${esc(s.username)}</td>
       <td>${esc(s.status)}</td>
       <td><button class="btn" data-view="${s.submission_id}">View</button></td>
-    </tr>`).join("");
+    </tr>`).join(""): '<tr><td colspan="5>No submission found</td></tr>';
 }
+
+$("filters").addEventListener("click", event => {
+  const btn = event.target.closest(".filter");
+
+  if (!btn) {
+    return;
+  }
+
+  levelFilter = btn.dataset.f;
+
+  document.querySelectorAll(".filter").forEach(b => 
+    b.setAttribute("aria-pressed", b === btn)
+  );
+
+  renderReviewTable();
+
+});
 
 // 2. open the dialog and fill it
 function openDialog(id) {
@@ -237,6 +260,12 @@ function refreshReview(){
 
 async function initializeReviewPage() {
   try {
+    currentRole = await getRole();
+
+    if (currentRole != "admin") {
+      $("export").style.display = "none";
+    }
+
     submission = await getSubmissions();
     refreshReview();
   } catch (error) {

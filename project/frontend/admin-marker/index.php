@@ -41,6 +41,7 @@ require_once "../../backend/security/admin_check.php";
 
     <div class="top-right">
       <span class="points-pill" title="Points to spend">
+        <img src="../images/points.png" alt="Points">
         <p>Points to Spend</p>
         <span id="ptsText">0</span>
       </span>
@@ -108,10 +109,11 @@ require_once "../../backend/security/admin_check.php";
 
     <div class="filters" id="filters">
       <button class="filter" data-f="all" aria-pressed="true">All</button>
-      <button class="filter" data-f="all" aria-pressed="true">Pending</button><button class="filter" data-f="all" aria-pressed="true">
+      <button class="filter" data-f="pending" aria-pressed="false">Pending</button>
+      <button class="filter" data-f="approved" aria-pressed="false">
         Approved
       </button>
-      <button class="filter" data-f="all" aria-pressed="true">
+      <button class="filter" data-f="rejected" aria-pressed="false">
         Rejected
       </button>
 
@@ -124,6 +126,7 @@ require_once "../../backend/security/admin_check.php";
           placeholder="Search the user"
           aria-label="Search the user" />
       </label>
+      <button class="btn" id="export"><a href="../../backend/api/export.php">Export Full Database Report</a></button>
     </div>
 
     <div class="table">

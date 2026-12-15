@@ -16,7 +16,7 @@ $id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
 
 $imageFolder = __DIR__ . "/../../frontend/images/rewards/";
 
-$imagePath = "images/rewards";
+$imagePath = "images/rewards/";
 
 switch ($method) {
     case "GET":

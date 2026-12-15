@@ -18,7 +18,7 @@ require_once "../../backend/security/admin_check.php";
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/rewards.css" />
-  <title>Profile</title>
+  <title>Rewards | Fun Collectorss</title>
 </head>
 
 <body>
@@ -31,23 +31,23 @@ require_once "../../backend/security/admin_check.php";
     </a>
 
     <div class="top-right">
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.jpeg" alt="Notifications" />
-      </button>
-    </div>
+      <span class="points-pill" title="Points to spend">
+        <img src="../images/points.png" alt="Points">
+        <p>Points to Spend</p>
+        <span id="ptsText">0</span>
+      </span>
 
-    <div class="user-wrap">
-      <button
-        class="user"
-        id="userBtn"
-        aria-haspopup="true"
-        aria-expanded="false">
-        <img src="../images/lee.jpeg" alt="Profile picture" />
-      </button>
-
-      <div class="menu" id="userMenu" hidden>
-        <div class="menu-info"><b id="menuRank"></b></div>
-        <a href="../auth/index.php">Log Out</a>
+      <div class="user-wrap">
+        <button class="user" id="userBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar"><span id="userInitial"></span><img id="userPic" alt="Profile picture" onerror="this.remove()" /></span>
+          <span class="user-name" id="userName">Loading...</span>
+          <img src="../images/dropdown.png" alt="Drop Down Menu">
+        </button>
+        <div class="menu" id="userMenu" hidden>
+          <div class="menu-info"><b id="menuRank"></b><span class="muted" id="menuPts"></span></div>
+          <!-- BACKEND: the logout should also end the session -->
+          <a href="../auth/index.html">Log out</a>
+        </div>
       </div>
     </div>
   </header>
@@ -100,71 +100,116 @@ require_once "../../backend/security/admin_check.php";
           placeholder="Search the user"
           aria-label="Search the user" />
       </label>
-      <button class="btn-create" id="btnCreate">Create</button>
+      <br>
+      <button class="btn" id="btnCreate">+ Create</button>
     </div>
+    <br>
 
     <div id="cards" class="reward-grid"></div>
 
     <!-- Create -->
-    <dialog id="createDialog">
+    <dialog id="createDialog" class="dialog">
       <div class="dialog-head">
         <h2>Create Reward</h2>
         <button class="btn-close" id="dialogCreateClose" type="button" aria-label="Close">✕</button>
       </div>
 
-      <form action="../../backend/api/admin/rewards.php" method="POST" enctype="multipart/form-data">
+      <form action="../../backend/api/rewards.php" method="POST" enctype="multipart/form-data">
         <div class="dialog-body">
-          <dl class="dialog-info">
-            <dt>Reward Item</dt>
-            <dd><input type="text" id="createRewardItem" name="reward_item" required placeholder="Bottle" /></dd>
+          <div class="form-grid">
 
-            <dt>Description</dt>
-            <dd><textarea id="createDescription" name="description" required></textarea></dd>
+            <div class="field full">
+              <label for="createRewardItem">Reward Item</label>
+              <input type="text" id="createRewardItem" name="reward_item" required placeholder="Bottle" />
+            </div>
 
-            <dt>Points Cost</dt>
-            <dd><input type="number" id="createPointsCost" name="points_cost" min="1" required placeholder="150" /></dd>
+            <div class="field full">
+              <label for="createDescription">Description</label>
+              <textarea id="createDescription" name="description" required placeholder="Describe this reward..."></textarea>
+            </div>
 
-            <dt>Image</dt>
-            <dd><input type="file" id="createImage" name="image" accept="image/png,image/jpeg,image/webp" /></dd>
-          </dl>
+            <div class="field">
+              <label for="createPointsCost">Points Cost</label>
+              <input type="number" id="createPointsCost" name="points_cost" min="1" required placeholder="150" />
+            </div>
+
+            <div class="field full">
+              <label for="createImage">Image</label>
+              <input type="file" id="createImage" name="image" accept="image/png,image/jpeg,image/webp" />
+            </div>
+
+          </div>
         </div>
-        <button class="btn-done" type="submit">Create</button>
+
+        <div class="dialog-footer">
+          <button class="btn-done" type="submit">Create</button>
+        </div>
       </form>
     </dialog>
 
     <!-- Update -->
-    <dialog id="updateDialog">
+    <dialog id="updateDialog" class="dialog">
       <div class="dialog-head">
         <h2>Update Reward</h2>
         <button class="btn-close" id="dialogUpdateClose" type="button" aria-label="Close">✕</button>
       </div>
 
-      <form action="../../backend/api/admin/rewards.php" method="POST" enctype="multipart/form-data">
+      <form action="../../backend/api/rewards.php" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="_method" value="PUT">
         <input type="hidden" name="id" id="updateRewardId">
         <input type="hidden" name="old_image" id="updateOldImage">
 
         <div class="dialog-body">
-          <dl class="dialog-info">
-            <dt><label for="updateRewardItem">Reward Item</label></dt>
-            <dd><input type="text" id="updateRewardItem" name="reward_item" required></dd>
+          <div class="form-grid">
 
-            <dt><label for="updateDescription">Description</label></dt>
-            <dd><textarea id="updateDescription" name="description" required></textarea></dd>
+            <div class="field full">
+              <label for="updateRewardItem">Reward Item</label>
+              <input type="text" id="updateRewardItem" name="reward_item" required>
+            </div>
 
-            <dt><label for="updatePointsCost">Points Cost</label></dt>
-            <dd><input type="number" id="updatePointsCost" name="points_cost" min="1" required></dd>
+            <div class="field full">
+              <label for="updateDescription">Description</label>
+              <textarea id="updateDescription" name="description" required></textarea>
+            </div>
 
-            <dt><label for="updateImage">Image</label></dt>
-            <dd><input type="file" id="updateImage" name="image" accept="image/png,image/jpeg,image/webp"></dd>
-          </dl>
+            <div class="field">
+              <label for="updatePointsCost">Points Cost</label>
+              <input type="number" id="updatePointsCost" name="points_cost" min="1" required>
+            </div>
+
+            <div class="field full">
+              <label for="updateImage">Image</label>
+              <input type="file" id="updateImage" name="image" accept="image/png,image/jpeg,image/webp">
+            </div>
+
+          </div>
         </div>
-        <button class="btn-done" type="submit">Save</button>
+
+        <div class="dialog-footer">
+          <button class="btn-done" type="submit">Save</button>
+        </div>
       </form>
     </dialog>
 
+    <dialog id="deleteDialog">
+      <div class="dialog-content">
+        <h2>Delete User?</h2>
+        <p id="deleteMessage">Are you sure you want to delete this reward?</p>
+
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" id="cancelDelete">
+            Cancel
+          </button>
+
+          <button type="button" class="btn btn-danger" id="confirmDelete">
+            Yes, Delete
+          </button>
+        </div>
+      </div>
+    </dialog>
+
     <!-- hidden form for delete -->
-    <form action="../../backend/api/admin/rewards.php" method="POST" id="deleteForm">
+    <form action="../../backend/api//rewards.php" method="POST" id="deleteForm">
       <input type="hidden" name="_method" value="DELETE">
       <input type="hidden" name="id" id="deleteRewardId">
     </form>
