@@ -6,6 +6,8 @@
 // * Description : For delete, login, get all list of users, and upate user
 // =================================
 require_once __DIR__  . "/../model/Users.php";
+require_once __DIR__ . "/../helpers/SMTPHelper.php";
+
 class UserControllers
 {
     private $conn;
@@ -44,22 +46,11 @@ class UserControllers
     //Read one
     public function getUserById(int $user_id)
     {
-        $stmt = mysqli_prepare(
-            $this->conn,
-            "SELECT u.user_id,u.username, u.email, u.age, u.tp_number, u.course, u.created_at,
-            u.role, u.points_balance, u.rank_id, r.rank_name, r.xp_required, l.xp_points,
-            next_rank.rank_id AS next_rank_id,
-            next_rank.rank_name AS next_rank_name,
-            next_rank.xp_required AS next_xp_required FROM users u
-            LEFT JOIN leaderboard l on l.user_id = u.user_id
-            LEFT JOIN `rank` r  ON u.rank_id = r.rank_id
-            LEFT JOIN `rank` next_rank ON next_rank.rank_id = u.rank_id + 1 WHERE u.user_id = ?"
-        );
-
+        $stmt = mysqli_prepare($this->conn, "SELECT user_id, username, password, email, age, tp_number, course, created_at FROM users WHERE user_id = ?");
         mysqli_stmt_bind_param($stmt, "i", $user_id);
         mysqli_stmt_execute($stmt);
-
-        return mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+        $result = mysqli_stmt_get_result($stmt);
+        return mysqli_fetch_assoc($result);
     }
 
     // Update
@@ -117,36 +108,103 @@ class UserControllers
     // Get User Email
     public function getByEmail(string $email)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT user_id, role, password FROM users WHERE email = ?");
+        $stmt = mysqli_prepare($this->conn, "SELECT user_id, role, email, password, failed_attempts, locked_until FROM users WHERE email = ?");
         mysqli_stmt_bind_param($stmt, "s", $email);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
         return mysqli_fetch_assoc($result);
     }
 
-    public function login(string $email, string $password)
+    // LOGIN with lockout + warning email
+    // every 3 wrong passwords -> warning email + banned 3 minutes
+    public function login(string $email, string $password): array
     {
         $user = $this->getByEmail($email);
 
+        // email does not exist (same message as wrong password)
         if (!$user) {
-            return false;
+            return ["status" => "wrong"];
         }
 
+        // 1. Is the account locked? Check this BEFORE checking the password.
+        $secondsLeft = (int) $user["locked_until"] - time();
+        if ($secondsLeft > 0) {
+            return ["status" => "locked", "seconds" => $secondsLeft];
+        }
+
+        // 2. Wrong password
         if (!password_verify($password, $user["password"])) {
-            return false;
+            return $this->handleWrongPassword((int) $user["user_id"], $user["email"]);
         }
 
-        return $user;
+        // 3. Correct password: clear the counters
+        $this->resetLoginAttempts((int) $user["user_id"]);
+        return ["status" => "ok", "user" => $user];
+    }
+
+    private function handleWrongPassword(int $user_id, string $userEmail): array
+    {
+        // add 1 wrong attempt (done inside SQL, so it stays correct with fast repeated requests)
+        $stmt = mysqli_prepare($this->conn, "UPDATE users SET failed_attempts = failed_attempts + 1 WHERE user_id = ?");
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
+
+        // read the new number back
+        $stmt = mysqli_prepare($this->conn, "SELECT failed_attempts FROM users WHERE user_id = ?");
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
+        $row = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+        // fewer than 3 wrong: no ban, no email yet
+        if ((int) $row["failed_attempts"] < 3) {
+            return ["status" => "wrong"];
+        }
+
+        // 3 wrong: ban for 3 minutes, and reset the counter so the next ban needs 3 more wrong
+        $seconds = 3 * 60;
+        $lockedUntil = time() + $seconds;
+
+        $stmt = mysqli_prepare($this->conn, "UPDATE users SET failed_attempts = 0, locked_until = ? WHERE user_id = ?");
+        mysqli_stmt_bind_param($stmt, "ii", $lockedUntil, $user_id);
+        mysqli_stmt_execute($stmt);
+
+        // Send security alert email
+        $smtp = new SMTPHelper();
+
+        $smtp->sendEmail(
+            $userEmail,
+            "Fun Collectors - Security Alert",
+            "Your account has been temporarily locked because of 3 incorrect login attempts.<br>" .
+                "Please wait " . ($seconds / 60) . " minutes before trying again."
+        );
+
+        return ["status" => "locked", "seconds" => $seconds];
+    }
+
+    private function resetLoginAttempts(int $user_id): void
+    {
+        $stmt = mysqli_prepare($this->conn, "UPDATE users SET failed_attempts = 0, locked_until = 0 WHERE user_id = ?");
+        mysqli_stmt_bind_param($stmt, "i", $user_id);
+        mysqli_stmt_execute($stmt);
     }
 
     public function checkExistingUser(string $email, string $tp_number, int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE (email = ? OR tp_number = ?) AND user_id != ?");
-        mysqli_stmt_bind_param($stmt, "ssi", $email, $tp_number, $user_id);
+        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE (email = ? OR tp_number = ?) AND user_id = ?");
+        mysqli_stmt_bind_param($stmt, "ss", $email, $tp_number, $user_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 
         return mysqli_fetch_assoc($result);
+    }
+
+    // Used by register.php: is this email or TP number already registered?
+    public function findByEmailOrTp(string $email, string $tp_number)
+    {
+        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE email = ? OR tp_number = ?");
+        mysqli_stmt_bind_param($stmt, "ss", $email, $tp_number);
+        mysqli_stmt_execute($stmt);
+        return mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
     }
 
     public function updateProfile(int $user_id, string $username, string $email, int $age, string $tp_number, string $course)

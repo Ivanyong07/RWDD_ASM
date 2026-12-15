@@ -264,12 +264,12 @@ input[type="submit"]:active { transform: translateY(3px); box-shadow: 0 1px 0 va
 
 .input-wrap input { padding-left: 46px; } /* room for the icon */
 
-.input-wrap.icon-email::before    { background-image: url("../images/icons/email.png"); }
-.input-wrap.icon-password::before { background-image: url("../images/icons/password.png"); }
-.input-wrap.icon-username::before { background-image: url("../images/icons/username.png"); }
-.input-wrap.icon-age::before      { background-image: url("../images/icons/age.png"); }
-.input-wrap.icon-tp::before       { background-image: url("../images/icons/tp.png"); }
-.input-wrap.icon-course::before   { background-image: url("../images/icons/course.png"); }
+.input-wrap.icon-email::before    { background-image: url("../images/email.png"); }
+.input-wrap.icon-password::before { background-image: url("../images/password.png"); }
+.input-wrap.icon-username::before { background-image: url("../images/username.png"); }
+.input-wrap.icon-age::before      { background-image: url("../images/age.png"); }
+.input-wrap.icon-tp::before       { background-image: url("../images/tp.png"); }
+.input-wrap.icon-course::before   { background-image: url("../images/course.png"); }
 
 /* ==============================
    Login
@@ -280,6 +280,30 @@ input[type="submit"]:active { transform: translateY(3px); box-shadow: 0 1px 0 va
    Register
 ============================== */
 #register { display: none; margin: auto 0; }
+
+/* ==============================
+   OTP
+============================== */
+#otp { display: none; margin: auto 0; }
+
+.otp-input { text-align: center; letter-spacing: 0.5em; font-size: 1.4rem !important; }
+
+.link-btn {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link-btn:hover { text-decoration: underline; }
 
 /* ==============================
    Mobile

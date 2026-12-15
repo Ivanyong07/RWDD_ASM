@@ -143,6 +143,34 @@
             </form>
           </div>
 
+          <!-- ========== OTP form (shown after a correct password) ========== -->
+          <div id="otp">
+            <form action="../../backend/api/verify_otp.php" method="POST">
+              <div class="field">
+                <label for="otp-code">6-digit code from your email:</label>
+                <input
+                  id="otp-code"
+                  class="otp-input"
+                  type="text"
+                  name="otp"
+                  inputmode="numeric"
+                  pattern="[0-9]{6}"
+                  maxlength="6"
+                  autocomplete="one-time-code"
+                  required
+                  placeholder="123456"
+                />
+              </div>
+
+              <input type="submit" value="Verify" />
+            </form>
+
+            <form action="../../backend/api/resend_otp.php" method="POST">
+              <button type="submit" class="link-btn">Resend code</button>
+            </form>
+            <a href="index.html" class="link-btn">Back to login</a>
+          </div>
+
           <!-- Tabs: Login / Register -->
           <div id="swap-page">
             <a href="#login" data-target="login" class="active">Login</a>

@@ -7,6 +7,8 @@ function showForm(name) {
   hideMessage();
   document.getElementById("login").style.display = name === "login" ? "block" : "none";
   document.getElementById("register").style.display = name === "register" ? "block" : "none";
+  document.getElementById("otp").style.display = name === "otp" ? "block" : "none";  
+  document.getElementById("swap-page").style.display = name === "otp" ? "none" : "flex"; // hide tabs on the OTP step
 
   document.querySelectorAll("#swap-page a").forEach((a) => {
     a.classList.toggle("active", a.dataset.target === name);
@@ -38,16 +40,6 @@ function hideMessage() {
   box.textContent = "";
 }
 
-const params = new URLSearchParams(window.location.search);
-const error = params.get("error");
-
-if(error){
-  const errorMessage = document.getElementById("errorMessage");
-
-  errorMessage.textContent = error;
-  errorMessage.style.display = "block";
-}
-
 /* ==============================
    Read messages from the URL (for PHP redirects)
    Example: index.html?form=register&error=Email+already+exists
@@ -57,6 +49,7 @@ function showMessageFromUrl() {
   const params = new URLSearchParams(window.location.search);
 
   if (params.get("form") === "register") showForm("register");
+  if (params.get("form") === "otp") showForm("otp");  
 
   if (params.get("error")) showMessage("error", params.get("error"));
   else if (params.get("success")) showMessage("success", params.get("success"));
@@ -69,7 +62,29 @@ function showMessageFromUrl() {
 ============================== */
 
 /* ==============================
+   Stop double clicking: a form can only be submitted once
+============================== */
+document.querySelectorAll("form").forEach((form) => {
+  form.addEventListener("submit", (e) => {
+    if (form.dataset.sending === "1") {
+      e.preventDefault(); // the 2nd click is ignored
+      return;
+    }
+    form.dataset.sending = "1";
+    const btn = form.querySelector('input[type="submit"], button[type="submit"]');
+    if (btn) setTimeout(() => (btn.disabled = true), 0);
+  });
+});
+
+// if the user comes back with the browser Back button, make the forms usable again
+window.addEventListener("pageshow", () => {
+  document.querySelectorAll("form").forEach((form) => {
+    form.dataset.sending = "0";
+    form.querySelectorAll('input[type="submit"], button[type="submit"]').forEach((b) => (b.disabled = false));
+  });
+});
+
+/* ==============================
    Init
 ============================== */
-swap();
 showMessageFromUrl();

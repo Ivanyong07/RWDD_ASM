@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . "/../config/Cookies.php";   // must be first
+require_once __DIR__ . "/../helpers/SMTPHelper.php";
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -43,7 +44,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
 
         $controller = new UserControllers($conn);
-        $existingUser = $controller->checkExistingUser($email, $tp_number, $_SESSION["user_id"] ?? 0);
+
+        // is this email or TP number already used?
+        $existingUser = $controller->findByEmailOrTp($email, $tp_number);
 
         if ($existingUser) {
             if ($existingUser["email"] === $email) {
@@ -56,14 +59,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // create new user
             $user = new Users($username, $password, $email, (int)$age, $tp_number, $course, "seed", 0, 0, "user");
 
-            $newId = $controller->createUser($user);
+            try {
+                $newId = $controller->createUser($user);
+            } catch (mysqli_sql_exception $e) {
+                // 1062 = duplicate entry: the UNIQUE index on email blocked a double click
+                if ($e->getCode() === 1062) {
+                    header("Location: ../../frontend/auth/index.html?form=register&error=" . urlencode("This email is already registered"));
+                    exit;
+                }
+                throw $e;
+            }
+
+            // send the welcome email (if it fails, registration still works)
+            if ($newId) {
+                $smtp = new SMTPHelper();
+
+                $smtp->sendEmail($email, "Welcome to Fun Collectors!", "Hello " . htmlspecialchars($username) . ",<br>Welcome to Fun Collectors! Your account has been created successfully.");
+            }
 
             //  get the lowest rank
             $result = mysqli_query($conn, "SELECT rank_id FROM `rank` ORDER BY xp_require ASC LIMIT 1");
             $lowest = mysqli_fetch_assoc($result);
 
             // create leaderbaord for the user wiht 0 xp
-            $stmt = mysqli_prepare($conn, "INSERT INTO leaderboard(user_id, rank_id, xp_point) VALUES (?,?, 0)");
+            $stmt = mysqli_prepare($conn, "INSERT INTO leaderboard(user_id, rank_id, xp_point) VALUES (?,?,0)");
             mysqli_stmt_bind_param($stmt, "ii", $newId, $lowest['rank_id']);
             mysqli_stmt_execute($stmt);
 
@@ -71,7 +90,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["user_id"] = $newId;
             $_SESSION["role"] = "user";
 
-            header("Location: /RSWW/project/frontend/user/index.php");
+
+            header("Location: ../../frontend/user/index.php");
             exit;
         }
     }
