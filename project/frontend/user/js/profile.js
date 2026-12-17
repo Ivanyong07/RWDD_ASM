@@ -26,11 +26,20 @@ if (error && errors[error]) {
     showToast(errors[error]);
 }
 
+let currentUser = null;
 
+function fillForm(me) {
+    $("username").value = me.username;
+    $("email").value = me.email;
+    $("age").value = me.age;
+    $("tp_number").value = me.tp_number;
+    $("course").value = me.course;
+}
 
 // update profile
 async function loadMyProfile() {
     const me = await getProfile();
+    currentUser = me;
 
     $("profileName").textContent = me.username;
     $("profileRole").textContent = me.role;
@@ -43,15 +52,24 @@ async function loadMyProfile() {
         <dt>Course</dt><dd>${me.course}</dd>
     `;
 
-    $("username").value = me.username;
-    $("email").value = me.email;
-    $("age").value = me.age;
-    $("tp_number").value = me.tp_number;
-    $("course").value = me.course;
+    fillForm(me);
 }
 
-$("btnEdit").onclick = () => $("editDialog").showModal();
-$("dialogEditClose").onclick = () => $("editDialog").close();
+const editDialog = $("editDialog");
+
+$("btnEdit").onclick = () => editDialog.showModal();
+$("dialogEditClose").onclick = () => editDialog.close();
+$("dialogEditCancel").onclick = () => editDialog.close();
+
+// click on the dark backdrop closes it
+editDialog.addEventListener("click", (e) => {
+    if (e.target === editDialog) editDialog.close();
+});
+
+// discard unsaved edits when closed
+editDialog.addEventListener("close", () => {
+    if (currentUser) fillForm(currentUser);
+});
 
 loadMyProfile().catch(error => {
     console.error(error);

@@ -156,20 +156,25 @@ require_once "../../backend/security/admin_check.php";
         </div>
 
         <div class="dialog-body">
-          <img id="dPhoto" alt="Submitted Photo" class="submission-photo" />
+          <div class="review-top">
+            <dl class="dialog-info">
+              <dt>Challenge</dt>
+              <dd id="dChallenge"></dd>
+              <dt>User</dt>
+              <dd id="dUser"></dd>
+              <dt>Points</dt>
+              <dd id="dPoints"></dd>
+              <dt>Submitted</dt>
+              <dd id="dDate"></dd>
+              <dt>Status</dt>
+              <dd id="dStatus"></dd>
+            </dl>
 
-          <dl class="dialog-info">
-            <dt>Challenge</dt>
-            <dd id="dChallenge"></dd>
-            <dt>User</dt>
-            <dd id="dUser"></dd>
-            <dt>Points</dt>
-            <dd id="dPoints"></dd>
-            <dt>Submitted</dt>
-            <dd id="dDate"></dd>
-            <dt>Status</dt>
-            <dd id="dStatus"></dd>
-          </dl>
+            <div class="review-photo" id="dPhotoBox">
+              <img id="dPhoto" alt="Submitted Photo" class="submission-photo" />
+              <small class="photo-hint">Click to enlarge</small>
+            </div>
+          </div>
 
           <label for="dNote">Note (shown to the user if rejected)</label>
           <textarea id="dNote" rows="2"></textarea>
@@ -179,6 +184,11 @@ require_once "../../backend/security/admin_check.php";
           <button class="btn-reject" id="dReject">Reject</button>
           <button class="btn-approve" id="dApprove">Approve</button>
         </div>
+      </dialog>
+
+      <!-- the photo, shown big -->
+      <dialog id="photoDialog" class="photo-dialog">
+        <img id="photoBig" alt="Submitted photo (large)" />
       </dialog>
     </div>
   </main>

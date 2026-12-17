@@ -61,7 +61,7 @@ function renderRewards() {
               <p>${item.description}</p>
               <p class="muted">Cost: ${item.points_cost} points</p>
               <p class="muted">Stock: ${item.stock}</p>
-              <button type="button" class="btn-unlock" data-unlock="${Number(item.reward_id)}">
+              <button type="button" class="btn" data-unlock="${Number(item.reward_id)}">
                 Redeem
               </button>
             </article>`).join("")
@@ -113,4 +113,3 @@ async function initializeRewardPage(){
 }
 
 initializeRewardPage();
-
