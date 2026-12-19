@@ -264,6 +264,7 @@ function renderTopBar() {
     if ($("menuRank")) $("menuRank").textContent = (profile.rank_name ?? "") + " member";
     if ($("menuPts")) $("menuPts").textContent = points + " points";
     if ($("ptsText")) $("ptsText").textContent = points.toLocaleString();
+    if ($("xpText")) $("xpText").textContent = Number(profile.xp_points ?? 0).toLocaleString();
     if ($("balancePoints")) $("balancePoints").textContent = points.toLocaleString();
 }
 

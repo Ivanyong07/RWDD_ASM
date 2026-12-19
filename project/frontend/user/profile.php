@@ -28,7 +28,7 @@ require_once "../../backend/security/user_check.php";
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/effects.css" />
-    <link rel="stylesheet" href="css/profile.css?v=2" />
+    <link rel="stylesheet" href="css/profile.css?v=3" />
 </head>
 
 <body class="splash-on">
@@ -172,54 +172,67 @@ require_once "../../backend/security/user_check.php";
             </section>
         </div>
     </main>
-<dialog id="editDialog" aria-labelledby="editTitle">
-    <form class="modal-form" action="../../backend/api/profile.php" method="POST">
-        <input type="hidden" name="_method" value="PUT">
 
-        <div class="modal-head">
-            <h2 id="editTitle">Edit Profile</h2>
-            <button type="button" id="dialogEditClose" class="modal-x" aria-label="Close">✕</button>
-        </div>
+    <dialog id="editDialog" aria-labelledby="editTitle">
+        <form class="modal-form" action="../../backend/api/profile.php" method="POST">
+            <input type="hidden" name="_method" value="PUT">
 
-        <div class="modal-body">
-            <div class="field">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" placeholder="Username" required>
+            <div class="modal-head">
+                <h2 id="editTitle">Edit Profile</h2>
+                <button type="button" id="dialogEditClose" class="modal-x" aria-label="Close">✕</button>
             </div>
 
-            <div class="field">
-                <label for="tp_number">TP Number</label>
-                <input type="text" id="tp_number" name="tp_number" pattern="TP[0-9]{6}"
-                       placeholder="TP012345" title="TP followed by 6 digits, for example TP012345" required>
+            <div class="modal-body">
+                <div class="field--full photo-row">
+                    <div class="photo-circle">
+                        <span id="dlgInitial"></span>
+                        <img id="dlgPic" alt="Profile picture" hidden>
+                    </div>
+                    <div>
+                        <button type="button" id="btnPic" class="modal-btn modal-btn--ghost">Change Photo</button>
+                        <input type="file" id="picInput" accept="image/jpeg,image/png,image/webp" hidden>
+                        <small class="pic-msg" id="picMsg"></small>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Username" required>
+                </div>
+
+                <div class="field">
+                    <label for="tp_number">TP Number</label>
+                    <input type="text" id="tp_number" name="tp_number" pattern="TP[0-9]{6}"
+                        placeholder="TP012345" title="TP followed by 6 digits, for example TP012345" required>
+                </div>
+
+                <div class="field field--full">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Email" required>
+                </div>
+
+                <div class="field">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" placeholder="Age" min="18" max="40" required>
+                </div>
+
+                <div class="field">
+                    <label for="course">Course</label>
+                    <input type="text" id="course" name="course" placeholder="Course" required>
+                </div>
             </div>
 
-            <div class="field field--full">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="Email" required>
+            <div class="modal-foot">
+                <button type="button" id="dialogEditCancel" class="modal-btn modal-btn--ghost">Cancel</button>
+                <button type="submit" class="modal-btn modal-btn--primary">Save</button>
             </div>
-
-            <div class="field">
-                <label for="age">Age</label>
-                <input type="number" id="age" name="age" placeholder="Age" min="18" max="40" required>
-            </div>
-
-            <div class="field">
-                <label for="course">Course</label>
-                <input type="text" id="course" name="course" placeholder="Course" required>
-            </div>
-        </div>
-
-        <div class="modal-foot">
-            <button type="button" id="dialogEditCancel" class="modal-btn modal-btn--ghost">Cancel</button>
-            <button type="submit" class="modal-btn modal-btn--primary">Save</button>
-        </div>
-    </form>
-</dialog>
+        </form>
+    </dialog>
 
 
     <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
     <script src="js/user.js"></script>
-    <script src="js/profile.js"></script>
+    <script src="js/profile.js?v=2"></script>
 </body>
 
 </html>
