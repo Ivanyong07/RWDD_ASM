@@ -28,7 +28,7 @@ function renderAchievement() {
     $("badgeGrid").innerHTML = myAchievement.length
         ? myAchievement.map(item => `
             <article class="card badge-card item fade">
-              <div class="photo photo--round">
+              <div class="photo">
                 ${item.achievement_image
                     ? `<img src="../${item.achievement_image}" alt="" onerror="this.remove()">`
                     : ""}
@@ -45,7 +45,7 @@ function renderAchievement() {
     $("availableGrid").innerHTML = available.length
         ? available.map(item => `
             <article class="card badge-card item fade locked">
-              <div class="photo photo--round">
+              <div class="photo">
                 ${item.achievement_image
                     ? `<img src="../${item.achievement_image}" alt="" onerror="this.remove()">`
                     : ""}
@@ -54,7 +54,7 @@ function renderAchievement() {
               <p class="muted">ID: ${item.achievement_id}</p>
               <p>${item.achievement_description}</p>
               <p class="muted">Requirement: ${item.requirement_value} XP</p>
-              <button type="button" class="btn-unlock" data-unlock="${Number(item.achievement_id)}">
+              <button type="button" class="btn" data-unlock="${Number(item.achievement_id)}">
                 Unlock
               </button>
             </article>`).join("")

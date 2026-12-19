@@ -60,11 +60,12 @@
     height: 16px;
 }
 
-.badge-card .photo img { 
-    width: 80px; 
-    height: 80px; 
-    object-fit: cover; 
-    border-radius: 50%; 
+.badge-card .photo { 
+    width: 100%;
+    max-width: 220px;
+    height: 160px;
+    aspect-ratio: auto;
+    border-radius: 12px;
 }
 
 .btn-unlock { 

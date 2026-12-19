@@ -11,11 +11,6 @@ body {
     font-family: system-ui, sans-serif;
 }
 
-html.no-scroll,
-body.no-scroll{
-    overflow: hidden;
-}
-
 #start-page{
     min-height: 100vh;
     font-size: 3rem;
@@ -286,9 +281,6 @@ hover-profile
     z-index: 1000;
     width: min(90vw, 520px);
     aspect-ratio: 3 / 4;
-    overflow: hidden;
-    cursor: none;
-    touch-action: none;
 }
 
 .layer {
@@ -302,11 +294,6 @@ hover-profile
 .layer--base {
     background-image:
     url("/project/frontend/images/bryan.png");
-}
-
-.layer--top {
-    background-image:
-    url("/project/frontend/images/bryan\(handsome\).png");
 }
 /* ============================
 Skills
@@ -326,6 +313,61 @@ Project
     background-color: #888;
     z-index: 2;
     position: relative;
+}
+
+/* ===========================
+project container
+======================= */
+.container {
+display: flex;
+flex-direction: column; /* stack items top to bottom */
+gap: 10px; /* space between items */
+max-width: 320px;
+padding: 16px; /* space inside the card */
+border-radius: 10px;
+box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+}
+
+.title {
+font-size: 22px;
+}
+.description {
+font-size: 14px;
+}
+.section {
+font-size: 13px;
+font-weight: 600;
+}
+
+.list {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+}
+
+.block {
+font-size: 12px;
+padding: 3px 10px;
+background: #cfcfcf;
+border-radius: 4px;
+}
+
+.btn {
+margin-top: 10px;
+padding: 11px;
+text-align: center;
+text-decoration: none;
+font-weight: 600;
+color: white;
+background: #5c5a5a;
+border-radius: 12px;
+}
+
+.photo img {
+width: 100%; /* fill the card */
+height: 160px;
+object-fit: cover; /* crops instead of stretching */
+border-radius: 6px;
 }
 
 

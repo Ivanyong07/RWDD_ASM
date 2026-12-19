@@ -87,31 +87,9 @@
         </div>
       </div>
 
-      <!-- =====================================================
-       HERO PORTRAIT (hover reveal)
-       Two photos are stacked. The top one is only visible
-       inside a morphing blob shape that follows the mouse.
-       ===================================================== -->
-
       <div class="reveal" id="reveal">
-        <!-- Layer 1: the normal photo (always visible) -->
         <div class="layer layer--base"></div>
-
-        <!-- Layer 2: the photo that appears inside the blob.
-         The clip-path is set inline (not in the CSS file) so the
-         #blobClip reference always resolves correctly. -->
-        <div class="layer layer--top" style="clip-path: url(#blobClip)"></div>
       </div>
-
-      <!-- =====================================================
-       BLOB SHAPE (invisible helper)
-       The path outline is generated and animated by script.js.
-       ===================================================== -->
-      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-        <clipPath id="blobClip" clipPathUnits="userSpaceOnUse">
-          <path id="blob" d="" transform="scale(0)" />
-        </clipPath>
-      </svg>
     </section>
 
     <!-- Skills (language, education, programming language)-->
@@ -144,7 +122,32 @@
     </section>
 
     <!-- Project -->
+
     <section id="project" class="project">
+      <div class="container">
+        <h1 class="title">Project One</h1>
+
+        <div class="photo">
+          <img src="project/frontend/images/home.png" alt="" />
+        </div>
+        <p class="description">
+          A short description of what this project does.
+        </p>
+
+        <p class="section">Skills</p>
+        <div class="list">
+          <span class="block">UI/UX</span>
+        </div>
+
+        <p class="section">Languages</p>
+        <div class="list">
+          <span class="block">HTML</span>
+          <span class="block">CSS</span>
+        </div>
+
+        <a class="btn" href="https://github.com/Ivanyong07">View on GitHub</a>
+      </div>
+
       <div>
         <h1>Ticketing System</h1>
         <p>Allow user to purchase ticket and doing CRUD management in admin</p>
