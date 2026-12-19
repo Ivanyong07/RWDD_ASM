@@ -324,3 +324,4 @@ getProfile().then(me => {
     }
     pic.src = "../../backend/" + me.profile_picture;
 }).catch(() => {});
+
