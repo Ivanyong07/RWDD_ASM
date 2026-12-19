@@ -8,7 +8,7 @@ function renderUserAchievements() {
         .map(item => `
             <tr>
                 <td>${esc(item.username)}</td>
-                <td>${esc(item.achievement_name)}</td>
+                <td><span class="pill">${esc(item.achievement_name)}</span></td>               
                 <td>${esc(item.unlocked_at)}</td>
             </tr>`).join("");
 }
@@ -21,7 +21,7 @@ function renderRedemptions() {
                 <td>${esc(item.redemption_id)}</td>
                 <td>${esc(item.username)}</td>
                 <td>${esc(item.reward_item)}</td>
-                <td>${esc(item.points_spent)}</td>
+                <td class="points-spend">-${esc(item.points_spent)}</td>                
                 <td>${esc(item.redeemed_at)}</td>
             </tr>`).join("");
 }
@@ -34,7 +34,7 @@ function renderSubmissions() {
                 <td>${esc(item.submission_id)}</td>
                 <td>${esc(item.username)}</td>
                 <td>${esc(item.title)}</td>
-                <td>${esc(item.status)}</td>
+                <td><span class="pill pill--${esc(String(item.status).toLowerCase())}">${esc(item.status)}</span></td>                
                 <td>${esc(item.submitted_at ?? "-")}</td>
             </tr>`).join("");
 }

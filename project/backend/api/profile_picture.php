@@ -2,6 +2,7 @@
 require_once __DIR__ . "/../controllers/UserControllers.php";
 require_once __DIR__ . "/../config/Database.php";
 require_once __DIR__ . "/../model/Users.php";
+require_once __DIR__ . "/../helpers/common.php";
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -17,28 +18,23 @@ function fail($message)
 $user_id = $_SESSION["user_id"] ?? null;
 if (!$user_id) fail("Not logged in");
 
-$file = $_FILES["profile_picture"] ?? null;
-if (!$file || $file["error"] !== UPLOAD_ERR_OK) fail("Upload failed");
-if ($file["size"] > 2 * 1024 * 1024) fail("Picture must be 2 MB or smaller");
+// folder on the computer, and the path that goes into the database
+$saved = saveImage("profile_picture", __DIR__ . "/../images/user_profile/", "images/user_profile/");
 
-$allowed = ["image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp"];
-$mime = (new finfo(FILEINFO_MIME_TYPE))->file($file["tmp_name"]);
-if (!isset($allowed[$mime])) fail("Only JPG, PNG or WEBP pictures are allowed");
-
-$folder = __DIR__ . "/../images/user_profile/";
-if (!is_dir($folder)) mkdir($folder, 0755, true);
-
-$filename = "user_" . $user_id . "_" . bin2hex(random_bytes(8)) . "." . $allowed[$mime];
-if (!move_uploaded_file($file["tmp_name"], $folder . $filename)) fail("Could not save the picture");
+if ($saved === null) fail("No picture chosen");
+if ($saved === false) fail("Upload failed. Use a JPG, PNG or WEBP picture of 2 MB or smaller");
 
 $controllers = new UserControllers($conn);
 $old = $controllers->getUserById($user_id)["profile_picture"] ?? null;
 
-if ($controllers->updateProfilePicture($user_id, $filename) === false) {
-    unlink($folder . $filename);
+if ($controllers->updateProfilePicture($user_id, $saved) === false) {
+    unlink(__DIR__ . "/../" . $saved);
     fail("Could not update the profile");
 }
 
-if ($old && basename($old) === $old) @unlink($folder . $old);   // remove the old picture
+// remove the previous picture (only if it is inside the user_profile folder)
+if ($old && strpos($old, "images/user_profile/") === 0 && strpos($old, "..") === false) {
+    @unlink(__DIR__ . "/../" . $old);
+}
 
-echo json_encode(["success" => true, "filename" => $filename]);
+echo json_encode(["success" => true, "filename" => $saved]);

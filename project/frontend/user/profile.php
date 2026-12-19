@@ -232,7 +232,7 @@ require_once "../../backend/security/user_check.php";
 
     <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
     <script src="js/user.js"></script>
-    <script src="js/profile.js?v=2"></script>
+    <script src="js/profile.js?v=3"></script>
 </body>
 
 </html>

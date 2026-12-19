@@ -206,8 +206,8 @@ class UserControllers
 
     public function checkExistingUser(string $email, string $tp_number, int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE (email = ? OR tp_number = ?) AND user_id = ?");
-        mysqli_stmt_bind_param($stmt, "ss", $email, $tp_number, $user_id);
+        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE (email = ? OR tp_number = ?) AND user_id != ?");
+        mysqli_stmt_bind_param($stmt, "ssi", $email, $tp_number, $user_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 

@@ -46,7 +46,7 @@ require_once "../../backend/security/user_check.php";
 
     <div class="top-right">
       <span class="points-pill points-pill--xp" title="Your total XP">
-        <p>XP</p>
+        <p>XP Points</p>
         <span id="xpText">0</span>
       </span>
 

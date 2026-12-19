@@ -1,0 +1,101 @@
+/*
+=================================
+* Filename : history.css (admin)
+* Description : Styles used only by the admin History page
+=================================
+*/
+
+/* ---------- 1. SECTIONS ---------- */
+.history-section {
+    margin-top: 28px;
+}
+
+.history-section h2 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+}
+
+/* ---------- 2. TABLE CARD (same card look as the user History list) ---------- */
+.table-card {
+    overflow-x: auto;
+    background: var(--card, #fff);
+    border: 1px solid var(--line, #e7e3d6);
+    border-radius: var(--radius, 16px);
+    box-shadow: var(--shadow, none);
+}
+
+.history-section table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.history-section th {
+    padding: 12px 22px;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted, #6b746e);
+    background: #faf9f2;
+    border-bottom: 1px solid var(--line, #e7e3d6);
+    white-space: nowrap;
+}
+
+.history-section td {
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--line, #e7e3d6);
+}
+
+.history-section tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.history-section tbody tr {
+    transition: background 0.2s;
+}
+
+.history-section tbody tr:hover {
+    background: #faf9f2;
+}
+
+.history-section td:first-child {
+    font-weight: 600;
+}
+
+/* ---------- 3. PILLS (achievement name and submission status) ---------- */
+.pill {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--green-dark, #17513a);
+    background: var(--green-soft, #dcefe6);
+}
+
+.pill--pending {
+    color: var(--muted, #6b746e);
+    background: #f0eee0;
+}
+
+.pill--rejected {
+    color: var(--red, #c0392b);
+    background: var(--red-soft, #fbe6e3);
+}
+
+/* ---------- 4. POINTS SPENT ---------- */
+.points-spend {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--red, #c0392b);
+}
+
+/* ---------- 5. PHONE ---------- */
+@media (max-width: 700px) {
+    .history-section th,
+    .history-section td {
+        padding: 12px 14px;
+    }
+}

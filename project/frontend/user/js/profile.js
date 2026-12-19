@@ -26,7 +26,7 @@ if (error && errors[error]) {
     showToast(errors[error]);
 }
 
-const PIC_FOLDER = "../../backend/images/user_profile/";
+const PIC_FOLDER = "../../backend/";
 
 let currentUser = null;
 let newPic = null;                       // the photo chosen in the dialog, not saved yet
@@ -47,7 +47,7 @@ function resetDialogPic() {
     $("dlgInitial").textContent = currentUser.username.charAt(0).toUpperCase();
 
     if (currentUser.profile_picture) {
-        $("dlgPic").src = PIC_FOLDER + encodeURIComponent(currentUser.profile_picture);
+        $("dlgPic").src = PIC_FOLDER + currentUser.profile_picture;
         $("dlgPic").hidden = false;
     } else {
         $("dlgPic").hidden = true;
@@ -98,7 +98,7 @@ editDialog.addEventListener("close", () => {
 
 // show the profile picture in the top bar and on the profile card
 function showPic(filename) {
-    const url = PIC_FOLDER + encodeURIComponent(filename);
+    const url = PIC_FOLDER + filename;
 
     // top bar picture
     let top = $("userPic");
