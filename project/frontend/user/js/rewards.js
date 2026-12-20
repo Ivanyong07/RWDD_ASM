@@ -78,7 +78,7 @@ async function loadRewards() {
 }
 
 $("rewardGrid").addEventListener("click", async event => {
-    const btn = event.target.closest(".btn-unlock");
+    const btn = event.target.closest("[data-unlock]");
 
     if (!btn) return;
 
