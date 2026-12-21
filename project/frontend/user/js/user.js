@@ -264,6 +264,7 @@ function renderTopBar() {
     if ($("menuRank")) $("menuRank").textContent = (profile.rank_name ?? "") + " member";
     if ($("menuPts")) $("menuPts").textContent = points + " points";
     if ($("ptsText")) $("ptsText").textContent = points.toLocaleString();
+    if ($("xpText")) $("xpText").textContent = Number(profile.xp_points ?? 0).toLocaleString();
     if ($("balancePoints")) $("balancePoints").textContent = points.toLocaleString();
 }
 
@@ -309,3 +310,18 @@ function spawnFallingLeaves(count = 14) {
 }
 spawnFallingLeaves();
 loadProfile();
+
+// show the profile picture in the top bar (same on every page)
+getProfile().then(me => {
+    if (!me || !me.profile_picture) return;
+
+    let pic = document.getElementById("userPic");
+    if (!pic) {                                   // it removes itself when it has no picture
+        pic = document.createElement("img");
+        pic.id = "userPic";
+        pic.alt = "Profile picture";
+        document.querySelector("#userBtn .avatar").appendChild(pic);
+    }
+    pic.src = "../../backend/" + me.profile_picture;
+}).catch(() => {});
+

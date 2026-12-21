@@ -145,7 +145,7 @@ let levelFilter = "all";
 function renderReviewTable() {
 
   const shown = submission.filter(c => (levelFilter === "all" || c.status === levelFilter) &&
-  matches(c.challenge_title, c.username)
+  matches(c.title, c.username)
   );
 
   tbody.innerHTML = shown.length ? shown.map(s => `
@@ -155,7 +155,7 @@ function renderReviewTable() {
       <td>${esc(s.username)}</td>
       <td>${esc(s.status)}</td>
       <td><button class="btn" data-view="${s.submission_id}">View</button></td>
-    </tr>`).join(""): '<tr><td colspan="5>No submission found</td></tr>';
+    </tr>`).join(""): '<tr><td colspan="5">No submission found</td></tr>';
 }
 
 $("filters").addEventListener("click", event => {
@@ -193,20 +193,12 @@ function openDialog(id) {
   $("dDate").textContent = current.submitted_at ?? "-";
   $("dStatus").textContent = current.status;
   $("dNote").value = current.rejection_reason ?? "";
-  $("dNote").value = current.rejection_reason ?? "";
-  $("dCategory").textContent = current.category ?? "-";
-  $("dDescription").textContent = current.description ?? "-";
-  $("dLocation").textContent = current.location ?? "-";
-  $("dXp").textContent = current.xp_reward ?? "-";
-  $("dUserId").textContent = "(ID " + current.user_id + ")";
-  $("dVerifiedBy").textContent = current.verified_by ?? "-";
-  $("dVerifiedAt").textContent = current.verified_at ?? "-";
   $("dStatus").className = "badge badge--" + current.status;
 
 
-  const img = $("dPhoto");
-  img.src = current.photo_path ?? "";
-  img.hidden = !current.photo_path;
+  // the API sends the photo as "photo" (photo_path is removed in submission.php)
+  $("dPhoto").src = current.photo ?? "";
+  $("dPhotoBox").hidden = !current.photo;
 
   const canReview = current.status === "pending";
   $("dApprove").hidden = !canReview;
@@ -219,6 +211,17 @@ tbody.addEventListener("click", event => {
 });
 
 $("dialogClose").onclick = () => dialog.close();
+
+// click the small photo -> big photo; click outside the photo (or press Esc) -> back
+$("dPhoto").onclick = () => {
+  $("photoBig").src = $("dPhoto").src;
+  $("photoDialog").showModal();
+};
+$("photoDialog").addEventListener("click", event => {
+  if (event.target.id !== "photoBig") {
+    event.currentTarget.close();
+  }
+});
 
 async function reviewCurrent(status) {
   if (!current) return;

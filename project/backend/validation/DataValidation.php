@@ -31,8 +31,8 @@ function validateAge($age)
         return "Age must be a number";
     }
 
-    if ((int)$age < 18 || (int)$age > 40) {
-        return "Age must be between 10 and 100";
+    if ((int)$age < 18 || (int)$age > 100) {
+        return "Age must be between 18 and 100";
     }
 
     return null;

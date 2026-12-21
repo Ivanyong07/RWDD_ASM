@@ -1321,3 +1321,84 @@ btn
         padding: 10px 14px;
     }
 }
+
+/* =====================================================
+   PHONE AND TABLET FIXES  (keep this block at the very end of admin.css)
+===================================================== */
+
+.main { min-width: 0; }
+.chart canvas { max-width: 100%; }
+
+/* View / Edit / Delete buttons: on a phone the Action column is squeezed and the icons shrank to 0px */
+.action .btn {
+    flex-shrink: 0;
+}
+.action .btn img {
+    max-width: none;
+    flex-shrink: 0;
+}
+
+/* the page area is as tall as the visible screen (100vh hides the bottom under the phone's address bar) */
+@supports (height: 100dvh) {
+    .main { height: 100dvh; }
+}
+
+/* ---------- tablet and phone (up to 1024px): bottom menu ---------- */
+@media (max-width: 1024px) {
+
+    /* the bar was 68px: two-line labels (User Management...) were cut off, so make it taller */
+    :root { --nav-h: 76px; }
+
+    .sidebar a {
+        justify-content: center;
+        padding: 6px 2px;
+        font-size: 0.68rem;
+        line-height: 1.15;
+    }
+}
+
+/* ---------- up to 760px ---------- */
+@media (max-width: 760px) {
+
+    /* history page: the three tables get their own sideways scroll box */
+    .history-section {
+        overflow-x: auto;
+        margin-bottom: 22px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+    }
+    .history-section h2 {
+        position: sticky;
+        left: 0;
+        padding: 14px 12px 4px;
+    }
+    .history-section thead {
+        background: #faf9f2;
+    }
+    .history-section table {
+        width: 100%;
+        min-width: 560px;
+        border-collapse: collapse;
+    }
+    .history-section th,
+    .history-section td {
+        padding: 10px 12px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    /* leaderboard page: the rank picture and the rank list sit one under the other */
+    .rank {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 0;
+    }
+    .rank-info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 14px;
+        font-size: 0.85rem;
+    }
+}

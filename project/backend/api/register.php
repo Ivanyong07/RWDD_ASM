@@ -78,11 +78,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
 
             //  get the lowest rank
-            $result = mysqli_query($conn, "SELECT rank_id FROM `rank` ORDER BY xp_require ASC LIMIT 1");
+            $result = mysqli_query($conn, "SELECT rank_id FROM `rank` ORDER BY xp_required ASC LIMIT 1");
             $lowest = mysqli_fetch_assoc($result);
 
             // create leaderbaord for the user wiht 0 xp
-            $stmt = mysqli_prepare($conn, "INSERT INTO leaderboard(user_id, rank_id, xp_point) VALUES (?,?,0)");
+            $stmt = mysqli_prepare($conn, "INSERT INTO leaderboard(user_id, rank_id, xp_pointS) VALUES (?,?,0)");
             mysqli_stmt_bind_param($stmt, "ii", $newId, $lowest['rank_id']);
             mysqli_stmt_execute($stmt);
 

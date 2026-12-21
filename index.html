@@ -5,216 +5,169 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Portfolio</title>
     <style>
-      * {
-        margin: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: "Segoe UI", sans-serif;
-        color: black;
-        padding: 16px;
+      /* ============================
+   Skills Design
+============================ */
+
+      /* ============================
+   Programming Languages
+============================ */
+
+      .skills {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        padding: 130px 12%;
+        color: #111;
+        background: transparent;
       }
 
-      .container {
-        display: flex;
-        flex-direction: column; /* stack items top to bottom */
-        gap: 10px; /* space between items */
-        max-width: 320px;
-        padding: 16px; /* space inside the card */
-        border-radius: 10px;
-        box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+      .skills-intro {
+        margin-bottom: 100px;
       }
 
-      .title {
-        font-size: 22px;
-      }
-      .description {
-        font-size: 14px;
-      }
-      .section {
-        font-size: 13px;
-        font-weight: 600;
+      .skills-intro > span {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #888;
       }
 
-      .list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+      .skills-intro h1 {
+        font-size: clamp(4rem, 9vw, 8rem);
+        line-height: 0.95;
+        letter-spacing: -7px;
+        margin: 35px 0;
       }
 
-      .block {
+      .skills-intro p {
+        color: #777;
+        max-width: 350px;
+        line-height: 1.8;
+      }
+
+      /* Language list */
+
+      .language-list {
+        border-top: 1px solid #bbb;
+      }
+
+      .language-row {
+        display: grid;
+        grid-template-columns: 60px 1fr 40px;
+        align-items: center;
+        padding: 28px 10px;
+        border-bottom: 1px solid #bbb;
+        transition:
+          padding 0.3s ease,
+          background 0.3s ease;
+      }
+
+      .language-row:hover {
+        padding-left: 25px;
+        background: rgb(255 255 255 / 45%);
+      }
+
+      .language-index {
         font-size: 12px;
-        padding: 3px 10px;
-        background: #cfcfcf;
-        border-radius: 4px;
+        color: #999;
       }
 
-      .btn {
-        margin-top: 10px;
-        padding: 11px;
-        text-align: center;
-        text-decoration: none;
-        font-weight: 600;
-        color: white;
-        background: #5c5a5a;
-        border-radius: 12px;
+      .language-row h2 {
+        font-size: clamp(1.8rem, 4vw, 3.5rem);
+        font-weight: 500;
+        letter-spacing: -2px;
       }
 
-      .photo img {
-        width: 100%; /* fill the card */
-        height: 160px;
-        object-fit: cover; /* crops instead of stretching */
-        border-radius: 6px;
+      .language-arrow {
+        font-size: 25px;
+        color: #888;
+        transition: transform 0.3s ease;
+      }
+
+      .language-row:hover .language-arrow {
+        transform: translate(5px, -5px);
+      }
+
+      /* Bottom */
+
+      .skills-bottom {
+        margin-top: 120px;
+      }
+
+      .skills-bottom p {
+        color: #888;
+        font-size: 11px;
+        letter-spacing: 4px;
+      }
+
+      .skills-bottom h2 {
+        margin-top: 20px;
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 400;
+      }
+
+      /* Mobile */
+
+      @media (max-width: 767px) {
+        .skills {
+          padding: 100px 6%;
+        }
+
+        .skills-intro h1 {
+          letter-spacing: -3px;
+        }
+
+        .language-row {
+          grid-template-columns: 35px 1fr 30px;
+          padding: 22px 5px;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1 class="title">Project One</h1>
-
-      <div class="photo">
-        <img src="project/frontend/images/home.png" alt="" />
-      </div>
-      <p class="description">A short description of what this project does.</p>
-
-      <p class="section">Skills</p>
-      <div class="list">
-        <span class="block">UI/UX</span>
+    <section class="skills">
+      <div class="skills-intro">
+        <span>02 — WHAT I WORK WITH</span>
+        <h1>Programming<br />Languages.</h1>
+        <p>A collection of languages I use to create and develop software.</p>
       </div>
 
-      <p class="section">Languages</p>
-      <div class="list">
-        <span class="block">HTML</span>
-        <span class="block">CSS</span>
+      <div class="language-list">
+        <div class="language-row">
+          <span class="language-index">01</span>
+          <h2>Python</h2>
+          <span class="language-arrow">↗</span>
+        </div>
+
+        <div class="language-row">
+          <span class="language-index">02</span>
+          <h2>JavaScript</h2>
+          <span class="language-arrow">↗</span>
+        </div>
+
+        <div class="language-row">
+          <span class="language-index">03</span>
+          <h2>Java</h2>
+          <span class="language-arrow">↗</span>
+        </div>
+
+        <div class="language-row">
+          <span class="language-index">04</span>
+          <h2>PHP</h2>
+          <span class="language-arrow">↗</span>
+        </div>
+
+        <div class="language-row">
+          <span class="language-index">05</span>
+          <h2>TypeScript</h2>
+          <span class="language-arrow">↗</span>
+        </div>
       </div>
 
-      <a class="btn" href="https://github.com/Ivanyong07">View on GitHub</a>
-    </div>
+      <div class="skills-bottom">
+        <p>CONSTANTLY EVOLVING.</p>
+        <h2>Code. Create. Improve.</h2>
+      </div>
+    </section>
   </body>
 </html>
-
-<div
-  style="
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 16px;
-    text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: rgb(246, 246, 246);
-  "
->
-  <div
-    style="
-      background-color: rgb(0, 123, 255);
-      color: rgb(255, 255, 255);
-      border-radius: 10px 10px 0 0;
-      font-weight: 700;
-      padding: 20px 10px;
-    "
-  >
-    Your Work From Home Request
-  </div>
-
-  <img
-    src="https://i.pinimg.com/736x/8c/48/39/8c4839a96c9b2b6838aa0c093ef6a9f0.jpg"
-    alt="Work From Home Image"
-    width="400"
-    style="display: block; width: 100%; max-width: 100%; border: 0"
-  />
-
-  <div
-    style="
-      text-align: left;
-      font-size: 12px;
-      background-color: rgb(255, 255, 255);
-      padding: 16px;
-    "
-  >
-    <p>Hi #form.wfh_request.username#,</p>
-    <p>Your Work From Home Request is <b>Rejected</b>.</p>
-
-    <div
-      style="
-        padding: 4px 0 4px 20px;
-        border-radius: 10px;
-        background-color: rgb(223, 223, 223);
-        height: 40px;
-      "
-    >
-      <p>If you don't accept this result, you can submit the request again.</p>
-    </div>
-
-    <p>Best regards,<br />Head of Department</p>
-  </div>
-
-  <div
-    style="
-      background-color: rgb(191, 191, 191);
-      border-radius: 0 0 10px 10px;
-      padding: 14px;
-      font-size: 12px;
-    "
-  >
-    &copy; Work From Home Request System
-  </div>
-</div>
-
-codevan0707@gmail.com smtp.email.com 587 TLS codevan0707@gmail.com tbvg tirk
-wfwb hogd 1. WFH Smart Calendar ⭐ Difficulty: Intermediate Create a calendar
-showing employees' WFH schedules. Features: - Display approved WFH dates. -
-Different colours for Pending, Approved and Rejected. - Show employees who are
-working remotely. - Display extra WFH days. - Allow managers to view their
-team's WFH schedule. Example: Employee Date Status Ivan 18 Dec Approved Alex 18
-Dec Pending Sarah 19 Dec Approved This makes the application much more visual.
-2. WFH Conflict Detection Difficulty: Intermediate–Advanced This is one of my
-favourite ideas. Before approving a WFH request, automatically check: - Does the
-employee already have an approved WFH request? - Does the requested date overlap
-with another request? - Has the employee exceeded the permitted WFH days? - Is
-the employee requesting extra days beyond the allowed limit? If a conflict
-exists, display a warning to the approver. For example: ⚠️ Scheduling Conflict
-This employee already has an approved WFH request covering the selected date.
-This demonstrates business logic rather than just CRUD. 3. Employee Productivity
-Dashboard Difficulty: Intermediate Give employees a personal dashboard. Display:
-Metric Value Total WFH Days 12 Approved Requests 8 Pending Requests 2 Rejected
-Requests 1 Equipment Borrowed 2 Total Allowance RM500 You can also add charts: -
-Monthly WFH usage. - Request approval rate. - Allowance history. - Equipment
-borrowing history. 4. Equipment Return Tracking Difficulty: Intermediate You
-already have equipment borrowing. Extend it into a complete equipment lifecycle.
-For example: 1. Employee requests a laptop. 2. Manager approves. 3. Equipment is
-assigned. 4. Employee receives the equipment. 5. Employee returns it. 6. Admin
-verifies the return. Possible statuses: - Requested - Approved - Assigned -
-Borrowed - Return Pending - Returned You could also generate a QR code for each
-piece of equipment to identify it quickly. 5. Smart WFH Allowance Calculator
-Difficulty: Intermediate Instead of manually calculating allowance, automate it.
-For example: - Approved WFH days: 10 - Daily allowance: RM15 - Total allowance:
-RM150 Formula: Total Allowance = Approved WFH Days × Daily Allowance Additional
-features: - Monthly allowance summary. - Allowance limits. - Automatically
-recalculate when an approved WFH request changes. - Prevent duplicate allowance
-claims. 6. Request Activity Timeline ⭐ Difficulty: Intermediate This is
-particularly useful because you allow users to edit submitted forms. Display the
-complete history of a request. Example: WFH Request #WFH001 17 Dec 2026 │ ├──
-09:00 AM - Request Submitted │ ├── 10:15 AM - Approved by Manager │ ├── 11:00 AM
-- Employee Edited Request │ ├── 11:00 AM - Status Changed to Pending │ └── 02:30
-PM - Approved by Manager You can also record: - Who modified the request. -
-Previous status. - New status. - Modification date. - Approval comments. This is
-a valuable enterprise feature because it improves accountability. 7. Approval
-Performance Monitoring Difficulty: Advanced Create a dashboard specifically for
-HR and management. Display: - Average approval time. - Requests waiting for
-approval. - Approvals completed this month. - Managers with overdue approvals. -
-Most frequently requested WFH days. You can introduce automatic reminders when
-an approval remains pending beyond a defined period. Joget supports workflow
-deadlines, escalations and process monitoring. joget.com My recommended
-implementation order If I were developing this application, I would prioritise:
-Priority Feature Impact 1 WFH Smart Calendar High 2 Request Activity Timeline
-Very high 3 WFH Conflict Detection Very high 4 Equipment Return Tracking High 5
-Productivity Dashboard High 6 Smart Allowance Calculator High 7 Approval
-Performance Monitoring Very high One extra idea: Employee Self-Service Portal
-Combine everything into one dashboard. When an employee logs in, they see: -
-Their WFH schedule. - Their pending requests. - Their allowance balance. - Their
-borrowed equipment. - Their request history. - Notifications and reminders. It
-would make your application feel like a small HRMS rather than just a collection
-of Joget forms. My strongest recommendation: Implement the WFH Smart Calendar,
-Conflict Detection and Request Activity Timeline together. Those three features
-would demonstrate workflow engineering, business logic, data management and
-UI/UX design. Joget's DX9 documentation also covers process monitoring, audit
-trails and workflow management that can support these features.

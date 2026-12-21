@@ -88,3 +88,26 @@ window.addEventListener("pageshow", () => {
    Init
 ============================== */
 showMessageFromUrl();
+
+// ===== Register form: show browser warning bubble for age and TP number =====
+function setBubbleMessage(input, message) {
+  if (!input) return;
+
+  input.addEventListener("input", () => {
+    input.setCustomValidity("");
+    // leave the browser's own "Please fill out this field" for empty values
+    if (!input.validity.valid && !input.validity.valueMissing) {
+      input.setCustomValidity(message);
+    }
+  });
+}
+
+setBubbleMessage(
+  document.getElementById("reg-age"),
+  "Age must be a whole number between 18 and 100"
+);
+
+setBubbleMessage(
+  document.getElementById("reg-tp"),
+  "TP number must start with TP followed by 6 digits (example: TP012345)"
+);

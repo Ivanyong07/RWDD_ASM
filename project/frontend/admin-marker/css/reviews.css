@@ -96,7 +96,8 @@ Dialog
 .submission-photo {
     display: block;
     width: 100%;
-    height: 260px;
+    height: 130px;
+    cursor: zoom-in;
     object-fit: cover;
     border-radius: 14px;
     background: #ecebe0;
@@ -185,6 +186,11 @@ Dialog
     font-weight: 400;
 }
 
+/* status badge: only as wide as its text */
+.dialog-info dd.badge {
+    justify-self: start;
+}
+
 /* status badge */
 .badge {
     display: inline-block;
@@ -249,9 +255,52 @@ Dialog
     transform: translateY(-1px);
 }
 
+/* details on the left, small photo on the right */
+.review-top {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+.review-top .dialog-info {
+    flex: 1;
+    min-width: 0;
+}
+.review-photo {
+    width: 170px;
+    flex-shrink: 0;
+}
+.photo-hint {
+    display: block;
+    margin-top: 5px;
+    text-align: center;
+    font-size: 0.72rem;
+    color: #8a8672;
+}
+
+/* the big photo */
+.photo-dialog {
+    border: none;
+    padding: 0;
+    background: transparent;
+    max-width: 94vw;
+    max-height: 94vh;
+}
+.photo-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+.photo-dialog img {
+    display: block;
+    max-width: 94vw;
+    max-height: 90vh;
+    border-radius: 10px;
+}
+
 /* phone / small screen */
 @media (max-width: 640px) {
     .dialog-grid { grid-template-columns: 1fr; }
-    .submission-photo { height: 200px; }
+    .submission-photo { height: 160px; }
+    .review-top { flex-direction: column; gap: 6px; }
+    .review-photo { order: -1; width: 100%; }
+    .photo-hint { text-align: left; }
     .dialog-info { grid-template-columns: 95px 1fr; }
 }

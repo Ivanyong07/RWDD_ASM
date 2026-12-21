@@ -93,7 +93,16 @@ require_once "../../backend/security/admin_check.php";
     <p>This page is use to show the rank and leaderboard</p>
     <hr />
     <div class="rank">
-      <p class="muted">Rank Info</p>
+
+      <!-- LEFT: selected rank, its range and one sentence (filled by js/leaderboard.js) -->
+      <div class="rank-left">
+        <span class="rank-label">Selected rank</span>
+        <h2 id="rankName"></h2>
+        <p class="rank-range" id="rankRange"></p>
+        <p class="rank-poem" id="rankPoem"></p>
+      </div>
+
+      <!-- CENTER: the carousel -->
       <div class="rank-body">
         <button id="prev" aria-label="Previous">&lt;</button>
 
@@ -127,23 +136,9 @@ require_once "../../backend/security/admin_check.php";
         </div>
         <button id="next" aria-label="Next">&gt;</button>
       </div>
-      <div class="rank-info">
-        <div class="seed">
-          SEED (0-99)
-        </div>
-        <div class="seed">
-          SEED (0-99)
-        </div>
-        <div class="seed">
-          SEED (0-99)
-        </div>
-        <div class="seed">
-          SEED (0-99)
-        </div>
-        <div class="seed">
-          SEED (0-99)
-        </div>
-      </div>
+
+      <!-- RIGHT: all ranks and their points (filled by js/leaderboard.js) -->
+      <div class="rank-list" id="rankList"></div>
     </div>
     <br />
     <label class="search">

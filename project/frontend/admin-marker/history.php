@@ -90,50 +90,56 @@ require_once "../../backend/security/admin_check.php";
     <!-- User Achievements -->
     <section class="history-section">
       <h2>User Achievements</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Username</th>
-            <th>Achievement</th>
-            <th>Unlocked At</th>
-          </tr>
-        </thead>
-        <tbody id="achievementBody"></tbody>
-      </table>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Achievement</th>
+              <th>Unlocked At</th>
+            </tr>
+          </thead>
+          <tbody id="achievementBody"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Reward Redemptions -->
     <section class="history-section">
       <h2>Reward Redemptions</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Redemption ID</th>
-            <th>Username</th>
-            <th>Reward</th>
-            <th>Points Spent</th>
-            <th>Redeemed At</th>
-          </tr>
-        </thead>
-        <tbody id="redemptionBody"></tbody>
-      </table>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Redemption ID</th>
+              <th>Username</th>
+              <th>Reward</th>
+              <th>Points Spent</th>
+              <th>Redeemed At</th>
+            </tr>
+          </thead>
+          <tbody id="redemptionBody"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- Challenge Submissions -->
     <section class="history-section">
       <h2>Challenge Submissions</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Submission ID</th>
-            <th>Username</th>
-            <th>Challenge</th>
-            <th>Status</th>
-            <th>Submitted At</th>
-          </tr>
-        </thead>
-        <tbody id="submissionBody"></tbody>
-      </table>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Submission ID</th>
+              <th>Username</th>
+              <th>Challenge</th>
+              <th>Status</th>
+              <th>Submitted At</th>
+            </tr>
+          </thead>
+          <tbody id="submissionBody"></tbody>
+        </table>
+      </div>
     </section>
 
   </main>

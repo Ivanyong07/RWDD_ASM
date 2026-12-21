@@ -48,7 +48,7 @@ class UserControllers
     {
         $stmt = mysqli_prepare(
             $this->conn,
-            "SELECT u.user_id,u.username, u.email, u.age, u.tp_number, u.course, u.created_at,
+            "SELECT u.user_id,u.username, u.email, u.age, u.tp_number, u.course, u.profile_picture, u.created_at,
             u.role, u.points_balance, u.rank_id, r.rank_name, r.xp_required, l.xp_points,
             next_rank.rank_id AS next_rank_id,
             next_rank.rank_name AS next_rank_name,
@@ -206,8 +206,8 @@ class UserControllers
 
     public function checkExistingUser(string $email, string $tp_number, int $user_id)
     {
-        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE (email = ? OR tp_number = ?) AND user_id = ?");
-        mysqli_stmt_bind_param($stmt, "ss", $email, $tp_number, $user_id);
+        $stmt = mysqli_prepare($this->conn, "SELECT email, tp_number FROM users WHERE (email = ? OR tp_number = ?) AND user_id != ?");
+        mysqli_stmt_bind_param($stmt, "ssi", $email, $tp_number, $user_id);
         mysqli_stmt_execute($stmt);
         $result = mysqli_stmt_get_result($stmt);
 
@@ -234,4 +234,18 @@ class UserControllers
 
         return mysqli_stmt_affected_rows($stmt);
     }
+
+        public function updateProfilePicture(int $user_id, string $filename)
+    {
+        $stmt = mysqli_prepare($this->conn, "UPDATE users SET profile_picture = ? WHERE user_id = ?");
+        mysqli_stmt_bind_param($stmt, "si", $filename, $user_id);
+
+        if (!mysqli_stmt_execute($stmt)) {
+            return false;
+        }
+        return mysqli_stmt_affected_rows($stmt);
+    }
 }
+
+
+    

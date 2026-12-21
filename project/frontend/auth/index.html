@@ -108,6 +108,9 @@
                       type="number"
                       name="age"
                       required
+                      min="18"
+                      max="100"
+                      step="1"
                       placeholder="e.g 19"
                     />
                   </div>
@@ -120,7 +123,9 @@
                       type="text"
                       name="tp_number"
                       required
-                      placeholder="e.g TP12345"
+                      pattern="TP[0-9]{6}"
+                      title="TP number must start with TP followed by 6 digits (example: TP012345)"
+                      placeholder="e.g TP012345"
                     />
                   </div>
                 </div>
