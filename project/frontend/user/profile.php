@@ -28,7 +28,7 @@ require_once "../../backend/security/user_check.php";
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/effects.css" />
-    <link rel="stylesheet" href="css/profile.css?v=3" />
+    <link rel="stylesheet" href="css/profile.css?v=5" />
 </head>
 
 <body class="splash-on">
@@ -42,7 +42,7 @@ require_once "../../backend/security/user_check.php";
     <header class="topbar">
         <a class="brand" href="index.php">
             <span class="logo">
-                <img id="logoPic" src="" alt="Fun Collectors logo" />
+                <img id="logoPic" src="../images/logo.jpeg" alt="Fun Collectors logo" />
             </span>
             Fun Collectors
         </a>
@@ -52,10 +52,6 @@ require_once "../../backend/security/user_check.php";
                 <p>Points to Spend</p>
                 <span id="ptsText">0</span>
             </span>
-
-            <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-                <img src="../images/notification.png" alt="Notification">
-            </button>
 
             <div class="user-wrap">
                 <button
@@ -127,13 +123,9 @@ require_once "../../backend/security/user_check.php";
             <div class="page-head">
                 <div>
                     <h1>Profile</h1>
-                    <p class="muted">Your details, activity and badges.</p>
                 </div>
                 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-                <label class="search">
-                    <img src="../images/search.png" alt="Search">
-                    <input id="search" type="search" placeholder="Search this page" aria-label="Search this page" />
-                </label>
+               
             </div>
 
             <!-- ============ PAGE CONTENT: PROFILE ============ -->
@@ -164,9 +156,16 @@ require_once "../../backend/security/user_check.php";
             <section id="tab-overview">
                 <div class="two-col">
                     <div class="card">
-                        <h2>About</h2>
+                        <div class="card-head">
+                            <h2>About</h2>
+                            <button type="button" id="btnEdit" class="btn">Edit</button>
+                        </div>
                         <dl class="about" id="aboutList"></dl>
-                        <button type="button" id="btnEdit" class="btn">Edit Profile</button>
+                    </div>
+
+                    <div class="card">
+                        <h2>Rank progress</h2>
+                        <div id="rankBox"></div>
                     </div>
                 </div>
             </section>
@@ -232,7 +231,7 @@ require_once "../../backend/security/user_check.php";
 
     <!-- JAVASCRIPT: loaded in this order (each file uses the ones above it) -->
     <script src="js/user.js"></script>
-    <script src="js/profile.js?v=3"></script>
+    <script src="js/profile.js?v=5"></script>
 </body>
 
 </html>

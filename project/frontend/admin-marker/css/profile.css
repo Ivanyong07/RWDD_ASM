@@ -7,6 +7,7 @@
 =================================
 */
 
+/* ---------- 1. PROFILE CARD: cover, picture, numbers ---------- */
 .profile-card {
     padding: 0;
     overflow: hidden;
@@ -15,7 +16,7 @@
 .cover {                                      /* the cover picture (blank until COVER_PICTURE is set in js/profile.js) */
     height: 200px;
     background:
-        var(--cover) center / cover no-repeat,
+        var(--cover, none) center / cover no-repeat,
         radial-gradient(ellipse 60% 90% at 18% 115%, #8fcfae 0 60%, transparent 61%),
         radial-gradient(ellipse 50% 80% at 55% 125%, #b9ddc8 0 60%, transparent 61%),
         radial-gradient(ellipse 45% 70% at 92% 108%, #a2d5b8 0 60%, transparent 61%),
@@ -267,7 +268,178 @@
     opacity: 0.6;
 }
 
-/* ---------- 6. TABLET AND PHONE ---------- */
+/* ---------- 6. EDIT PROFILE DIALOG ---------- */
+#editDialog {
+    --m-dark: #1a2220;
+    --m-lime: #5fb21e;
+    --m-lime-dark: #4f9a15;
+    --m-cream: #f4f1e8;
+    --m-line: #d9d6cb;
+    --m-label: #7a7a6e;
+
+    width: min(720px, 92vw);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #1f2a24;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+#editDialog[open] {
+    animation: modal-pop 0.22s ease-out;
+}
+
+#editDialog::backdrop {
+    background: rgba(20, 28, 24, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes modal-pop {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+#editDialog .modal-form {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+}
+
+/* header */
+#editDialog .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    color: #fff;
+    background: var(--m-dark);
+    border-bottom: 4px solid var(--m-lime);
+}
+
+#editDialog .modal-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+#editDialog .modal-x {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: 1.05rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#editDialog .modal-x:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* body: two columns */
+#editDialog .modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 24px 28px 28px;
+    overflow-y: auto;
+}
+
+#editDialog .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#editDialog .field--full {
+    grid-column: 1 / -1;
+}
+
+#editDialog .field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--m-label);
+}
+
+#editDialog .field input {
+    width: 100%;
+    padding: 14px 16px;
+    font: inherit;
+    color: #1f2a24;
+    background: #fff;
+    border: 1px solid var(--m-line);
+    border-radius: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#editDialog .field input::placeholder {
+    color: #b3b1a3;
+}
+
+#editDialog .field input:focus {
+    outline: 0;
+    border-color: var(--m-lime);
+    box-shadow: 0 0 0 4px rgba(95, 178, 30, 0.18);
+}
+
+#editDialog .field input:user-invalid {
+    border-color: #d64545;
+}
+
+/* footer */
+#editDialog .modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 28px;
+    background: var(--m-cream);
+    border-top: 1px solid var(--m-line);
+}
+
+#editDialog .modal-btn {
+    padding: 12px 28px;
+    font: inherit;
+    font-weight: 700;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#editDialog .modal-btn:active {
+    transform: scale(0.97);
+}
+
+#editDialog .modal-btn--primary {
+    color: #fff;
+    background: var(--m-lime);
+}
+
+#editDialog .modal-btn--primary:hover {
+    background: var(--m-lime-dark);
+}
+
+#editDialog .modal-btn--ghost {
+    color: var(--m-label);
+    background: transparent;
+    border: 1px solid var(--m-line);
+}
+
+#editDialog .modal-btn--ghost:hover {
+    background: #fff;
+}
+
+/* ---------- 7. TABLET AND PHONE ---------- */
 @media (max-width: 900px) {
     .profile-body {
         grid-template-columns: 1fr;
@@ -313,4 +485,135 @@
         padding: 13px 12px;
         font-size: 0.9rem;
     }
+
+    /* edit dialog on a phone */
+    #editDialog .modal-body {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    #editDialog .modal-head,
+    #editDialog .modal-foot {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    #editDialog .modal-foot .modal-btn {
+        flex: 1;
+    }
+}
+
+/* ---------- 8. PHOTO IN THE EDIT DIALOG ---------- */
+#editDialog .photo-row {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+#editDialog .photo-circle {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--green, #0b8457);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+#editDialog .photo-circle img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#editDialog .photo-circle img[hidden] {
+    display: none;
+}
+
+#editDialog .pic-msg {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: #d64545;
+}
+
+/* ---------- 9. NEW PROFILE LAYOUT ---------- */
+.avatar-xl .avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 128px;
+    height: 128px;
+    overflow: hidden;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.card-head h2 {
+    margin: 0;
+}
+
+.card-head .btn {
+    width: auto;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+
+.rank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 1.3rem;
+}
+
+.rank-row span {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.rank-next {
+    color: var(--green-dark);
+}
+
+.rank-bar {
+    height: 12px;
+    margin: 14px 0 10px;
+    overflow: hidden;
+    background: var(--green-soft);
+    border-radius: 999px;
+}
+
+.rank-bar div {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+}
+
+.rank-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.pstat img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto 4px;
+    object-fit: contain;
 }

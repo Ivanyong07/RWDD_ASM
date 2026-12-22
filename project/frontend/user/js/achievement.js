@@ -78,7 +78,7 @@ $("availableGrid").addEventListener("click", async event => {
     try {
         const result = await unlockAchievement(btn.dataset.unlock);
 
-        alert(result.message);
+        showToast(result.message);
 
         if (result.success) {
             await loadAchievements();   // the badge moves to "Your badges"
@@ -86,7 +86,7 @@ $("availableGrid").addEventListener("click", async event => {
         }
     } catch (error) {
         console.error(error);
-        alert(error.message);
+        showToast(error.message);
     }
 
     btn.disabled = false;

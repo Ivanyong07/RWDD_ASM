@@ -26,10 +26,23 @@ if (error && errors[error]) {
     showToast(errors[error]);
 }
 
-const PIC_FOLDER = "../../backend/";
+const PIC_FOLDER = "../";
 
 let currentUser = null;
 let newPic = null;                       // the photo chosen in the dialog, not saved yet
+
+// small icons for the numbers beside the avatar
+// small icons for the numbers beside the avatar
+const ICONS = {
+    points: '<img src="../images/stat-points.png" alt="">',
+    rank: '<img src="../images/stat-rank.png" alt="">',
+    xp: '<img src="../images/stat-xp.png" alt="">',
+    next: '<img src="../images/stat-next.png" alt="">'
+};
+
+function pstat(icon, value, label) {
+    return `<div class="pstat">${icon}<b>${value}</b><span>${label}</span></div>`;
+}
 
 function fillForm(me) {
     $("username").value = me.username;
@@ -54,21 +67,80 @@ function resetDialogPic() {
     }
 }
 
+// big avatar: the first letter now, the picture is added by showPic()
+function renderAvatar(me) {
+    const avatar = document.createElement("span");
+    avatar.className = "avatar";
+    avatar.textContent = me.username.charAt(0).toUpperCase();
+    $("profileAvatar").replaceChildren(avatar);
+}
+
+// the numbers on the left and right of the avatar
+function renderStats(me) {
+    const xp = Number(me.xp_points || 0);
+    const points = Number(me.points_balance || 0);
+
+    $("statsLeft").innerHTML =
+        pstat(ICONS.points, points, "Points") +
+        pstat(ICONS.rank, me.rank_name || "-", "Rank");
+
+    if (me.next_rank_name) {
+        const toNext = Math.max(0, Number(me.next_xp_required) - xp);
+        $("statsRight").innerHTML =
+            pstat(ICONS.xp, xp, "XP") +
+            pstat(ICONS.next, toNext, "XP to " + me.next_rank_name);
+    } else {
+        $("statsRight").innerHTML =
+            pstat(ICONS.xp, xp, "XP") +
+            pstat(ICONS.next, "Max", "Top rank");
+    }
+}
+
+// rank progress card
+function renderRank(me) {
+    const xp = Number(me.xp_points || 0);
+
+    if (!me.next_rank_name) {
+        $("rankBox").innerHTML = `<p>You have reached the highest rank: <b>${me.rank_name}</b></p>`;
+        return;
+    }
+
+    const from = Number(me.xp_required || 0);
+    const to = Number(me.next_xp_required);
+    const pct = to > from ? Math.min(100, Math.max(0, ((xp - from) / (to - from)) * 100)) : 0;
+    const left = Math.max(0, to - xp);
+
+    $("rankBox").innerHTML = `
+        <div class="rank-row">
+            <b>${me.rank_name}</b><span>→</span><b class="rank-next">${me.next_rank_name}</b>
+        </div>
+        <div class="rank-bar"><div style="width:${pct}%"></div></div>
+        <div class="rank-meta">
+            <span>${xp} XP</span>
+            <span>${left} more XP to reach ${me.next_rank_name}</span>
+        </div>
+    `;
+}
+
 // update profile
 async function loadMyProfile() {
     const me = await getProfile();
     currentUser = me;
 
     $("profileName").textContent = me.username;
-    $("profileRole").textContent = me.role;
+    $("profileRole").innerHTML = `<span class="chip">${me.role}${me.rank_name ? " · " + me.rank_name : ""}</span>`;
 
     $("aboutList").innerHTML = `
-        <dt>Username</dt><dd>${me.username}</dd>
-        <dt>Email</dt><dd>${me.email}</dd>
-        <dt>Age</dt><dd>${me.age}</dd>
-        <dt>TP Number</dt><dd>${me.tp_number}</dd>
-        <dt>Course</dt><dd>${me.course}</dd>
+        <div><dt>Username</dt><dd>${me.username}</dd></div>
+        <div><dt>Email</dt><dd>${me.email}</dd></div>
+        <div><dt>Age</dt><dd>${me.age}</dd></div>
+        <div><dt>TP Number</dt><dd>${me.tp_number}</dd></div>
+        <div><dt>Course</dt><dd>${me.course}</dd></div>
     `;
+
+    renderAvatar(me);
+    renderStats(me);
+    renderRank(me);
 
     fillForm(me);
     resetDialogPic();
@@ -110,13 +182,8 @@ function showPic(filename) {
     top.src = url;
 
     // big picture on the profile card
-    let big = document.querySelector("#profileAvatar .avatar");
-    if (!big) {
-        big = document.createElement("span");
-        big.className = "avatar";
-        big.style.cssText = "display:block;width:120px;height:120px;border-radius:50%;overflow:hidden;position:relative";
-        $("profileAvatar").appendChild(big);
-    }
+    const big = document.querySelector("#profileAvatar .avatar");
+    if (!big) return;
 
     let img = big.querySelector("img");
     if (!img) {

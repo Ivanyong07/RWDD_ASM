@@ -39,7 +39,7 @@ require_once "../../backend/security/user_check.php";
   <header class="topbar">
     <a class="brand" href="index.php">
       <span class="logo">
-        <img id="logoPic" src="" alt="Fun Collectors Logo">
+        <img id="logoPic" src="../images/logo.jpeg" alt="Fun Collectors Logo">
       </span>
       Fun Collectors
     </a>
@@ -54,10 +54,6 @@ require_once "../../backend/security/user_check.php";
         <p>Points to Spend</p>
         <span id="ptsText">0</span>
       </span>
-
-      <button class="icon-btn" id="bellBtn" aria-label="Notifications">
-        <img src="../images/notification.png" alt="">
-      </button>
 
       <div class="user-wrap">
         <button class="user" id="userBtn" aria-haspopup="true" aria-expanded="false">

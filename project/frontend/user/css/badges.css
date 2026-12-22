@@ -35,6 +35,10 @@
     color: var(--muted);
 }
 
+.badge-card p:last-of-type {
+    margin-bottom: 12px;   /* keeps a gap above the Unlock button */
+}
+
 /* locked badges are grey with a small lock */
 .badge-card.locked .photo--round {
     filter: grayscale(1);
@@ -61,15 +65,23 @@
 }
 
 .badge-card .photo { 
+<<<<<<< HEAD
     width: 100%;
     max-width: 220px;
     height: 160px;
     aspect-ratio: auto;
     border-radius: 12px;
+=======
+    width: 100%; 
+    max-width: 140px;
+    height: 140px; 
+    aspect-ratio: auto; 
+    border-radius: 12px; 
+>>>>>>> 9b84046f33014ab664078b7553a76303da8302dc
 }
 
 .btn-unlock { 
-    margin-top: 8px; 
+    margin-top: auto;      /* pushes the button to the bottom so every Unlock lines up */
     padding: 8px 14px; 
     cursor: pointer; 
 }

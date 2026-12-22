@@ -16,7 +16,7 @@ require_once "../../backend/security/admin_check.php";
   <link
     href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/profile.css?v=3" />
   <title>Profile</title>
 </head>
 
@@ -25,7 +25,7 @@ require_once "../../backend/security/admin_check.php";
   <header class="topbar">
     <a href="index.html" class="brand">
       <span class="logo">
-        <img src="../images/lee.jpeg" alt="Fun Collectors Logo" />
+        <img src="../images/logo.jpeg" alt="Fun Collectors Logo" />
       </span>
       Fun Collectors
     </a>
@@ -42,7 +42,7 @@ require_once "../../backend/security/admin_check.php";
         id="userBtn"
         aria-haspopup="true"
         aria-expanded="false">
-        <img src="../images/lee.jpeg" alt="Profile picture" />
+        <img src="../images/logo.jpeg" alt="Profile picture" />
       </button>
 
       <div class="menu" id="userMenu" hidden>
@@ -98,6 +98,8 @@ require_once "../../backend/security/admin_check.php";
           <h2 id="profileName"></h2>
           <div id="profileRole"></div>
         </div>
+
+        <div class="stat-group stat-group--right" id="statsRight"></div>
       </div>
     </section>
 
@@ -105,18 +107,76 @@ require_once "../../backend/security/admin_check.php";
     <section id="tab-overview">
       <div class="two-col">
         <div class="card">
-          <h2>About</h2>
+          <div class="card-head">
+            <h2>About</h2>
+            <button type="button" id="btnEdit" class="btn">Edit</button>
+          </div>
           <dl class="about" id="aboutList"></dl>
         </div>
       </div>
     </section>
-    </div>
   </main>
+
+  <dialog id="editDialog" aria-labelledby="editTitle">
+    <form class="modal-form" action="../../backend/api/profile.php" method="POST">
+      <input type="hidden" name="_method" value="PUT">
+
+      <div class="modal-head">
+        <h2 id="editTitle">Edit Profile</h2>
+        <button type="button" id="dialogEditClose" class="modal-x" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field--full photo-row">
+          <div class="photo-circle">
+            <span id="dlgInitial"></span>
+            <img id="dlgPic" alt="Profile picture" hidden>
+          </div>
+          <div>
+            <button type="button" id="btnPic" class="modal-btn modal-btn--ghost">Change Photo</button>
+            <input type="file" id="picInput" accept="image/jpeg,image/png,image/webp" hidden>
+            <small class="pic-msg" id="picMsg"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="field">
+          <label for="tp_number">TP Number</label>
+          <input type="text" id="tp_number" name="tp_number" pattern="TP[0-9]{6}"
+            placeholder="TP012345" title="TP followed by 6 digits, for example TP012345" required>
+        </div>
+
+        <div class="field field--full">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Email" required>
+        </div>
+
+        <div class="field">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" placeholder="Age" min="18" max="40" required>
+        </div>
+
+        <div class="field">
+          <label for="course">Course</label>
+          <input type="text" id="course" name="course" placeholder="Course" required>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" id="dialogEditCancel" class="modal-btn modal-btn--ghost">Cancel</button>
+        <button type="submit" class="modal-btn modal-btn--primary">Save</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- 6. TOAST (small message at the bottom) -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/admin.js"></script>
-  <script src="js/profile.js"></script>
+  <script src="js/profile.js?v=2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </body>
 

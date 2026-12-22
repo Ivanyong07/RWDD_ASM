@@ -322,6 +322,6 @@ getProfile().then(me => {
         pic.alt = "Profile picture";
         document.querySelector("#userBtn .avatar").appendChild(pic);
     }
-    pic.src = "../../backend/" + me.profile_picture;
+    pic.src = "../" + me.profile_picture;
 }).catch(() => {});
 
