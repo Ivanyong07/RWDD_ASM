@@ -342,3 +342,19 @@ Dialog
 @media (max-width: 640px) {
     .form-grid { grid-template-columns: 1fr; }
 }
+
+/* show the whole reward picture inside its box */
+#cards img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    object-position: center;
+}
+
+#cards .photo {
+    aspect-ratio: 1 / 1;
+}
+
+#cards .photo img {
+    object-fit: contain;
+}

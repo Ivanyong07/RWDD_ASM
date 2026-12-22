@@ -19,7 +19,7 @@ $user_id = $_SESSION["user_id"] ?? null;
 if (!$user_id) fail("Not logged in");
 
 // folder on the computer, and the path that goes into the database
-$saved = saveImage("profile_picture", __DIR__ . "/../images/user_profile/", "images/user_profile/");
+$saved = saveImage("profile_picture", __DIR__ . "/../../frontend/images/user_profile/", "images/user_profile/");
 
 if ($saved === null) fail("No picture chosen");
 if ($saved === false) fail("Upload failed. Use a JPG, PNG or WEBP picture of 2 MB or smaller");
@@ -28,13 +28,13 @@ $controllers = new UserControllers($conn);
 $old = $controllers->getUserById($user_id)["profile_picture"] ?? null;
 
 if ($controllers->updateProfilePicture($user_id, $saved) === false) {
-    unlink(__DIR__ . "/../" . $saved);
+    unlink(__DIR__ . "/../../frontend/" . $saved);
     fail("Could not update the profile");
 }
 
 // remove the previous picture (only if it is inside the user_profile folder)
 if ($old && strpos($old, "images/user_profile/") === 0 && strpos($old, "..") === false) {
-    @unlink(__DIR__ . "/../" . $old);
+    @unlink(__DIR__ . "/../../frontend/" . $old);
 }
 
 echo json_encode(["success" => true, "filename" => $saved]);

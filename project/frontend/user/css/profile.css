@@ -16,7 +16,7 @@
 .cover {                                      /* the cover picture (blank until COVER_PICTURE is set in js/profile.js) */
     height: 200px;
     background:
-        var(--cover) center / cover no-repeat,
+        var(--cover, none) center / cover no-repeat,
         radial-gradient(ellipse 60% 90% at 18% 115%, #8fcfae 0 60%, transparent 61%),
         radial-gradient(ellipse 50% 80% at 55% 125%, #b9ddc8 0 60%, transparent 61%),
         radial-gradient(ellipse 45% 70% at 92% 108%, #a2d5b8 0 60%, transparent 61%),
@@ -543,4 +543,77 @@
     margin-top: 6px;
     font-size: 0.85rem;
     color: #d64545;
+}
+
+/* ---------- 9. NEW PROFILE LAYOUT ---------- */
+.avatar-xl .avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 128px;
+    height: 128px;
+    overflow: hidden;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.card-head h2 {
+    margin: 0;
+}
+
+.card-head .btn {
+    width: auto;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+
+.rank-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 1.3rem;
+}
+
+.rank-row span {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.rank-next {
+    color: var(--green-dark);
+}
+
+.rank-bar {
+    height: 12px;
+    margin: 14px 0 10px;
+    overflow: hidden;
+    background: var(--green-soft);
+    border-radius: 999px;
+}
+
+.rank-bar div {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+}
+
+.rank-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.pstat img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0 auto 4px;
+    object-fit: contain;
 }

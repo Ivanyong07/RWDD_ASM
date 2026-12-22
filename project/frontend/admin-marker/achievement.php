@@ -26,7 +26,7 @@ require_once __DIR__ . "/../../backend/security/csrf.php";
   <header class="topbar">
     <a href="index.php" class="brand">
       <span class="logo">
-        <img src="../images/lee.jpeg" alt="Fun Collectors Logo" />
+        <img src="../images/logo.jpeg" alt="Fun Collectors Logo" />
       </span>
       Fun Collectors
     </a>
